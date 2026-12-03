@@ -2418,6 +2418,7 @@ type WorkflowLog struct {
 	AttemptId        nullable.Nullable[string] `json:"attempt_id,omitempty"`
 	DurationMs       nullable.Nullable[int64]  `json:"duration_ms,omitempty"`
 	ErrorCode        nullable.Nullable[string] `json:"error_code,omitempty"`
+	ErrorHint        nullable.Nullable[string] `json:"error_hint,omitempty"`
 	ErrorMessage     nullable.Nullable[string] `json:"error_message,omitempty"`
 	EventId          string                    `json:"event_id"`
 	EventType        string                    `json:"event_type"`
@@ -2454,9 +2455,10 @@ type WorkflowQuery struct {
 // WorkflowRun defines model for WorkflowRun.
 type WorkflowRun struct {
 	// Deliveries One entry per sink the run handed rows to, ordered by sink ID.
-	Deliveries []SinkDelivery               `json:"deliveries"`
-	FinishedAt nullable.Nullable[time.Time] `json:"finished_at,omitempty"`
-	Id         string                       `json:"id"`
+	Deliveries []SinkDelivery                      `json:"deliveries"`
+	Error      nullable.Nullable[WorkflowRunError] `json:"error,omitempty"`
+	FinishedAt nullable.Nullable[time.Time]        `json:"finished_at,omitempty"`
+	Id         string                              `json:"id"`
 
 	// Parameters Values bound to the SQL's placeholders, as sent to RawTree. Empty for
 	// scheduled runs and manual runs without parameters.
@@ -2466,6 +2468,18 @@ type WorkflowRun struct {
 	StartedAt  time.Time               `json:"started_at"`
 	Status     WorkflowRunStatus       `json:"status"`
 	WorkflowId string                  `json:"workflow_id"`
+}
+
+// WorkflowRunError The error that ended a run's evaluation.
+type WorkflowRunError struct {
+	// Code Stable code, for example `query_failed`.
+	Code string `json:"code"`
+
+	// Hint How to fix the query, when the error has a known fix.
+	Hint nullable.Nullable[string] `json:"hint,omitempty"`
+
+	// Message The database error when the query failed. Null for other codes.
+	Message nullable.Nullable[string] `json:"message,omitempty"`
 }
 
 // WorkflowRunParameterValue A string, number, or boolean. Send arrays, maps, and values that do not fit a JSON number as strings in the type's text form, such as ['a','b'].
