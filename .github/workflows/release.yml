@@ -1,0 +1,43 @@
+name: Release
+
+# The Go module proxy serves a version from its git tag, so a release needs no
+# upload. This workflow checks the tag and makes the proxy fetch the version.
+on:
+  release:
+    types:
+      - published
+
+permissions:
+  contents: read
+
+jobs:
+  proxy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: github.repository == 'rawtreedb/rawtree-sdk-go'
+    env:
+      TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - name: Check the tag format
+        run: |
+          if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "Release tag $TAG is not a Go module version (vX.Y.Z)." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.release.tag_name }}
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go vet ./...
+      - run: go test -race ./...
+      - run: go generate ./... && git diff --exit-code
+      - name: Make the Go proxy fetch the version
+        working-directory: ${{ runner.temp }}
+        env:
+          GOPROXY: https://proxy.golang.org
+          GOFLAGS: -mod=mod
+        run: |
+          go mod download -json "github.com/rawtreedb/rawtree-sdk-go@$TAG" | tee download.json
+          echo "proxy.golang.org serves github.com/rawtreedb/rawtree-sdk-go@$TAG." | tee -a "$GITHUB_STEP_SUMMARY"
