@@ -2,6 +2,7 @@ package rawtree
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"sync"
@@ -187,4 +188,21 @@ func TestRegionalConcurrent(t *testing.T) {
 		}()
 	}
 	wg.Wait()
+}
+
+// Request bodies leave out the fields that are not set, and keep an explicit null.
+func TestNullableRequestFields(t *testing.T) {
+	var u UpdateTableRequest
+	u.Ttl.SetNull()
+	for _, c := range []struct {
+		body any
+		want string
+	}{
+		{CreateApiKeyRequest{Name: "k"}, `{"name":"k"}`},
+		{u, `{"ttl":null}`},
+	} {
+		if b, err := json.Marshal(c.body); err != nil || string(b) != c.want {
+			t.Errorf("got %s %v, want %s", b, err, c.want)
+		}
+	}
 }

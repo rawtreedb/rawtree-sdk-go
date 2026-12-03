@@ -149,8 +149,9 @@ func (c *Client) FindCluster(ctx context.Context, orgID, cluster string) (Cluste
 	var lastErr error
 	for _, r := range regions.JSON200.Regions {
 		var rd Deployment
-		if r.DeploymentId != nil {
-			rd = Deployment{ID: *r.DeploymentId, Region: r.CloudRegion}
+		// Get fails for null and for a field the API left out: both mean the default deployment.
+		if id, err := r.DeploymentId.Get(); err == nil {
+			rd = Deployment{ID: id, Region: r.CloudRegion}
 			if !rd.valid() {
 				continue
 			}
@@ -177,8 +178,10 @@ func (c *Client) FindCluster(ctx context.Context, orgID, cluster string) (Cluste
 			}
 			found := ClusterRoute{ID: cl.Id, Deployment: rd}
 			// The cluster reports its own deployment when it differs from the region's.
-			if cl.DeploymentId != nil && cl.CloudRegion != nil {
-				if own := (Deployment{ID: *cl.DeploymentId, Region: *cl.CloudRegion}); own.valid() {
+			id, errID := cl.DeploymentId.Get()
+			region, errRegion := cl.CloudRegion.Get()
+			if errID == nil && errRegion == nil {
+				if own := (Deployment{ID: id, Region: region}); own.valid() {
 					found.Deployment = own
 				}
 			}

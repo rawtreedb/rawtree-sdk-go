@@ -41,6 +41,13 @@ The zero `Deployment` is the default deployment, which the API URL serves with n
 
 `rawtree.IsNotFound(err)` reports an API 404.
 
+Fields that the spec marks as nullable have the type `nullable.Nullable[T]` from [oapi-codegen/nullable](https://github.com/oapi-codegen/nullable). A zero value is left out of the request body. `Set(v)` sends a value, and `SetNull()` sends `null`:
+
+```go
+var body rawtree.UpdateTableRequest
+body.Ttl.SetNull() // sends {"ttl":null}
+```
+
 ## Layout
 
 | File | Content |
