@@ -16,6 +16,7 @@ import (
 	"regexp"
 	"strings"
 	"sync"
+	"time"
 
 	"github.com/google/uuid"
 )
@@ -25,18 +26,22 @@ const DefaultURL = "https://api.rawtree.com"
 
 // Client calls the global API. API keys (rt_...) work on all data-plane
 // operations here, because the global router routes them from the key.
-// Access tokens (user or workload federation JWTs) need Regional for
-// cluster-scoped operations.
+//
+// Clusters, connectors, service accounts and federation need a user access
+// token (OAuth or session JWT). The API rejects API keys and workload
+// federation tokens on those operations. Cluster-scoped operations need
+// Regional with the deployment from FindCluster.
 type Client struct {
 	*ClientWithResponses
 	url    string
 	opts   []ClientOption
 	mu     sync.Mutex
-	routes map[string]Deployment
+	routes map[string]ClusterRoute
 }
 
 // New returns a client for url (DefaultURL if empty) that sends token as a
 // bearer token. opts go to every generated client, global and regional.
+// The HTTP timeout is 60 seconds; WithHTTPClient in opts replaces it.
 func New(url, token string, opts ...ClientOption) (*Client, error) {
 	if url == "" {
 		url = DefaultURL
@@ -48,13 +53,15 @@ func New(url, token string, opts ...ClientOption) (*Client, error) {
 		}
 		return nil
 	})
-	c := &Client{url: strings.TrimRight(url, "/"), opts: append([]ClientOption{auth}, opts...)}
+	defaults := []ClientOption{WithHTTPClient(&http.Client{Timeout: 60 * time.Second}), auth}
+	c := &Client{url: strings.TrimRight(url, "/"), opts: append(defaults, opts...)}
 	var err error
 	c.ClientWithResponses, err = NewClientWithResponses(c.url, c.opts...)
 	return c, err
 }
 
-// Deployment is the regional deployment that serves a cluster.
+// Deployment is the regional deployment that serves a cluster. The zero
+// value is the default deployment, which the API URL serves with no routing.
 type Deployment struct {
 	ID     string
 	Region string
@@ -70,8 +77,12 @@ func (d Deployment) valid() bool {
 
 // Regional returns a client for one deployment. On the hosted API the host
 // becomes api.<id>.<region>.aws.rawtree.com. Other URLs (local gateways,
-// tests) are kept, and the routing headers select the deployment.
+// tests) are kept, and the routing headers select the deployment. The
+// default deployment gets a client on the API URL with no routing headers.
 func (c *Client) Regional(d Deployment) (*ClientWithResponses, error) {
+	if d == (Deployment{}) {
+		return NewClientWithResponses(c.url, c.opts...)
+	}
 	if !d.valid() {
 		return nil, fmt.Errorf("invalid deployment %q in region %q", d.ID, d.Region)
 	}
@@ -104,41 +115,51 @@ func (c *Client) OrganizationID(ctx context.Context, nameOrID string) (string, e
 	return "", fmt.Errorf("organization %q not found for this token", nameOrID)
 }
 
-// ClusterDeployment finds the deployment that serves a cluster (name or ID).
-// It asks each enabled region of the organization, like the rtree CLI.
+// ClusterRoute is a cluster ID and the deployment that serves it.
+type ClusterRoute struct {
+	ID         string
+	Deployment Deployment
+}
+
+// FindCluster resolves a cluster name or ID to its ID and deployment. It asks
+// each enabled region of the organization, like the rtree CLI. A region with
+// no deployment ID is served by the default deployment.
 // ponytail: cached for the life of the client, a cluster does not move regions.
-func (c *Client) ClusterDeployment(ctx context.Context, orgID, cluster string) (Deployment, error) {
+func (c *Client) FindCluster(ctx context.Context, orgID, cluster string) (ClusterRoute, error) {
 	c.mu.Lock()
-	d, ok := c.routes[orgID+"/"+cluster]
+	route, ok := c.routes[orgID+"/"+cluster]
 	c.mu.Unlock()
 	if ok {
-		return d, nil
+		return route, nil
 	}
 	org, err := uuid.Parse(orgID)
 	if err != nil {
-		return Deployment{}, fmt.Errorf("organization ID %q: %w", orgID, err)
+		return ClusterRoute{}, fmt.Errorf("organization ID %q: %w", orgID, err)
 	}
 	regions, err := c.RegionsListWithResponse(ctx, &RegionsListParams{OrganizationId: &org})
 	if err == nil {
 		err = expectJSON(regions.StatusCode(), regions.Body, regions.JSON200 != nil)
 	}
 	if err != nil {
-		return Deployment{}, err
+		return ClusterRoute{}, err
 	}
 	seen := map[Deployment]bool{}
 	var lastErr error
 	for _, r := range regions.JSON200.Regions {
-		if !r.Enabled || r.DeploymentId == nil {
-			continue
+		var rd Deployment
+		if r.DeploymentId != nil {
+			rd = Deployment{ID: *r.DeploymentId, Region: r.CloudRegion}
+			if !rd.valid() {
+				continue
+			}
 		}
-		rd := Deployment{ID: *r.DeploymentId, Region: r.CloudRegion}
-		if seen[rd] || !rd.valid() {
+		if !r.Enabled || seen[rd] {
 			continue
 		}
 		seen[rd] = true
 		rc, err := c.Regional(rd)
 		if err != nil {
-			return Deployment{}, err
+			return ClusterRoute{}, err
 		}
 		list, err := rc.ClustersListWithResponse(ctx, &ClustersListParams{XRawTreeOrganizationId: &org})
 		if err == nil {
@@ -152,16 +173,16 @@ func (c *Client) ClusterDeployment(ctx context.Context, orgID, cluster string) (
 			if cl.Id != cluster && cl.Name != cluster {
 				continue
 			}
-			found := rd
+			found := ClusterRoute{ID: cl.Id, Deployment: rd}
 			// The cluster reports its own deployment when it differs from the region's.
 			if cl.DeploymentId != nil && cl.CloudRegion != nil {
 				if own := (Deployment{ID: *cl.DeploymentId, Region: *cl.CloudRegion}); own.valid() {
-					found = own
+					found.Deployment = own
 				}
 			}
 			c.mu.Lock()
 			if c.routes == nil {
-				c.routes = map[string]Deployment{}
+				c.routes = map[string]ClusterRoute{}
 			}
 			c.routes[orgID+"/"+cl.Id] = found
 			c.routes[orgID+"/"+cl.Name] = found
@@ -170,9 +191,9 @@ func (c *Client) ClusterDeployment(ctx context.Context, orgID, cluster string) (
 		}
 	}
 	if lastErr != nil {
-		return Deployment{}, fmt.Errorf("cluster %q not found; a region lookup failed: %w", cluster, lastErr)
+		return ClusterRoute{}, fmt.Errorf("cluster %q not found; a region lookup failed: %w", cluster, lastErr)
 	}
-	return Deployment{}, fmt.Errorf("cluster %q not found", cluster)
+	return ClusterRoute{}, fmt.Errorf("cluster %q not found", cluster)
 }
 
 // ForgetCluster removes a cached route, for example after a cluster is deleted.

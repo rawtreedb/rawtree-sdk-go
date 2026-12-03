@@ -27,15 +27,17 @@ for _, db := range resp.JSON200.Databases {
 }
 ```
 
-Access tokens (user or workload federation JWTs) manage clusters, connectors, service accounts and federation. Cluster-scoped calls go to the regional deployment of the cluster:
+Clusters, connectors, service accounts and federation need a user access token (OAuth or session JWT). The API rejects API keys and workload federation tokens on these operations. Cluster-scoped calls go to the deployment that serves the cluster, and select the cluster by its ID:
 
 ```go
 c, _ := rawtree.New("", os.Getenv("RAWTREE_ACCESS_TOKEN"))
 org, _ := c.OrganizationID(ctx, "acme")
-dep, _ := c.ClusterDeployment(ctx, org, "prod")
-regional, _ := c.Regional(dep)
-// Call cluster-scoped operations on regional.
+cluster, _ := c.FindCluster(ctx, org, "prod") // name or ID
+regional, _ := c.Regional(cluster.Deployment)
+// Call cluster-scoped operations on regional, with X-RawTree-Cluster-Id = cluster.ID.
 ```
+
+The zero `Deployment` is the default deployment, which the API URL serves with no routing headers. The HTTP timeout is 60 seconds. To change it, pass `rawtree.WithHTTPClient`.
 
 `rawtree.IsNotFound(err)` reports an API 404.
 
