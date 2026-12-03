@@ -207,11 +207,11 @@ func (c *Client) ForgetCluster(orgID string, ids ...string) {
 
 // APIError is a non-2xx API response.
 type APIError struct {
-	Status  int
+	Status  int    `json:"-"`
 	Code    string `json:"error"`
 	Message string `json:"message"`
 	Hint    string `json:"hint"`
-	Body    string
+	Body    string `json:"-"`
 }
 
 func (e *APIError) Error() string {
