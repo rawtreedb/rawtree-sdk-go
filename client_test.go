@@ -4,6 +4,7 @@ import (
 	"context"
 	"net/http"
 	"net/http/httptest"
+	"sync"
 	"testing"
 	"time"
 )
@@ -146,4 +147,44 @@ func TestCheckResponseKeepsStatus(t *testing.T) {
 	if !IsNotFound(err) || err.(*APIError).Body != `{"error":"not_found","message":"m","hint":"","status":200,"body":"x"}` {
 		t.Errorf("got %#v", err)
 	}
+}
+
+// Regional clients made at the same time must keep their own routing headers,
+// also when New got an extra option (which gives c.opts spare capacity).
+func TestRegionalConcurrent(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"databases":[]}`))
+	}))
+	defer srv.Close()
+	extra := WithRequestEditorFn(func(context.Context, *http.Request) error { return nil })
+	c, err := New(srv.URL, "t", extra)
+	if err != nil {
+		t.Fatal(err)
+	}
+	deps := []Deployment{{"0000aaa1", "us-east-1"}, {"0000aaa2", "us-east-1"}, {"0000aaa3", "eu-west-1"}, {"0000aaa4", "eu-west-1"}}
+	var wg sync.WaitGroup
+	for _, d := range deps {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for range 50 {
+				rc, err := c.Regional(d)
+				if err != nil {
+					t.Error(err)
+					return
+				}
+				resp, err := rc.DatabasesListWithResponse(context.Background(), nil)
+				if err != nil {
+					t.Error(err)
+					return
+				}
+				if got := resp.HTTPResponse.Request.Header.Get("X-RawTree-Deployment-Id"); got != d.ID {
+					t.Errorf("client for %s sent %s", d.ID, got)
+					return
+				}
+			}
+		}()
+	}
+	wg.Wait()
 }

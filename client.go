@@ -14,6 +14,7 @@ import (
 	"fmt"
 	"net/http"
 	"regexp"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -95,7 +96,8 @@ func (c *Client) Regional(d Deployment) (*ClientWithResponses, error) {
 		req.Header.Set("X-RawTree-Region", d.Region)
 		return nil
 	})
-	return NewClientWithResponses(url, append(c.opts, route)...)
+	// Clip: c.opts can have spare capacity, and concurrent appends would share it.
+	return NewClientWithResponses(url, append(slices.Clip(c.opts), route)...)
 }
 
 // OrganizationID returns the ID of an organization, from its name or ID.
