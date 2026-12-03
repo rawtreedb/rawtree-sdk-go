@@ -15,6 +15,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/oapi-codegen/nullable"
 	"github.com/oapi-codegen/runtime"
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
@@ -788,16 +789,16 @@ type ApiKeyItem struct {
 	Database  ApiKeyDatabaseRef `json:"database"`
 
 	// DatabaseRoles Existing ClickHouse roles. Mutually exclusive with permission.
-	DatabaseRoles *[]string `json:"database_roles"`
+	DatabaseRoles nullable.Nullable[[]string] `json:"database_roles,omitempty"`
 
 	// ExpiresAt Expiration instant in UTC, or null for a key that never expires.
-	ExpiresAt     *time.Time          `json:"expires_at"`
-	Id            string              `json:"id"`
-	Name          string              `json:"name"`
-	Permission    *PermissionLevel    `json:"permission"`
-	PrincipalId   *openapi_types.UUID `json:"principal_id"`
-	PrincipalType *PrincipalType      `json:"principal_type"`
-	Token         string              `json:"token"`
+	ExpiresAt     nullable.Nullable[time.Time]          `json:"expires_at"`
+	Id            string                                `json:"id"`
+	Name          string                                `json:"name"`
+	Permission    nullable.Nullable[PermissionLevel]    `json:"permission,omitempty"`
+	PrincipalId   nullable.Nullable[openapi_types.UUID] `json:"principal_id"`
+	PrincipalType nullable.Nullable[PrincipalType]      `json:"principal_type"`
+	Token         string                                `json:"token"`
 }
 
 // AppId defines model for AppId.
@@ -820,23 +821,23 @@ type ClusterItem struct {
 	CanResume bool `json:"can_resume"`
 
 	// CloudRegion Cloud region of the serving deployment.
-	CloudRegion *string `json:"cloud_region"`
-	CreatedAt   string  `json:"created_at"`
+	CloudRegion nullable.Nullable[string] `json:"cloud_region,omitempty"`
+	CreatedAt   string                    `json:"created_at"`
 
 	// DeploymentId Deployment actually serving the cluster; null during the routing migration.
-	DeploymentId       *string `json:"deployment_id"`
-	Id                 string  `json:"id"`
-	IdleTimeoutMinutes int64   `json:"idle_timeout_minutes"`
-	Name               string  `json:"name"`
+	DeploymentId       nullable.Nullable[string] `json:"deployment_id,omitempty"`
+	Id                 string                    `json:"id"`
+	IdleTimeoutMinutes int64                     `json:"idle_timeout_minutes"`
+	Name               string                    `json:"name"`
 
 	// RawtreeVersion RawTree version reported in the latest cluster status snapshot, or null if unavailable.
-	RawtreeVersion   *string                `json:"rawtree_version"`
-	Resources        *ClusterResources      `json:"resources"`
-	S3Storage        *S3StorageMetadata     `json:"s3_storage"`
-	S3StorageAccess  *S3StorageAccess       `json:"s3_storage_access"`
-	Status           ClusterLifecycleStatus `json:"status"`
-	StatusObservedAt *string                `json:"status_observed_at"`
-	StatusSource     *string                `json:"status_source"`
+	RawtreeVersion   nullable.Nullable[string]            `json:"rawtree_version,omitempty"`
+	Resources        nullable.Nullable[ClusterResources]  `json:"resources,omitempty"`
+	S3Storage        nullable.Nullable[S3StorageMetadata] `json:"s3_storage,omitempty"`
+	S3StorageAccess  nullable.Nullable[S3StorageAccess]   `json:"s3_storage_access,omitempty"`
+	Status           ClusterLifecycleStatus               `json:"status"`
+	StatusObservedAt nullable.Nullable[string]            `json:"status_observed_at,omitempty"`
+	StatusSource     nullable.Nullable[string]            `json:"status_source,omitempty"`
 }
 
 // ClusterLifecyclePhase defines model for ClusterLifecyclePhase.
@@ -844,10 +845,10 @@ type ClusterLifecyclePhase string
 
 // ClusterLifecycleStatus defines model for ClusterLifecycleStatus.
 type ClusterLifecycleStatus struct {
-	Label   string                `json:"label"`
-	Message *string               `json:"message"`
-	Phase   ClusterLifecyclePhase `json:"phase"`
-	Ready   bool                  `json:"ready"`
+	Label   string                    `json:"label"`
+	Message nullable.Nullable[string] `json:"message,omitempty"`
+	Phase   ClusterLifecyclePhase     `json:"phase"`
+	Ready   bool                      `json:"ready"`
 }
 
 // ClusterResourceSize defines model for ClusterResourceSize.
@@ -858,12 +859,12 @@ type ClusterResourceSize struct {
 
 // ClusterResources defines model for ClusterResources.
 type ClusterResources struct {
-	CpuCoresPerReplica    *float64             `json:"cpu_cores_per_replica"`
-	MaximumSize           *ClusterResourceSize `json:"maximum_size"`
-	MemoryBytesPerReplica *int64               `json:"memory_bytes_per_replica"`
-	MinimumSize           *ClusterResourceSize `json:"minimum_size"`
-	Replicas              int32                `json:"replicas"`
-	Shards                int32                `json:"shards"`
+	CpuCoresPerReplica    nullable.Nullable[float64]             `json:"cpu_cores_per_replica,omitempty"`
+	MaximumSize           nullable.Nullable[ClusterResourceSize] `json:"maximum_size,omitempty"`
+	MemoryBytesPerReplica nullable.Nullable[int64]               `json:"memory_bytes_per_replica,omitempty"`
+	MinimumSize           nullable.Nullable[ClusterResourceSize] `json:"minimum_size,omitempty"`
+	Replicas              int32                                  `json:"replicas"`
+	Shards                int32                                  `json:"shards"`
 }
 
 // ClusterSizeItem defines model for ClusterSizeItem.
@@ -901,11 +902,11 @@ type ConfigureRequest struct {
 	Enabled bool `json:"enabled"`
 
 	// Revision Optimistic concurrency token from GET. Omit for the first configuration.
-	Revision *string  `json:"revision"`
-	Settings Settings `json:"settings"`
+	Revision nullable.Nullable[string] `json:"revision,omitempty"`
+	Settings Settings                  `json:"settings"`
 
 	// Token Omit to retain the saved token. Empty clears it (operator-allowed origins only).
-	Token *string `json:"token"`
+	Token nullable.Nullable[string] `json:"token,omitempty"`
 }
 
 // ConnectionResponse defines model for ConnectionResponse.
@@ -950,9 +951,9 @@ type ConnectorDestination2 struct {
 // `initial_load`; NATS destinations name a `nats_stream` and durable `nats_consumer`.
 // Unknown fields are rejected by the source shapes.
 type ConnectorDestinationRequest struct {
-	Database string  `json:"database"`
-	Id       *string `json:"id"`
-	Table    string  `json:"table"`
+	Database string                    `json:"database"`
+	Id       nullable.Nullable[string] `json:"id,omitempty"`
+	Table    string                    `json:"table"`
 	union    json.RawMessage
 }
 
@@ -964,16 +965,16 @@ type ConnectorDestinationRequest0 struct {
 
 // ConnectorDestinationRequest1 defines model for ConnectorDestinationRequest.1.
 type ConnectorDestinationRequest1 struct {
-	GroupId *string  `json:"group_id"`
-	Topics  []string `json:"topics"`
+	GroupId nullable.Nullable[string] `json:"group_id,omitempty"`
+	Topics  []string                  `json:"topics"`
 }
 
 // ConnectorDestinationRequest2 defines model for ConnectorDestinationRequest.2.
 type ConnectorDestinationRequest2 struct {
 	// InitialLoad Defaults to true for a new connector's destinations and to the saved value for
 	// existing ones; a destination added to an existing connector cannot ask for it.
-	InitialLoad    *bool    `json:"initial_load"`
-	PostgresTables []string `json:"postgres_tables"`
+	InitialLoad    nullable.Nullable[bool] `json:"initial_load,omitempty"`
+	PostgresTables []string                `json:"postgres_tables"`
 }
 
 // ConnectorItem defines model for ConnectorItem.
@@ -988,10 +989,10 @@ type ConnectorItem struct {
 
 	// SlotOwned Postgres connectors only: whether the platform created the replication slot and will
 	// drop it when the connector is deleted.
-	SlotOwned *bool           `json:"slot_owned"`
-	Status    ConnectorStatus `json:"status"`
-	Type      ConnectorType   `json:"type"`
-	UpdatedAt string          `json:"updated_at"`
+	SlotOwned nullable.Nullable[bool] `json:"slot_owned,omitempty"`
+	Status    ConnectorStatus         `json:"status"`
+	Type      ConnectorType           `json:"type"`
+	UpdatedAt string                  `json:"updated_at"`
 }
 
 // ConnectorStatus defines model for ConnectorStatus.
@@ -1003,14 +1004,14 @@ type ConnectorType string
 // CreateApiKeyRequest defines model for CreateApiKeyRequest.
 type CreateApiKeyRequest struct {
 	// DatabaseRoles Existing ClickHouse roles. Mutually exclusive with permission.
-	DatabaseRoles *[]string `json:"database_roles"`
+	DatabaseRoles nullable.Nullable[[]string] `json:"database_roles,omitempty"`
 
 	// ExpiresAt Expiration instant in RFC 3339 format. Omitted or null means never.
-	ExpiresAt     *time.Time          `json:"expires_at"`
-	Name          string              `json:"name"`
-	Permission    *PermissionLevel    `json:"permission"`
-	PrincipalId   *openapi_types.UUID `json:"principal_id"`
-	PrincipalType *PrincipalType      `json:"principal_type"`
+	ExpiresAt     nullable.Nullable[time.Time]          `json:"expires_at,omitempty"`
+	Name          string                                `json:"name"`
+	Permission    nullable.Nullable[PermissionLevel]    `json:"permission,omitempty"`
+	PrincipalId   nullable.Nullable[openapi_types.UUID] `json:"principal_id,omitempty"`
+	PrincipalType nullable.Nullable[PrincipalType]      `json:"principal_type,omitempty"`
 }
 
 // CreateApiKeyResponse defines model for CreateApiKeyResponse.
@@ -1018,16 +1019,16 @@ type CreateApiKeyResponse struct {
 	Database ApiKeyDatabaseRef `json:"database"`
 
 	// DatabaseRoles Existing ClickHouse roles. Mutually exclusive with permission.
-	DatabaseRoles *[]string `json:"database_roles"`
+	DatabaseRoles nullable.Nullable[[]string] `json:"database_roles,omitempty"`
 
 	// ExpiresAt Expiration instant in UTC, or null for a key that never expires.
-	ExpiresAt     *time.Time          `json:"expires_at"`
-	Id            string              `json:"id"`
-	Name          string              `json:"name"`
-	Permission    *PermissionLevel    `json:"permission"`
-	PrincipalId   *openapi_types.UUID `json:"principal_id"`
-	PrincipalType *PrincipalType      `json:"principal_type"`
-	Token         string              `json:"token"`
+	ExpiresAt     nullable.Nullable[time.Time]          `json:"expires_at"`
+	Id            string                                `json:"id"`
+	Name          string                                `json:"name"`
+	Permission    nullable.Nullable[PermissionLevel]    `json:"permission,omitempty"`
+	PrincipalId   nullable.Nullable[openapi_types.UUID] `json:"principal_id"`
+	PrincipalType nullable.Nullable[PrincipalType]      `json:"principal_type"`
+	Token         string                                `json:"token"`
 }
 
 // CreateClusterAutoscaling defines model for CreateClusterAutoscaling.
@@ -1038,20 +1039,20 @@ type CreateClusterAutoscaling struct {
 
 // CreateClusterRequest defines model for CreateClusterRequest.
 type CreateClusterRequest struct {
-	Autoscaling *CreateClusterAutoscaling `json:"autoscaling"`
+	Autoscaling nullable.Nullable[CreateClusterAutoscaling] `json:"autoscaling,omitempty"`
 
 	// ClusterId Optional client-generated cluster UUID. Omit to let the backend generate one.
-	ClusterId *string `json:"cluster_id"`
+	ClusterId nullable.Nullable[string] `json:"cluster_id,omitempty"`
 
 	// IdleTimeoutMinutes Minutes without activity before automatically pausing. Omit to use the configured default.
-	IdleTimeoutMinutes *int64 `json:"idle_timeout_minutes"`
-	Name               string `json:"name"`
+	IdleTimeoutMinutes nullable.Nullable[int64] `json:"idle_timeout_minutes,omitempty"`
+	Name               string                   `json:"name"`
 
 	// RegionId Region from /v1/regions. The API resolves its deployment internally.
-	RegionId        openapi_types.UUID    `json:"region_id"`
-	Replicas        int32                 `json:"replicas"`
-	S3Storage       *S3StorageInput       `json:"s3_storage"`
-	S3StorageAccess *S3StorageAccessInput `json:"s3_storage_access"`
+	RegionId        openapi_types.UUID                      `json:"region_id"`
+	Replicas        int32                                   `json:"replicas"`
+	S3Storage       nullable.Nullable[S3StorageInput]       `json:"s3_storage,omitempty"`
+	S3StorageAccess nullable.Nullable[S3StorageAccessInput] `json:"s3_storage_access,omitempty"`
 
 	// Size Resources per replica, one of the sizes returned by /v1/clusters/sizes.
 	Size CreateClusterSize `json:"size"`
@@ -1073,8 +1074,8 @@ type CreateConnectorRequest struct {
 
 // CreateDatabaseRequest defines model for CreateDatabaseRequest.
 type CreateDatabaseRequest struct {
-	Name      string          `json:"name"`
-	S3Storage *S3StorageInput `json:"s3_storage"`
+	Name      string                            `json:"name"`
+	S3Storage nullable.Nullable[S3StorageInput] `json:"s3_storage,omitempty"`
 }
 
 // CreateDatabaseResponse defines model for CreateDatabaseResponse.
@@ -1100,7 +1101,7 @@ type CreateSavedSearchRequest struct {
 // CreateServiceAccount defines model for CreateServiceAccount.
 type CreateServiceAccount struct {
 	// Description Optional description, up to 2000 UTF-8 bytes.
-	Description *string `json:"description"`
+	Description nullable.Nullable[string] `json:"description,omitempty"`
 
 	// Name Lowercase letters and digits separated by single hyphens; 1–128 characters.
 	Name string              `json:"name"`
@@ -1109,9 +1110,9 @@ type CreateServiceAccount struct {
 
 // CreateSnapshotRequest defines model for CreateSnapshotRequest.
 type CreateSnapshotRequest struct {
-	Document SplunkRenderDocument `json:"document"`
-	Name     string               `json:"name"`
-	SearchId *openapi_types.UUID  `json:"search_id"`
+	Document SplunkRenderDocument                  `json:"document"`
+	Name     string                                `json:"name"`
+	SearchId nullable.Nullable[openapi_types.UUID] `json:"search_id,omitempty"`
 }
 
 // CreateTableRequest defines model for CreateTableRequest.
@@ -1125,10 +1126,10 @@ type CreateTableRequest struct {
 
 	// SortingKey Optional comma-separated SQL sorting expressions. Omit it, or send an empty string,
 	// to let the table pick a key per part from the ingested data.
-	SortingKey *string `json:"sorting_key"`
+	SortingKey nullable.Nullable[string] `json:"sorting_key,omitempty"`
 
 	// Ttl Row-deletion TTL expression, optionally followed by DELETE WHERE <condition>.
-	Ttl *string `json:"ttl"`
+	Ttl nullable.Nullable[string] `json:"ttl,omitempty"`
 }
 
 // CreateTableResponse defines model for CreateTableResponse.
@@ -1142,7 +1143,7 @@ type CreateTableResponse struct {
 	Table      string               `json:"table"`
 
 	// Ttl Stored row-deletion TTL expression, or null when no TTL is configured.
-	Ttl *string `json:"ttl"`
+	Ttl nullable.Nullable[string] `json:"ttl,omitempty"`
 }
 
 // CreateWorkflowRun Optional body of a manual run request.
@@ -1160,8 +1161,8 @@ type DatabaseItem struct {
 
 // DatabaseListItem defines model for DatabaseListItem.
 type DatabaseListItem struct {
-	Name      string             `json:"name"`
-	S3Storage *S3StorageMetadata `json:"s3_storage"`
+	Name      string                               `json:"name"`
+	S3Storage nullable.Nullable[S3StorageMetadata] `json:"s3_storage,omitempty"`
 }
 
 // DeleteApiKeyResponse defines model for DeleteApiKeyResponse.
@@ -1209,7 +1210,7 @@ type DescribeTableEntity struct {
 	TotalRows  int64  `json:"total_rows"`
 
 	// Ttl Stored row-deletion TTL expression, or null when no TTL is configured.
-	Ttl *string `json:"ttl"`
+	Ttl nullable.Nullable[string] `json:"ttl,omitempty"`
 }
 
 // DescribeTableResponse defines model for DescribeTableResponse.
@@ -1262,16 +1263,16 @@ type DestinationSourceRequest0 struct {
 
 // DestinationSourceRequest1 defines model for DestinationSourceRequest.1.
 type DestinationSourceRequest1 struct {
-	GroupId *string  `json:"group_id"`
-	Topics  []string `json:"topics"`
+	GroupId nullable.Nullable[string] `json:"group_id,omitempty"`
+	Topics  []string                  `json:"topics"`
 }
 
 // DestinationSourceRequest2 defines model for DestinationSourceRequest.2.
 type DestinationSourceRequest2 struct {
 	// InitialLoad Defaults to true for a new connector's destinations and to the saved value for
 	// existing ones; a destination added to an existing connector cannot ask for it.
-	InitialLoad    *bool    `json:"initial_load"`
-	PostgresTables []string `json:"postgres_tables"`
+	InitialLoad    nullable.Nullable[bool] `json:"initial_load,omitempty"`
+	PostgresTables []string                `json:"postgres_tables"`
 }
 
 // EffectiveTableSetting defines model for EffectiveTableSetting.
@@ -1328,10 +1329,10 @@ type HealthResponse struct {
 type HttpSinkSettingsInput struct {
 	// Headers Omit the map to preserve all headers. Within a supplied map, null
 	// preserves the stored value for the same case-insensitive name.
-	Headers *map[string]*string `json:"headers"`
+	Headers nullable.Nullable[map[string]*string] `json:"headers,omitempty"`
 
 	// Url Omit on update to preserve the configured URL.
-	Url *string `json:"url"`
+	Url nullable.Nullable[string] `json:"url,omitempty"`
 }
 
 // HttpSinkSettingsView defines model for HttpSinkSettingsView.
@@ -1341,8 +1342,8 @@ type HttpSinkSettingsView struct {
 
 	// Url Configured URL, or null when its encrypted configuration is unreadable.
 	// Header values are never returned.
-	Url           *string `json:"url"`
-	UrlConfigured bool    `json:"url_configured"`
+	Url           nullable.Nullable[string] `json:"url,omitempty"`
+	UrlConfigured bool                      `json:"url_configured"`
 }
 
 // InsertBody A single JSON object (one row) or an array of JSON objects (one row each).
@@ -1360,8 +1361,8 @@ type InsertBody1 = []map[string]any
 type InsertResponse struct {
 	// Inserted Legacy count. Normal inserts use written_rows from the database summary, or null if unavailable.
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	Inserted             *int64         `json:"inserted"`
-	AdditionalProperties map[string]any `json:"-"`
+	Inserted             nullable.Nullable[int64] `json:"inserted"`
+	AdditionalProperties map[string]any           `json:"-"`
 }
 
 // InsertSuccessResponse defines model for InsertSuccessResponse.
@@ -1376,15 +1377,15 @@ type InstallAppRequest struct {
 
 // IntegrationResponse defines model for IntegrationResponse.
 type IntegrationResponse struct {
-	Configuration *Configuration `json:"configuration"`
-	Sync          SyncStatus     `json:"sync"`
+	Configuration nullable.Nullable[Configuration] `json:"configuration,omitempty"`
+	Sync          SyncStatus                       `json:"sync"`
 }
 
 // IssuerConfiguration Complete issuer configuration for create and replace operations.
 // Saving configuration performs no network requests or credential issuance.
 type IssuerConfiguration struct {
 	// Description Optional description, up to 2000 UTF-8 bytes.
-	Description *string `json:"description"`
+	Description nullable.Nullable[string] `json:"description,omitempty"`
 
 	// IssuerUrl HTTPS URL without credentials, query, or fragment; up to 2048 UTF-8 bytes.
 	IssuerUrl  string      `json:"issuer_url"`
@@ -1392,8 +1393,8 @@ type IssuerConfiguration struct {
 
 	// JwksUrl Required for explicit_url; must be null or omitted for discovery.
 	// HTTPS URL without credentials or fragment; up to 2048 UTF-8 bytes.
-	JwksUrl *string `json:"jwks_url"`
-	Name    string  `json:"name"`
+	JwksUrl nullable.Nullable[string] `json:"jwks_url,omitempty"`
+	Name    string                    `json:"name"`
 }
 
 // JwksSource defines model for JwksSource.
@@ -1442,8 +1443,8 @@ type ListSavedSearchesResponse struct {
 
 // ListSnapshotsResponse defines model for ListSnapshotsResponse.
 type ListSnapshotsResponse struct {
-	NextOffset *int64            `json:"next_offset"`
-	Snapshots  []SnapshotSummary `json:"snapshots"`
+	NextOffset nullable.Nullable[int64] `json:"next_offset,omitempty"`
+	Snapshots  []SnapshotSummary        `json:"snapshots"`
 }
 
 // ListWorkflows defines model for ListWorkflows.
@@ -1482,17 +1483,17 @@ type LogEntry struct {
 	Latency int64 `json:"latency"`
 
 	// Level OpenStatus-compatible request level derived from the HTTP status.
-	Level            string  `json:"level"`
-	Message          *string `json:"message"`
-	Method           string  `json:"method"`
-	OrganizationId   string  `json:"organization_id"`
-	OrganizationName string  `json:"organization_name"`
-	ParentSpanId     string  `json:"parent_span_id"`
-	Path             string  `json:"path"`
+	Level            string                    `json:"level"`
+	Message          nullable.Nullable[string] `json:"message,omitempty"`
+	Method           string                    `json:"method"`
+	OrganizationId   string                    `json:"organization_id"`
+	OrganizationName string                    `json:"organization_name"`
+	ParentSpanId     string                    `json:"parent_span_id"`
+	Path             string                    `json:"path"`
 
 	// Pathname OpenStatus-compatible request pathname.
-	Pathname   string   `json:"pathname"`
-	Percentile *float64 `json:"percentile"`
+	Pathname   string                     `json:"pathname"`
+	Percentile nullable.Nullable[float64] `json:"percentile,omitempty"`
 
 	// RequestBody Captured request body (textual bodies up to 8 KiB; empty otherwise).
 	RequestBody        string `json:"request_body"`
@@ -1524,9 +1525,9 @@ type LogEntry struct {
 
 // LogsResponse defines model for LogsResponse.
 type LogsResponse struct {
-	HasMore    bool       `json:"has_more"`
-	Logs       []LogEntry `json:"logs"`
-	NextOffset *int64     `json:"next_offset"`
+	HasMore    bool                     `json:"has_more"`
+	Logs       []LogEntry               `json:"logs"`
+	NextOffset nullable.Nullable[int64] `json:"next_offset,omitempty"`
 }
 
 // OrganizationItem defines model for OrganizationItem.
@@ -1536,7 +1537,7 @@ type OrganizationItem struct {
 	PlanId         string `json:"plan_id"`
 
 	// Role User membership role; null for API keys, which are not organization members.
-	Role *string `json:"role"`
+	Role nullable.Nullable[string] `json:"role,omitempty"`
 }
 
 // PermissionLevel defines model for PermissionLevel.
@@ -1544,8 +1545,8 @@ type PermissionLevel string
 
 // PreviewRequest defines model for PreviewRequest.
 type PreviewRequest struct {
-	Databases   []string     `json:"databases"`
-	TableFilter *TableFilter `json:"table_filter"`
+	Databases   []string                       `json:"databases"`
+	TableFilter nullable.Nullable[TableFilter] `json:"table_filter,omitempty"`
 }
 
 // PreviewResponse defines model for PreviewResponse.
@@ -1579,19 +1580,19 @@ type QueryRequest struct {
 	// Format Optional ClickHouse output format. Defaults to JSON.
 	// JSONEachRowWithProgress streams read-query records; errors after headers
 	// are reported in the body and clients must consume the complete stream.
-	Format  *string `json:"format"`
-	QueryId *string `json:"query_id"`
-	Sql     string  `json:"sql"`
+	Format  nullable.Nullable[string] `json:"format,omitempty"`
+	QueryId nullable.Nullable[string] `json:"query_id,omitempty"`
+	Sql     string                    `json:"sql"`
 }
 
 // QueryResponse defines model for QueryResponse.
 type QueryResponse struct {
-	Data  []any                     `json:"data"`
-	Hints *[]string                 `json:"hints"`
-	Meta  []QueryResponseColumnMeta `json:"meta"`
+	Data  []any                       `json:"data"`
+	Hints nullable.Nullable[[]string] `json:"hints,omitempty"`
+	Meta  []QueryResponseColumnMeta   `json:"meta"`
 
 	// QueryLogAvailable False when no ClickHouse query log entry exists for the submitted query ID.
-	QueryLogAvailable *bool                   `json:"query_log_available"`
+	QueryLogAvailable nullable.Nullable[bool] `json:"query_log_available,omitempty"`
 	Rows              int64                   `json:"rows"`
 	Statistics        QueryResponseStatistics `json:"statistics"`
 }
@@ -1609,22 +1610,22 @@ type QueryResponseStatistics struct {
 	RowsRead  int64   `json:"rows_read"`
 
 	// WrittenRows Rows written by INSERT queries.
-	WrittenRows *int64 `json:"written_rows"`
+	WrittenRows nullable.Nullable[int64] `json:"written_rows,omitempty"`
 }
 
 // Region defines model for Region.
 type Region struct {
-	AccountId    *string `json:"account_id"`
-	CloudRegion  string  `json:"cloud_region"`
-	CreatedAt    string  `json:"created_at"`
-	DeploymentId *string `json:"deployment_id"`
-	Enabled      bool    `json:"enabled"`
-	Id           string  `json:"id"`
-	Name         string  `json:"name"`
+	AccountId    nullable.Nullable[string] `json:"account_id,omitempty"`
+	CloudRegion  string                    `json:"cloud_region"`
+	CreatedAt    string                    `json:"created_at"`
+	DeploymentId nullable.Nullable[string] `json:"deployment_id,omitempty"`
+	Enabled      bool                      `json:"enabled"`
+	Id           string                    `json:"id"`
+	Name         string                    `json:"name"`
 
 	// OrganizationId NULL means public; otherwise this region belongs exclusively to that organization.
-	OrganizationId *string `json:"organization_id"`
-	UpdatedAt      string  `json:"updated_at"`
+	OrganizationId nullable.Nullable[string] `json:"organization_id,omitempty"`
+	UpdatedAt      string                    `json:"updated_at"`
 }
 
 // RuleConfiguration defines model for RuleConfiguration.
@@ -1636,9 +1637,9 @@ type RuleConfiguration struct {
 	ClaimConditions map[string]string `json:"claim_conditions"`
 
 	// Database Default database, not a restriction on database-role grants.
-	Database      string    `json:"database"`
-	DatabaseRoles *[]string `json:"database_roles"`
-	Description   *string   `json:"description"`
+	Database      string                      `json:"database"`
+	DatabaseRoles nullable.Nullable[[]string] `json:"database_roles,omitempty"`
+	Description   nullable.Nullable[string]   `json:"description,omitempty"`
 
 	// Enabled Stored policy state only. This iteration does not enable authentication.
 	Enabled  bool               `json:"enabled"`
@@ -1646,9 +1647,9 @@ type RuleConfiguration struct {
 	Name     string             `json:"name"`
 
 	// Permission Exactly one of permission or database_roles is required, as for API keys.
-	Permission    *string            `json:"permission"`
-	PrincipalId   openapi_types.UUID `json:"principal_id"`
-	PrincipalType PrincipalType      `json:"principal_type"`
+	Permission    nullable.Nullable[string] `json:"permission,omitempty"`
+	PrincipalId   openapi_types.UUID        `json:"principal_id"`
+	PrincipalType PrincipalType             `json:"principal_type"`
 }
 
 // S3AccessVerification defines model for S3AccessVerification.
@@ -1668,10 +1669,10 @@ type S3StorageAccess struct {
 // S3StorageAccessInput Creation-only overrides for the cluster's immutable S3 storage access identity.
 type S3StorageAccessInput struct {
 	// ExternalId Generated when omitted for managed storage; required for custom S3 and verification.
-	ExternalId *string `json:"external_id"`
+	ExternalId nullable.Nullable[string] `json:"external_id,omitempty"`
 
 	// ResourceTag Value of rawtree.com/cluster. Generated when omitted.
-	ResourceTag *string `json:"resource_tag"`
+	ResourceTag nullable.Nullable[string] `json:"resource_tag,omitempty"`
 }
 
 // S3StorageDestinationInput defines model for S3StorageDestinationInput.
@@ -1714,21 +1715,21 @@ type SampleValues struct {
 
 // SavedSearch defines model for SavedSearch.
 type SavedSearch struct {
-	CreatedAt                string                         `json:"created_at"`
-	CreatedBy                *SavedSearchCreator            `json:"created_by"`
-	Database                 string                         `json:"database"`
-	Description              string                         `json:"description"`
-	Earliest                 string                         `json:"earliest"`
-	Id                       string                         `json:"id"`
-	Latest                   string                         `json:"latest"`
-	Name                     string                         `json:"name"`
-	ShowTable                bool                           `json:"show_table"`
-	Spl                      string                         `json:"spl"`
-	UpdatedAt                string                         `json:"updated_at"`
-	Visibility               SavedSearchVisibility          `json:"visibility"`
-	Visualization            SavedSearchVisualization       `json:"visualization"`
-	VisualizationConfig      SavedSearchVisualizationConfig `json:"visualization_config"`
-	VisualizationSpanMinutes int32                          `json:"visualization_span_minutes"`
+	CreatedAt                string                                `json:"created_at"`
+	CreatedBy                nullable.Nullable[SavedSearchCreator] `json:"created_by,omitempty"`
+	Database                 string                                `json:"database"`
+	Description              string                                `json:"description"`
+	Earliest                 string                                `json:"earliest"`
+	Id                       string                                `json:"id"`
+	Latest                   string                                `json:"latest"`
+	Name                     string                                `json:"name"`
+	ShowTable                bool                                  `json:"show_table"`
+	Spl                      string                                `json:"spl"`
+	UpdatedAt                string                                `json:"updated_at"`
+	Visibility               SavedSearchVisibility                 `json:"visibility"`
+	Visualization            SavedSearchVisualization              `json:"visualization"`
+	VisualizationConfig      SavedSearchVisualizationConfig        `json:"visualization_config"`
+	VisualizationSpanMinutes int32                                 `json:"visualization_span_minutes"`
 }
 
 // SavedSearchCreator defines model for SavedSearchCreator.
@@ -1744,14 +1745,14 @@ type SavedSearchResponse struct {
 
 // SavedSearchSummary defines model for SavedSearchSummary.
 type SavedSearchSummary struct {
-	CreatedAt   string                `json:"created_at"`
-	CreatedBy   *SavedSearchCreator   `json:"created_by"`
-	Database    string                `json:"database"`
-	Description string                `json:"description"`
-	Id          string                `json:"id"`
-	Name        string                `json:"name"`
-	UpdatedAt   string                `json:"updated_at"`
-	Visibility  SavedSearchVisibility `json:"visibility"`
+	CreatedAt   string                                `json:"created_at"`
+	CreatedBy   nullable.Nullable[SavedSearchCreator] `json:"created_by,omitempty"`
+	Database    string                                `json:"database"`
+	Description string                                `json:"description"`
+	Id          string                                `json:"id"`
+	Name        string                                `json:"name"`
+	UpdatedAt   string                                `json:"updated_at"`
+	Visibility  SavedSearchVisibility                 `json:"visibility"`
 }
 
 // SavedSearchVisibility defines model for SavedSearchVisibility.
@@ -1762,10 +1763,10 @@ type SavedSearchVisualization string
 
 // SavedSearchVisualizationConfig defines model for SavedSearchVisualizationConfig.
 type SavedSearchVisualizationConfig struct {
-	CategoryField *string   `json:"category_field"`
-	SeriesFields  *[]string `json:"series_fields,omitempty"`
-	ShowLegend    *bool     `json:"show_legend,omitempty"`
-	ValueField    *string   `json:"value_field"`
+	CategoryField nullable.Nullable[string] `json:"category_field,omitempty"`
+	SeriesFields  *[]string                 `json:"series_fields,omitempty"`
+	ShowLegend    *bool                     `json:"show_legend,omitempty"`
+	ValueField    nullable.Nullable[string] `json:"value_field,omitempty"`
 }
 
 // ScheduleItem defines model for ScheduleItem.
@@ -1777,13 +1778,13 @@ type ScheduleItem struct {
 	Enabled bool `json:"enabled"`
 
 	// NextRunAt Next scheduled evaluation from Temporal; null while paused.
-	NextRunAt *time.Time `json:"next_run_at"`
+	NextRunAt nullable.Nullable[time.Time] `json:"next_run_at,omitempty"`
 }
 
 // ServiceAccount defines model for ServiceAccount.
 type ServiceAccount struct {
-	Description *string            `json:"description"`
-	Id          openapi_types.UUID `json:"id"`
+	Description nullable.Nullable[string] `json:"description,omitempty"`
+	Id          openapi_types.UUID        `json:"id"`
 
 	// Name Immutable name, unique within the organization.
 	Name           string             `json:"name"`
@@ -1796,16 +1797,16 @@ type ServiceAccountRole string
 
 // Settings defines model for Settings.
 type Settings struct {
-	Databases       []string `json:"databases"`
-	Environment     string   `json:"environment"`
-	FrontendUrl     *string  `json:"frontend_url"`
-	GmsUrl          string   `json:"gms_url"`
-	IntervalMinutes int32    `json:"interval_minutes"`
+	Databases       []string                  `json:"databases"`
+	Environment     string                    `json:"environment"`
+	FrontendUrl     nullable.Nullable[string] `json:"frontend_url,omitempty"`
+	GmsUrl          string                    `json:"gms_url"`
+	IntervalMinutes int32                     `json:"interval_minutes"`
 
 	// PlatformInstance Stable identity shared with the rawtree-datahub ingestion source.
-	PlatformInstance string        `json:"platform_instance"`
-	SampleValues     *SampleValues `json:"sample_values"`
-	TableFilter      *TableFilter  `json:"table_filter"`
+	PlatformInstance string                          `json:"platform_instance"`
+	SampleValues     nullable.Nullable[SampleValues] `json:"sample_values,omitempty"`
+	TableFilter      nullable.Nullable[TableFilter]  `json:"table_filter,omitempty"`
 }
 
 // SinkDelivery defines model for SinkDelivery.
@@ -1825,7 +1826,7 @@ type SinkInput struct {
 // SinkInput0 defines model for SinkInput.0.
 type SinkInput0 struct {
 	// Id Existing sink ID. Omit when adding a sink.
-	Id *string `json:"id"`
+	Id nullable.Nullable[string] `json:"id,omitempty"`
 
 	// Settings Omit on update to preserve the configured URL and headers.
 	Settings *HttpSinkSettingsInput `json:"settings,omitempty"`
@@ -1838,9 +1839,9 @@ type SinkInput0Type string
 // SinkInput1 defines model for SinkInput.1.
 type SinkInput1 struct {
 	// Id Existing sink ID. Omit when adding a sink.
-	Id       *string           `json:"id"`
-	Settings TableSinkSettings `json:"settings"`
-	Type     SinkInput1Type    `json:"type"`
+	Id       nullable.Nullable[string] `json:"id,omitempty"`
+	Settings TableSinkSettings         `json:"settings"`
+	Type     SinkInput1Type            `json:"type"`
 }
 
 // SinkInput1Type defines model for SinkInput.1.Type.
@@ -1849,7 +1850,7 @@ type SinkInput1Type string
 // SinkInput2 defines model for SinkInput.2.
 type SinkInput2 struct {
 	// Id Existing sink ID. Omit when adding a sink.
-	Id *string `json:"id"`
+	Id nullable.Nullable[string] `json:"id,omitempty"`
 
 	// Settings Where a Slack sink posts: a channel ID, or a channel name that is resolved
 	// to its ID when the sink is saved. The RawTree app must be a member of
@@ -1863,8 +1864,8 @@ type SinkInput2Type string
 
 // SinkPatch Changes to one sink. Settings omitted here keep their stored values.
 type SinkPatch struct {
-	Settings SinkPatch_Settings `json:"settings"`
-	Type     *SinkType          `json:"type"`
+	Settings SinkPatch_Settings          `json:"settings"`
+	Type     nullable.Nullable[SinkType] `json:"type,omitempty"`
 }
 
 // SinkPatch_Settings defines model for SinkPatch.Settings.
@@ -1926,11 +1927,11 @@ type SlackSinkSettings struct {
 // private channels.
 type SlackSinkSettingsInput struct {
 	// ChannelId Slack channel ID, such as `C0123456789`. Set this or `channel_name`.
-	ChannelId *string `json:"channel_id"`
+	ChannelId nullable.Nullable[string] `json:"channel_id,omitempty"`
 
 	// ChannelName Slack channel name, such as `alerts` or `#alerts`. Set this or
 	// `channel_id`. The sink converts the name to an ID when it is saved.
-	ChannelName *string `json:"channel_name"`
+	ChannelName nullable.Nullable[string] `json:"channel_name,omitempty"`
 
 	// IntegrationId A Slack integration connected to the workflow's organization.
 	IntegrationId string `json:"integration_id"`
@@ -1939,19 +1940,19 @@ type SlackSinkSettingsInput struct {
 // SlackSinkSettingsPatch Changes to a Slack sink. A new `channel_id` or `channel_name` replaces the
 // channel; omitted fields keep their stored values.
 type SlackSinkSettingsPatch struct {
-	ChannelId     *string `json:"channel_id"`
-	ChannelName   *string `json:"channel_name"`
-	IntegrationId *string `json:"integration_id"`
+	ChannelId     nullable.Nullable[string] `json:"channel_id,omitempty"`
+	ChannelName   nullable.Nullable[string] `json:"channel_name,omitempty"`
+	IntegrationId nullable.Nullable[string] `json:"integration_id,omitempty"`
 }
 
 // SnapshotPresentation defines model for SnapshotPresentation.
 type SnapshotPresentation struct {
-	ActiveTab           SnapshotTab                    `json:"active_tab"`
-	ActiveView          SavedSearchVisualization       `json:"active_view"`
-	ShowTable           bool                           `json:"show_table"`
-	Visualization       *SavedSearchVisualization      `json:"visualization"`
-	VisualizationConfig SavedSearchVisualizationConfig `json:"visualization_config"`
-	VisualizationSpan   string                         `json:"visualization_span"`
+	ActiveTab           SnapshotTab                                 `json:"active_tab"`
+	ActiveView          SavedSearchVisualization                    `json:"active_view"`
+	ShowTable           bool                                        `json:"show_table"`
+	Visualization       nullable.Nullable[SavedSearchVisualization] `json:"visualization,omitempty"`
+	VisualizationConfig SavedSearchVisualizationConfig              `json:"visualization_config"`
+	VisualizationSpan   string                                      `json:"visualization_span"`
 }
 
 // SnapshotQuery defines model for SnapshotQuery.
@@ -1973,14 +1974,14 @@ type SnapshotResponse struct {
 
 // SnapshotSummary defines model for SnapshotSummary.
 type SnapshotSummary struct {
-	CreatedAt         string                `json:"created_at"`
-	DocumentSizeBytes int64                 `json:"document_size_bytes"`
-	Id                string                `json:"id"`
-	Name              string                `json:"name"`
-	SearchId          *string               `json:"search_id"`
-	SourceDescription *string               `json:"source_description"`
-	SourceName        *string               `json:"source_name"`
-	Visibility        SavedSearchVisibility `json:"visibility"`
+	CreatedAt         string                    `json:"created_at"`
+	DocumentSizeBytes int64                     `json:"document_size_bytes"`
+	Id                string                    `json:"id"`
+	Name              string                    `json:"name"`
+	SearchId          nullable.Nullable[string] `json:"search_id,omitempty"`
+	SourceDescription nullable.Nullable[string] `json:"source_description,omitempty"`
+	SourceName        nullable.Nullable[string] `json:"source_name,omitempty"`
+	Visibility        SavedSearchVisibility     `json:"visibility"`
 }
 
 // SnapshotTab defines model for SnapshotTab.
@@ -2047,11 +2048,11 @@ type SplFieldValueCount struct {
 
 // SplFunctionCapability defines model for SplFunctionCapability.
 type SplFunctionCapability struct {
-	Arity         *int32           `json:"arity"`
-	FieldArgument SplFieldArgument `json:"field_argument"`
-	Kind          SplFunctionKind  `json:"kind"`
-	Name          string           `json:"name"`
-	Syntax        string           `json:"syntax"`
+	Arity         nullable.Nullable[int32] `json:"arity,omitempty"`
+	FieldArgument SplFieldArgument         `json:"field_argument"`
+	Kind          SplFunctionKind          `json:"kind"`
+	Name          string                   `json:"name"`
+	Syntax        string                   `json:"syntax"`
 }
 
 // SplFunctionKind defines model for SplFunctionKind.
@@ -2065,47 +2066,47 @@ type SplResultKind string
 
 // SplSearchDataset defines model for SplSearchDataset.
 type SplSearchDataset struct {
-	Data       []any                     `json:"data"`
-	Hints      *[]string                 `json:"hints"`
-	Meta       []QueryResponseColumnMeta `json:"meta"`
-	Rows       int64                     `json:"rows"`
-	Statistics QueryResponseStatistics   `json:"statistics"`
-	Truncated  bool                      `json:"truncated"`
+	Data       []any                       `json:"data"`
+	Hints      nullable.Nullable[[]string] `json:"hints,omitempty"`
+	Meta       []QueryResponseColumnMeta   `json:"meta"`
+	Rows       int64                       `json:"rows"`
+	Statistics QueryResponseStatistics     `json:"statistics"`
+	Truncated  bool                        `json:"truncated"`
 }
 
 // SplSearchRequest defines model for SplSearchRequest.
 type SplSearchRequest struct {
-	Earliest               *string `json:"earliest"`
-	IncludeFieldStatistics *bool   `json:"include_field_statistics,omitempty"`
-	Latest                 *string `json:"latest"`
-	QueryId                *string `json:"query_id"`
-	Spl                    string  `json:"spl"`
-	StreamProgress         *bool   `json:"stream_progress,omitempty"`
+	Earliest               nullable.Nullable[string] `json:"earliest,omitempty"`
+	IncludeFieldStatistics *bool                     `json:"include_field_statistics,omitempty"`
+	Latest                 nullable.Nullable[string] `json:"latest,omitempty"`
+	QueryId                nullable.Nullable[string] `json:"query_id,omitempty"`
+	Spl                    string                    `json:"spl"`
+	StreamProgress         *bool                     `json:"stream_progress,omitempty"`
 }
 
 // SplSearchResponse defines model for SplSearchResponse.
 type SplSearchResponse struct {
-	Data            []any                     `json:"data"`
-	FieldStatistics *[]SplFieldStatistic      `json:"field_statistics"`
-	Hints           *[]string                 `json:"hints"`
-	Meta            []QueryResponseColumnMeta `json:"meta"`
-	RawEvents       *SplSearchDataset         `json:"raw_events"`
-	ResultFormat    *SplResultFormat          `json:"result_format"`
-	ResultKind      SplResultKind             `json:"result_kind"`
-	Rows            int64                     `json:"rows"`
-	Spl             string                    `json:"spl"`
-	Stages          []SplSearchStage          `json:"stages"`
-	Statistics      QueryResponseStatistics   `json:"statistics"`
-	Timeline        []SplTimelinePoint        `json:"timeline"`
-	Truncated       bool                      `json:"truncated"`
+	Data            []any                                  `json:"data"`
+	FieldStatistics nullable.Nullable[[]SplFieldStatistic] `json:"field_statistics,omitempty"`
+	Hints           nullable.Nullable[[]string]            `json:"hints,omitempty"`
+	Meta            []QueryResponseColumnMeta              `json:"meta"`
+	RawEvents       nullable.Nullable[SplSearchDataset]    `json:"raw_events,omitempty"`
+	ResultFormat    nullable.Nullable[SplResultFormat]     `json:"result_format,omitempty"`
+	ResultKind      SplResultKind                          `json:"result_kind"`
+	Rows            int64                                  `json:"rows"`
+	Spl             string                                 `json:"spl"`
+	Stages          []SplSearchStage                       `json:"stages"`
+	Statistics      QueryResponseStatistics                `json:"statistics"`
+	Timeline        []SplTimelinePoint                     `json:"timeline"`
+	Truncated       bool                                   `json:"truncated"`
 }
 
 // SplSearchStage defines model for SplSearchStage.
 type SplSearchStage struct {
-	Command    string `json:"command"`
-	Expression string `json:"expression"`
-	OutputRows *int64 `json:"output_rows"`
-	Truncated  bool   `json:"truncated"`
+	Command    string                   `json:"command"`
+	Expression string                   `json:"expression"`
+	OutputRows nullable.Nullable[int64] `json:"output_rows,omitempty"`
+	Truncated  bool                     `json:"truncated"`
 }
 
 // SplTimelinePoint defines model for SplTimelinePoint.
@@ -2130,28 +2131,28 @@ type SubmitFeedback struct {
 	Category  Category  `json:"category"`
 
 	// ClusterId Defaults to the credential's cluster for API keys and workload tokens.
-	ClusterId *openapi_types.UUID `json:"cluster_id"`
+	ClusterId nullable.Nullable[openapi_types.UUID] `json:"cluster_id,omitempty"`
 
 	// Extra Additional JSON fields, including nested objects and arrays.
-	Extra *map[string]any `json:"extra"`
+	Extra nullable.Nullable[map[string]any] `json:"extra,omitempty"`
 
 	// Message Nonblank feedback, limited to 16 KiB of UTF-8 text.
 	Message string `json:"message"`
 
 	// OrganizationId Defaults to the credential scope or the supplied cluster's organization.
-	OrganizationId *openapi_types.UUID `json:"organization_id"`
+	OrganizationId nullable.Nullable[openapi_types.UUID] `json:"organization_id,omitempty"`
 }
 
 // SyncStatus defines model for SyncStatus.
 type SyncStatus struct {
-	ColumnsSynced  int32   `json:"columns_synced"`
-	Error          *string `json:"error"`
-	LastFinishedAt *string `json:"last_finished_at"`
-	LastStartedAt  *string `json:"last_started_at"`
-	LastSuccessAt  *string `json:"last_success_at"`
-	NextSyncAt     *string `json:"next_sync_at"`
-	State          string  `json:"state"`
-	TablesSynced   int32   `json:"tables_synced"`
+	ColumnsSynced  int32                     `json:"columns_synced"`
+	Error          nullable.Nullable[string] `json:"error,omitempty"`
+	LastFinishedAt nullable.Nullable[string] `json:"last_finished_at,omitempty"`
+	LastStartedAt  nullable.Nullable[string] `json:"last_started_at,omitempty"`
+	LastSuccessAt  nullable.Nullable[string] `json:"last_success_at,omitempty"`
+	NextSyncAt     nullable.Nullable[string] `json:"next_sync_at,omitempty"`
+	State          string                    `json:"state"`
+	TablesSynced   int32                     `json:"tables_synced"`
 }
 
 // TableFilter defines model for TableFilter.
@@ -2238,7 +2239,7 @@ type TableSettingsResponse struct {
 	CanUpdate bool `json:"can_update"`
 
 	// ReplacingEnable Effective value, or null when the engine does not support replacing_enable.
-	ReplacingEnable *bool                   `json:"replacing_enable"`
+	ReplacingEnable nullable.Nullable[bool] `json:"replacing_enable,omitempty"`
 	Settings        []EffectiveTableSetting `json:"settings"`
 	SortingKey      string                  `json:"sorting_key"`
 }
@@ -2251,8 +2252,8 @@ type TableSinkSettings struct {
 
 // TableSinkSettingsPatch defines model for TableSinkSettingsPatch.
 type TableSinkSettingsPatch struct {
-	Database *string `json:"database"`
-	Table    *string `json:"table"`
+	Database nullable.Nullable[string] `json:"database,omitempty"`
+	Table    nullable.Nullable[string] `json:"table,omitempty"`
 }
 
 // TableStorageResponse defines model for TableStorageResponse.
@@ -2285,31 +2286,31 @@ type TablesResponse struct {
 
 // UpdateClusterRequest defines model for UpdateClusterRequest.
 type UpdateClusterRequest struct {
-	IdleTimeoutMinutes *int64  `json:"idle_timeout_minutes"`
-	Name               *string `json:"name"`
+	IdleTimeoutMinutes nullable.Nullable[int64]  `json:"idle_timeout_minutes,omitempty"`
+	Name               nullable.Nullable[string] `json:"name,omitempty"`
 }
 
 // UpdateConnectorRequest defines model for UpdateConnectorRequest.
 type UpdateConnectorRequest struct {
-	Destinations *[]ConnectorDestinationRequest `json:"destinations"`
-	Name         *string                        `json:"name"`
-	Settings     *map[string]any                `json:"settings"`
-	Status       *ConnectorStatus               `json:"status"`
+	Destinations nullable.Nullable[[]ConnectorDestinationRequest] `json:"destinations,omitempty"`
+	Name         nullable.Nullable[string]                        `json:"name,omitempty"`
+	Settings     nullable.Nullable[map[string]any]                `json:"settings,omitempty"`
+	Status       nullable.Nullable[ConnectorStatus]               `json:"status,omitempty"`
 }
 
 // UpdateSavedSearchRequest defines model for UpdateSavedSearchRequest.
 type UpdateSavedSearchRequest struct {
-	Database                 *string                         `json:"database"`
-	Description              *string                         `json:"description"`
-	Earliest                 *string                         `json:"earliest"`
-	Latest                   *string                         `json:"latest"`
-	Name                     *string                         `json:"name"`
-	ShowTable                *bool                           `json:"show_table"`
-	Spl                      *string                         `json:"spl"`
-	Visibility               *SavedSearchVisibility          `json:"visibility"`
-	Visualization            *SavedSearchVisualization       `json:"visualization"`
-	VisualizationConfig      *SavedSearchVisualizationConfig `json:"visualization_config"`
-	VisualizationSpanMinutes *int32                          `json:"visualization_span_minutes"`
+	Database                 nullable.Nullable[string]                         `json:"database,omitempty"`
+	Description              nullable.Nullable[string]                         `json:"description,omitempty"`
+	Earliest                 nullable.Nullable[string]                         `json:"earliest,omitempty"`
+	Latest                   nullable.Nullable[string]                         `json:"latest,omitempty"`
+	Name                     nullable.Nullable[string]                         `json:"name,omitempty"`
+	ShowTable                nullable.Nullable[bool]                           `json:"show_table,omitempty"`
+	Spl                      nullable.Nullable[string]                         `json:"spl,omitempty"`
+	Visibility               nullable.Nullable[SavedSearchVisibility]          `json:"visibility,omitempty"`
+	Visualization            nullable.Nullable[SavedSearchVisualization]       `json:"visualization,omitempty"`
+	VisualizationConfig      nullable.Nullable[SavedSearchVisualizationConfig] `json:"visualization_config,omitempty"`
+	VisualizationSpanMinutes nullable.Nullable[int32]                          `json:"visualization_span_minutes,omitempty"`
 }
 
 // UpdateSnapshotRequest defines model for UpdateSnapshotRequest.
@@ -2323,10 +2324,10 @@ type UpdateTableRequest struct {
 	Settings *map[string]TableSettingValue `json:"settings,omitempty"`
 
 	// SortingKey Comma-separated SQL expressions for the custom sorting key.
-	SortingKey *string `json:"sorting_key"`
+	SortingKey nullable.Nullable[string] `json:"sorting_key,omitempty"`
 
 	// Ttl Row-deletion TTL expression, optionally followed by DELETE WHERE <condition>.
-	Ttl *string `json:"ttl"`
+	Ttl nullable.Nullable[string] `json:"ttl,omitempty"`
 }
 
 // UpdateTableResponse defines model for UpdateTableResponse.
@@ -2339,7 +2340,7 @@ type UpdateTableResponse struct {
 	Table      string         `json:"table"`
 
 	// Ttl Stored row-deletion TTL expression, or null when no TTL is configured.
-	Ttl *string `json:"ttl"`
+	Ttl nullable.Nullable[string] `json:"ttl,omitempty"`
 }
 
 // UpdateTableSettingsRequest defines model for UpdateTableSettingsRequest.
@@ -2360,25 +2361,25 @@ type UpdateTableSettingsRequest1 struct {
 // UpdateWorkflow defines model for UpdateWorkflow.
 type UpdateWorkflow struct {
 	// Description Omit to preserve the description; null or blank text clears it.
-	Description *string                 `json:"description"`
-	Name        *string                 `json:"name"`
-	Query       *UpdateWorkflowQuery    `json:"query"`
-	Schedule    *UpdateWorkflowSchedule `json:"schedule"`
-	Sinks       *[]SinkInput            `json:"sinks"`
+	Description nullable.Nullable[string]                 `json:"description,omitempty"`
+	Name        nullable.Nullable[string]                 `json:"name,omitempty"`
+	Query       nullable.Nullable[UpdateWorkflowQuery]    `json:"query,omitempty"`
+	Schedule    nullable.Nullable[UpdateWorkflowSchedule] `json:"schedule,omitempty"`
+	Sinks       nullable.Nullable[[]SinkInput]            `json:"sinks,omitempty"`
 }
 
 // UpdateWorkflowQuery defines model for UpdateWorkflowQuery.
 type UpdateWorkflowQuery struct {
-	Database *string `json:"database"`
-	Sql      *string `json:"sql"`
+	Database nullable.Nullable[string] `json:"database,omitempty"`
+	Sql      nullable.Nullable[string] `json:"sql,omitempty"`
 }
 
 // UpdateWorkflowSchedule Omitted fields keep their current values. `cron` is required when
 // scheduling a manual-only workflow.
 type UpdateWorkflowSchedule struct {
 	// Cron Example: */30 * * * * *
-	Cron    *string `json:"cron"`
-	Enabled *bool   `json:"enabled"`
+	Cron    nullable.Nullable[string] `json:"cron,omitempty"`
+	Enabled nullable.Nullable[bool]   `json:"enabled,omitempty"`
 }
 
 // VerifyS3AccessRequest defines model for VerifyS3AccessRequest.
@@ -2392,56 +2393,56 @@ type VerifyS3AccessRequest struct {
 // WorkflowDefinition defines model for WorkflowDefinition.
 type WorkflowDefinition struct {
 	// Description Optional free-form text. Surrounding whitespace is trimmed and blank values are stored as null.
-	Description *string           `json:"description"`
-	Name        string            `json:"name"`
-	Query       WorkflowQuery     `json:"query"`
-	Schedule    *WorkflowSchedule `json:"schedule"`
-	Sinks       *[]SinkInput      `json:"sinks,omitempty"`
+	Description nullable.Nullable[string]           `json:"description,omitempty"`
+	Name        string                              `json:"name"`
+	Query       WorkflowQuery                       `json:"query"`
+	Schedule    nullable.Nullable[WorkflowSchedule] `json:"schedule,omitempty"`
+	Sinks       *[]SinkInput                        `json:"sinks,omitempty"`
 }
 
 // WorkflowItem defines model for WorkflowItem.
 type WorkflowItem struct {
-	CreatedAt   string        `json:"created_at"`
-	Description *string       `json:"description"`
-	Id          string        `json:"id"`
-	Name        string        `json:"name"`
-	Query       WorkflowQuery `json:"query"`
-	Revision    int64         `json:"revision"`
-	Schedule    *ScheduleItem `json:"schedule"`
-	Sinks       []SinkView    `json:"sinks"`
-	UpdatedAt   string        `json:"updated_at"`
+	CreatedAt   string                          `json:"created_at"`
+	Description nullable.Nullable[string]       `json:"description,omitempty"`
+	Id          string                          `json:"id"`
+	Name        string                          `json:"name"`
+	Query       WorkflowQuery                   `json:"query"`
+	Revision    int64                           `json:"revision"`
+	Schedule    nullable.Nullable[ScheduleItem] `json:"schedule,omitempty"`
+	Sinks       []SinkView                      `json:"sinks"`
+	UpdatedAt   string                          `json:"updated_at"`
 }
 
 // WorkflowLog defines model for WorkflowLog.
 type WorkflowLog struct {
-	AttemptId        *string `json:"attempt_id"`
-	DurationMs       *int64  `json:"duration_ms"`
-	ErrorCode        *string `json:"error_code"`
-	ErrorMessage     *string `json:"error_message"`
-	EventId          string  `json:"event_id"`
-	EventType        string  `json:"event_type"`
-	MatchCount       *int64  `json:"match_count"`
-	MatchEventId     *string `json:"match_event_id"`
-	Outcome          string  `json:"outcome"`
-	PayloadOmitted   *bool   `json:"payload_omitted,omitempty"`
-	QueryDurationMs  *int64  `json:"query_duration_ms"`
-	ReadRows         *int64  `json:"read_rows"`
-	RowData          any     `json:"row_data,omitempty"`
-	RunId            *string `json:"run_id"`
-	SinkId           *string `json:"sink_id"`
-	SinkType         *string `json:"sink_type"`
-	StatusCode       *int32  `json:"status_code"`
-	TimestampMs      int64   `json:"timestamp_ms"`
-	WorkflowRevision int64   `json:"workflow_revision"`
-	WrittenRows      *int64  `json:"written_rows"`
+	AttemptId        nullable.Nullable[string] `json:"attempt_id,omitempty"`
+	DurationMs       nullable.Nullable[int64]  `json:"duration_ms,omitempty"`
+	ErrorCode        nullable.Nullable[string] `json:"error_code,omitempty"`
+	ErrorMessage     nullable.Nullable[string] `json:"error_message,omitempty"`
+	EventId          string                    `json:"event_id"`
+	EventType        string                    `json:"event_type"`
+	MatchCount       nullable.Nullable[int64]  `json:"match_count,omitempty"`
+	MatchEventId     nullable.Nullable[string] `json:"match_event_id,omitempty"`
+	Outcome          string                    `json:"outcome"`
+	PayloadOmitted   *bool                     `json:"payload_omitted,omitempty"`
+	QueryDurationMs  nullable.Nullable[int64]  `json:"query_duration_ms,omitempty"`
+	ReadRows         nullable.Nullable[int64]  `json:"read_rows,omitempty"`
+	RowData          any                       `json:"row_data,omitempty"`
+	RunId            nullable.Nullable[string] `json:"run_id,omitempty"`
+	SinkId           nullable.Nullable[string] `json:"sink_id,omitempty"`
+	SinkType         nullable.Nullable[string] `json:"sink_type,omitempty"`
+	StatusCode       nullable.Nullable[int32]  `json:"status_code,omitempty"`
+	TimestampMs      int64                     `json:"timestamp_ms"`
+	WorkflowRevision int64                     `json:"workflow_revision"`
+	WrittenRows      nullable.Nullable[int64]  `json:"written_rows,omitempty"`
 }
 
 // WorkflowLogs defines model for WorkflowLogs.
 type WorkflowLogs struct {
-	From       int64         `json:"from"`
-	Logs       []WorkflowLog `json:"logs"`
-	NextCursor *string       `json:"next_cursor"`
-	To         int64         `json:"to"`
+	From       int64                     `json:"from"`
+	Logs       []WorkflowLog             `json:"logs"`
+	NextCursor nullable.Nullable[string] `json:"next_cursor,omitempty"`
+	To         int64                     `json:"to"`
 }
 
 // WorkflowQuery defines model for WorkflowQuery.
@@ -2453,9 +2454,9 @@ type WorkflowQuery struct {
 // WorkflowRun defines model for WorkflowRun.
 type WorkflowRun struct {
 	// Deliveries One entry per sink the run handed rows to, ordered by sink ID.
-	Deliveries []SinkDelivery `json:"deliveries"`
-	FinishedAt *time.Time     `json:"finished_at"`
-	Id         string         `json:"id"`
+	Deliveries []SinkDelivery               `json:"deliveries"`
+	FinishedAt nullable.Nullable[time.Time] `json:"finished_at,omitempty"`
+	Id         string                       `json:"id"`
 
 	// Parameters Values bound to the SQL's placeholders, as sent to RawTree. Empty for
 	// scheduled runs and manual runs without parameters.
@@ -2489,8 +2490,8 @@ type WorkflowRunStatus string
 
 // WorkflowRuns defines model for WorkflowRuns.
 type WorkflowRuns struct {
-	NextCursor *string       `json:"next_cursor"`
-	Runs       []WorkflowRun `json:"runs"`
+	NextCursor nullable.Nullable[string] `json:"next_cursor,omitempty"`
+	Runs       []WorkflowRun             `json:"runs"`
 }
 
 // WorkflowSchedule defines model for WorkflowSchedule.
@@ -2502,17 +2503,17 @@ type WorkflowSchedule struct {
 
 // WorkloadFederationIssuer defines model for WorkloadFederationIssuer.
 type WorkloadFederationIssuer struct {
-	CreatedAt   time.Time          `json:"created_at"`
-	Description *string            `json:"description"`
-	Id          openapi_types.UUID `json:"id"`
+	CreatedAt   time.Time                 `json:"created_at"`
+	Description nullable.Nullable[string] `json:"description,omitempty"`
+	Id          openapi_types.UUID        `json:"id"`
 
 	// IssuerUrl Exact expected token issuer. Stored without URL normalization.
-	IssuerUrl      string             `json:"issuer_url"`
-	JwksSource     JwksSource         `json:"jwks_source"`
-	JwksUrl        *string            `json:"jwks_url"`
-	Name           string             `json:"name"`
-	OrganizationId openapi_types.UUID `json:"organization_id"`
-	UpdatedAt      time.Time          `json:"updated_at"`
+	IssuerUrl      string                    `json:"issuer_url"`
+	JwksSource     JwksSource                `json:"jwks_source"`
+	JwksUrl        nullable.Nullable[string] `json:"jwks_url,omitempty"`
+	Name           string                    `json:"name"`
+	OrganizationId openapi_types.UUID        `json:"organization_id"`
+	UpdatedAt      time.Time                 `json:"updated_at"`
 }
 
 // WorkloadFederationRule defines model for WorkloadFederationRule.
@@ -2526,9 +2527,9 @@ type WorkloadFederationRule struct {
 	CreatedAt       time.Time          `json:"created_at"`
 
 	// Database Default database, not a restriction on database-role grants.
-	Database      string    `json:"database"`
-	DatabaseRoles *[]string `json:"database_roles"`
-	Description   *string   `json:"description"`
+	Database      string                      `json:"database"`
+	DatabaseRoles nullable.Nullable[[]string] `json:"database_roles,omitempty"`
+	Description   nullable.Nullable[string]   `json:"description,omitempty"`
 
 	// Enabled Stored policy state only. This iteration does not enable authentication.
 	Enabled        bool               `json:"enabled"`
@@ -2538,10 +2539,10 @@ type WorkloadFederationRule struct {
 	OrganizationId openapi_types.UUID `json:"organization_id"`
 
 	// Permission Exactly one of permission or database_roles is required, as for API keys.
-	Permission    *string            `json:"permission"`
-	PrincipalId   openapi_types.UUID `json:"principal_id"`
-	PrincipalType PrincipalType      `json:"principal_type"`
-	UpdatedAt     time.Time          `json:"updated_at"`
+	Permission    nullable.Nullable[string] `json:"permission,omitempty"`
+	PrincipalId   openapi_types.UUID        `json:"principal_id"`
+	PrincipalType PrincipalType             `json:"principal_type"`
+	UpdatedAt     time.Time                 `json:"updated_at"`
 }
 
 // ApiKeysListParams defines parameters for ApiKeysList.

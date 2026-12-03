@@ -8,3 +8,6 @@ output-options:
   response-type-suffix: Resp
   # Client is the hand-written entry point in client.go.
   client-type-name: BaseClient
+  # Optional nullable fields become nullable.Nullable[T], which tells "not set"
+  # (left out of the JSON) apart from an explicit null.
+  nullable-type: true
