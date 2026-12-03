@@ -139,3 +139,11 @@ func TestDefaultTimeout(t *testing.T) {
 		t.Error("WithHTTPClient must replace the default")
 	}
 }
+
+// The HTTP status must win over a status key in the error body.
+func TestCheckResponseKeepsStatus(t *testing.T) {
+	err := CheckResponse(http.StatusNotFound, []byte(`{"error":"not_found","message":"m","hint":"","status":200,"body":"x"}`))
+	if !IsNotFound(err) || err.(*APIError).Body != `{"error":"not_found","message":"m","hint":"","status":200,"body":"x"}` {
+		t.Errorf("got %#v", err)
+	}
+}
