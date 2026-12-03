@@ -15282,6 +15282,12 @@
               "null"
             ]
           },
+          "error_hint": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "duration_ms": {
             "type": [
               "integer",
@@ -15429,6 +15435,44 @@
             "propertyNames": {
               "type": "string"
             }
+          },
+          "error": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/WorkflowRunError",
+                "description": "Why a failed or timed-out run's evaluation stopped. Null for other\nruns, failures in delivery, and failures whose logs are not yet\navailable."
+              }
+            ]
+          }
+        }
+      },
+      "WorkflowRunError": {
+        "type": "object",
+        "description": "The error that ended a run's evaluation.",
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Stable code, for example `query_failed`."
+          },
+          "message": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The database error when the query failed. Null for other codes."
+          },
+          "hint": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "How to fix the query, when the error has a known fix."
           }
         }
       },
