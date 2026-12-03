@@ -1,0 +1,10 @@
+module github.com/rawtreedb/rawtree-sdk-go
+
+go 1.26.0
+
+require (
+	github.com/google/uuid v1.6.0
+	github.com/oapi-codegen/runtime v1.9.1
+)
+
+require github.com/apapsch/go-jsonmerge/v2 v2.0.0 // indirect

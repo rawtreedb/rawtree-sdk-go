@@ -1,0 +1,66 @@
+name: Update SDK
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      spec_url:
+        description: OpenAPI spec URL. Leave empty for production.
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-sdk
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      RAWTREE_OPENAPI_URL: ${{ inputs.spec_url || 'https://api.rawtree.com/v1/openapi.json' }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      # Pretty-print so the pull request diff shows each changed line of the spec.
+      - run: curl -sfS "$RAWTREE_OPENAPI_URL" | python3 -m json.tool --indent 2 > openapi.json
+      - run: go generate ./...
+      # PRs opened with GITHUB_TOKEN don't trigger CI, so check here and
+      # report the result in the PR instead.
+      - id: checks
+        continue-on-error: true
+        run: go vet ./... && go test ./...
+      - id: pr
+        uses: peter-evans/create-pull-request@v8
+        with:
+          # Keep runs from a non-production spec off the production PR's branch.
+          branch: ${{ inputs.spec_url && 'chore/update-sdk-preview' || 'chore/update-sdk' }}
+          draft: ${{ inputs.spec_url != '' }}
+          delete-branch: true
+          add-paths: |
+            openapi.json
+            rawtree.gen.go
+          commit-message: "chore: regenerate from the OpenAPI spec"
+          title: "${{ inputs.spec_url && 'chore: preview from a non-production spec' || 'chore: regenerate from the OpenAPI spec' }}"
+          reviewers: ${{ vars.SDK_UPDATE_REVIEWERS }}
+          body: |
+            Regenerated from ${{ env.RAWTREE_OPENAPI_URL }}.
+
+            ${{ steps.checks.outcome == 'success' && 'Vet and tests pass.' || 'Vet or tests failed. The hand-written code in `client.go` may need updating.' }} See the [workflow run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}).
+      - name: Summarize
+        env:
+          OPERATION: ${{ steps.pr.outputs.pull-request-operation }}
+          PR_URL: ${{ steps.pr.outputs.pull-request-url }}
+        run: |
+          case "$OPERATION" in
+            created|updated) echo "SDK changes found. Pull request $OPERATION: $PR_URL" ;;
+            closed) echo "The generated SDK matches \`main\` again, so the open pull request was closed." ;;
+            *) echo "No SDK changes. The generated code matches \`main\`, so no pull request was opened." ;;
+          esac | tee -a "$GITHUB_STEP_SUMMARY"
+      - if: steps.checks.outcome == 'failure'
+        run: exit 1

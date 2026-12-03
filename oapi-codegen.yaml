@@ -1,0 +1,10 @@
+package: rawtree
+generate:
+  models: true
+  client: true
+output: rawtree.gen.go
+output-options:
+  # The spec has a QueryFormatResponse schema and a queryFormat operation.
+  response-type-suffix: Resp
+  # Client is the hand-written entry point in client.go.
+  client-type-name: BaseClient
