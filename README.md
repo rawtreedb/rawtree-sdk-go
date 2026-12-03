@@ -58,3 +58,7 @@ To regenerate locally:
 ```sh
 go generate ./...
 ```
+
+## License
+
+[Mozilla Public License 2.0](LICENSE)
