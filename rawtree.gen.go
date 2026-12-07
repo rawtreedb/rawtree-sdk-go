@@ -1151,7 +1151,7 @@ type CreateWorkflowRun struct {
 	// Parameters Values for the workflow SQL's `{name:Type}` placeholders, keyed by name.
 	// RawTree parses each value as the placeholder's type. An omitted
 	// `Nullable` placeholder is NULL; any other omitted placeholder fails the run.
-	Parameters *map[string]WorkflowRunParameterValue `json:"parameters,omitempty"`
+	Parameters *map[string]QueryParameterValue `json:"parameters,omitempty"`
 }
 
 // DatabaseItem defines model for DatabaseItem.
@@ -1575,14 +1575,33 @@ type QueryFormatResponse struct {
 	Formatted string `json:"formatted"`
 }
 
+// QueryParameterValue A string, number, or boolean. Send arrays, maps, and values that do not fit a JSON number as strings in the type's text form, such as ['a','b'].
+type QueryParameterValue struct {
+	union json.RawMessage
+}
+
+// QueryParameterValue0 defines model for QueryParameterValue.0.
+type QueryParameterValue0 = string
+
+// QueryParameterValue1 defines model for QueryParameterValue.1.
+type QueryParameterValue1 = float32
+
+// QueryParameterValue2 defines model for QueryParameterValue.2.
+type QueryParameterValue2 = bool
+
 // QueryRequest defines model for QueryRequest.
 type QueryRequest struct {
 	// Format Optional ClickHouse output format. Defaults to JSON.
 	// JSONEachRowWithProgress streams read-query records; errors after headers
 	// are reported in the body and clients must consume the complete stream.
-	Format  nullable.Nullable[string] `json:"format,omitempty"`
-	QueryId nullable.Nullable[string] `json:"query_id,omitempty"`
-	Sql     string                    `json:"sql"`
+	Format nullable.Nullable[string] `json:"format,omitempty"`
+
+	// Parameters Values for the SQL's `{name:Type}` placeholders, keyed by name. Only read
+	// queries and INSERT ... SELECT accept parameters. RawTree parses each value
+	// as the placeholder's type; an omitted `Nullable` placeholder is NULL.
+	Parameters *map[string]QueryParameterValue `json:"parameters,omitempty"`
+	QueryId    nullable.Nullable[string]       `json:"query_id,omitempty"`
+	Sql        string                          `json:"sql"`
 }
 
 // QueryResponse defines model for QueryResponse.
@@ -2048,11 +2067,14 @@ type SplFieldValueCount struct {
 
 // SplFunctionCapability defines model for SplFunctionCapability.
 type SplFunctionCapability struct {
-	Arity         nullable.Nullable[int32] `json:"arity,omitempty"`
-	FieldArgument SplFieldArgument         `json:"field_argument"`
-	Kind          SplFunctionKind          `json:"kind"`
-	Name          string                   `json:"name"`
-	Syntax        string                   `json:"syntax"`
+	Arity nullable.Nullable[int32] `json:"arity,omitempty"`
+
+	// Commands Aggregate functions list their accepting commands. Eval functions share expression syntax.
+	Commands      *[]string        `json:"commands,omitempty"`
+	FieldArgument SplFieldArgument `json:"field_argument"`
+	Kind          SplFunctionKind  `json:"kind"`
+	Name          string           `json:"name"`
+	Syntax        string           `json:"syntax"`
 }
 
 // SplFunctionKind defines model for SplFunctionKind.
@@ -2481,20 +2503,6 @@ type WorkflowRunError struct {
 	// Message The database error when the query failed. Null for other codes.
 	Message nullable.Nullable[string] `json:"message,omitempty"`
 }
-
-// WorkflowRunParameterValue A string, number, or boolean. Send arrays, maps, and values that do not fit a JSON number as strings in the type's text form, such as ['a','b'].
-type WorkflowRunParameterValue struct {
-	union json.RawMessage
-}
-
-// WorkflowRunParameterValue0 defines model for WorkflowRunParameterValue.0.
-type WorkflowRunParameterValue0 = string
-
-// WorkflowRunParameterValue1 defines model for WorkflowRunParameterValue.1.
-type WorkflowRunParameterValue1 = float32
-
-// WorkflowRunParameterValue2 defines model for WorkflowRunParameterValue.2.
-type WorkflowRunParameterValue2 = bool
 
 // WorkflowRunSource defines model for WorkflowRunSource.
 type WorkflowRunSource string
@@ -4830,6 +4838,124 @@ func (t *InsertSuccessResponse) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsQueryParameterValue0 returns the union data inside the QueryParameterValue as a QueryParameterValue0
+func (t QueryParameterValue) AsQueryParameterValue0() (QueryParameterValue0, error) {
+	var body QueryParameterValue0
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromQueryParameterValue0 overwrites any union data inside the QueryParameterValue as the provided QueryParameterValue0
+func (t *QueryParameterValue) FromQueryParameterValue0(v QueryParameterValue0) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeQueryParameterValue0 performs a merge with any union data inside the QueryParameterValue, using the provided QueryParameterValue0
+func (t *QueryParameterValue) MergeQueryParameterValue0(v QueryParameterValue0) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsQueryParameterValue1 returns the union data inside the QueryParameterValue as a QueryParameterValue1
+func (t QueryParameterValue) AsQueryParameterValue1() (QueryParameterValue1, error) {
+	var body QueryParameterValue1
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromQueryParameterValue1 overwrites any union data inside the QueryParameterValue as the provided QueryParameterValue1
+func (t *QueryParameterValue) FromQueryParameterValue1(v QueryParameterValue1) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeQueryParameterValue1 performs a merge with any union data inside the QueryParameterValue, using the provided QueryParameterValue1
+func (t *QueryParameterValue) MergeQueryParameterValue1(v QueryParameterValue1) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsQueryParameterValue2 returns the union data inside the QueryParameterValue as a QueryParameterValue2
+func (t QueryParameterValue) AsQueryParameterValue2() (QueryParameterValue2, error) {
+	var body QueryParameterValue2
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromQueryParameterValue2 overwrites any union data inside the QueryParameterValue as the provided QueryParameterValue2
+func (t *QueryParameterValue) FromQueryParameterValue2(v QueryParameterValue2) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeQueryParameterValue2 performs a merge with any union data inside the QueryParameterValue, using the provided QueryParameterValue2
+func (t *QueryParameterValue) MergeQueryParameterValue2(v QueryParameterValue2) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// UnmarshalText sets the union from the text of a path, query, header or cookie
+// parameter, which carries no JSON type.
+// Text that is exactly a JSON boolean or number, with nothing around it, is taken as one; anything else is a string.
+func (t *QueryParameterValue) UnmarshalText(text []byte) error {
+	var value any
+	decoder := json.NewDecoder(bytes.NewReader(text))
+	decoder.UseNumber()
+	if len(bytes.TrimSpace(text)) == len(text) && json.Valid(text) && decoder.Decode(&value) == nil {
+		if _, ok := value.(bool); ok {
+			t.union = append(json.RawMessage(nil), text...)
+			return nil
+		}
+		if number, ok := value.(json.Number); ok {
+			t.union = json.RawMessage(number.String())
+			return nil
+		}
+	}
+	b, err := runtime.JSONMarshal(string(text))
+	if err != nil {
+		return err
+	}
+	t.union = b
+	return nil
+}
+
+// Bind implements runtime.Binder, which binds exploded query parameters; see UnmarshalText.
+func (t *QueryParameterValue) Bind(src string) error {
+	return t.UnmarshalText([]byte(src))
+}
+
+func (t QueryParameterValue) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *QueryParameterValue) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsSinkInput0 returns the union data inside the SinkInput as a SinkInput0
 func (t SinkInput) AsSinkInput0() (SinkInput0, error) {
 	var body SinkInput0
@@ -5420,124 +5546,6 @@ func (t UpdateTableSettingsRequest) MarshalJSON() ([]byte, error) {
 }
 
 func (t *UpdateTableSettingsRequest) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsWorkflowRunParameterValue0 returns the union data inside the WorkflowRunParameterValue as a WorkflowRunParameterValue0
-func (t WorkflowRunParameterValue) AsWorkflowRunParameterValue0() (WorkflowRunParameterValue0, error) {
-	var body WorkflowRunParameterValue0
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromWorkflowRunParameterValue0 overwrites any union data inside the WorkflowRunParameterValue as the provided WorkflowRunParameterValue0
-func (t *WorkflowRunParameterValue) FromWorkflowRunParameterValue0(v WorkflowRunParameterValue0) error {
-	b, err := runtime.JSONMarshal(v)
-	t.union = b
-	return err
-}
-
-// MergeWorkflowRunParameterValue0 performs a merge with any union data inside the WorkflowRunParameterValue, using the provided WorkflowRunParameterValue0
-func (t *WorkflowRunParameterValue) MergeWorkflowRunParameterValue0(v WorkflowRunParameterValue0) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsWorkflowRunParameterValue1 returns the union data inside the WorkflowRunParameterValue as a WorkflowRunParameterValue1
-func (t WorkflowRunParameterValue) AsWorkflowRunParameterValue1() (WorkflowRunParameterValue1, error) {
-	var body WorkflowRunParameterValue1
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromWorkflowRunParameterValue1 overwrites any union data inside the WorkflowRunParameterValue as the provided WorkflowRunParameterValue1
-func (t *WorkflowRunParameterValue) FromWorkflowRunParameterValue1(v WorkflowRunParameterValue1) error {
-	b, err := runtime.JSONMarshal(v)
-	t.union = b
-	return err
-}
-
-// MergeWorkflowRunParameterValue1 performs a merge with any union data inside the WorkflowRunParameterValue, using the provided WorkflowRunParameterValue1
-func (t *WorkflowRunParameterValue) MergeWorkflowRunParameterValue1(v WorkflowRunParameterValue1) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsWorkflowRunParameterValue2 returns the union data inside the WorkflowRunParameterValue as a WorkflowRunParameterValue2
-func (t WorkflowRunParameterValue) AsWorkflowRunParameterValue2() (WorkflowRunParameterValue2, error) {
-	var body WorkflowRunParameterValue2
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromWorkflowRunParameterValue2 overwrites any union data inside the WorkflowRunParameterValue as the provided WorkflowRunParameterValue2
-func (t *WorkflowRunParameterValue) FromWorkflowRunParameterValue2(v WorkflowRunParameterValue2) error {
-	b, err := runtime.JSONMarshal(v)
-	t.union = b
-	return err
-}
-
-// MergeWorkflowRunParameterValue2 performs a merge with any union data inside the WorkflowRunParameterValue, using the provided WorkflowRunParameterValue2
-func (t *WorkflowRunParameterValue) MergeWorkflowRunParameterValue2(v WorkflowRunParameterValue2) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// UnmarshalText sets the union from the text of a path, query, header or cookie
-// parameter, which carries no JSON type.
-// Text that is exactly a JSON boolean or number, with nothing around it, is taken as one; anything else is a string.
-func (t *WorkflowRunParameterValue) UnmarshalText(text []byte) error {
-	var value any
-	decoder := json.NewDecoder(bytes.NewReader(text))
-	decoder.UseNumber()
-	if len(bytes.TrimSpace(text)) == len(text) && json.Valid(text) && decoder.Decode(&value) == nil {
-		if _, ok := value.(bool); ok {
-			t.union = append(json.RawMessage(nil), text...)
-			return nil
-		}
-		if number, ok := value.(json.Number); ok {
-			t.union = json.RawMessage(number.String())
-			return nil
-		}
-	}
-	b, err := runtime.JSONMarshal(string(text))
-	if err != nil {
-		return err
-	}
-	t.union = b
-	return nil
-}
-
-// Bind implements runtime.Binder, which binds exploded query parameters; see UnmarshalText.
-func (t *WorkflowRunParameterValue) Bind(src string) error {
-	return t.UnmarshalText([]byte(src))
-}
-
-func (t WorkflowRunParameterValue) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *WorkflowRunParameterValue) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -6228,7 +6236,7 @@ type ClientInterface interface {
 
 	// QueryRunReadOnly Execute a read-only SQL query passed as URL parameters
 	//
-	// Runs SELECT, WITH, EXPLAIN, and DESCRIBE queries with the same parameters, formats, and responses as `POST /v1/query`. Statements that create, change, or remove data or configuration (including `SELECT ... CACHE INTO`) are rejected; send them with `POST /v1/query`. The SQL is part of the URL, so proxies and access logs may record it; use `POST /v1/query` for queries with sensitive literals.
+	// Runs SELECT, WITH, EXPLAIN, and DESCRIBE queries with the same parameters, formats, and responses as `POST /v1/query`. Every other URL parameter except `organization`, `cluster`, and `database` sets the SQL's `{name:Type}` placeholder of that name, with or without the `param_` prefix: `n=21` and `param_n=21` both set `{n:UInt32}`. Use the prefix for placeholders named like a request or scope parameter, such as `param_format`. Statements that create, change, or remove data or configuration (including `SELECT ... CACHE INTO`) are rejected; send them with `POST /v1/query`. The SQL is part of the URL, so proxies and access logs may record it; use `POST /v1/query` for queries with sensitive literals.
 	//
 	// Corresponds with GET /v1/query (the `QueryRunReadOnly` operationId).
 	QueryRunReadOnly(ctx context.Context, params *QueryRunReadOnlyParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -7813,7 +7821,7 @@ func (c *BaseClient) OrganizationsServiceAccountsDelete(ctx context.Context, org
 
 // QueryRunReadOnly Execute a read-only SQL query passed as URL parameters
 //
-// Runs SELECT, WITH, EXPLAIN, and DESCRIBE queries with the same parameters, formats, and responses as `POST /v1/query`. Statements that create, change, or remove data or configuration (including `SELECT ... CACHE INTO`) are rejected; send them with `POST /v1/query`. The SQL is part of the URL, so proxies and access logs may record it; use `POST /v1/query` for queries with sensitive literals.
+// Runs SELECT, WITH, EXPLAIN, and DESCRIBE queries with the same parameters, formats, and responses as `POST /v1/query`. Every other URL parameter except `organization`, `cluster`, and `database` sets the SQL's `{name:Type}` placeholder of that name, with or without the `param_` prefix: `n=21` and `param_n=21` both set `{n:UInt32}`. Use the prefix for placeholders named like a request or scope parameter, such as `param_format`. Statements that create, change, or remove data or configuration (including `SELECT ... CACHE INTO`) are rejected; send them with `POST /v1/query`. The SQL is part of the URL, so proxies and access logs may record it; use `POST /v1/query` for queries with sensitive literals.
 //
 // Corresponds with GET /v1/query (the `QueryRunReadOnly` operationId).
 func (c *BaseClient) QueryRunReadOnly(ctx context.Context, params *QueryRunReadOnlyParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -17598,7 +17606,7 @@ type ClientWithResponsesInterface interface {
 
 	// QueryRunReadOnlyWithResponse Execute a read-only SQL query passed as URL parameters
 	//
-	// Runs SELECT, WITH, EXPLAIN, and DESCRIBE queries with the same parameters, formats, and responses as `POST /v1/query`. Statements that create, change, or remove data or configuration (including `SELECT ... CACHE INTO`) are rejected; send them with `POST /v1/query`. The SQL is part of the URL, so proxies and access logs may record it; use `POST /v1/query` for queries with sensitive literals.
+	// Runs SELECT, WITH, EXPLAIN, and DESCRIBE queries with the same parameters, formats, and responses as `POST /v1/query`. Every other URL parameter except `organization`, `cluster`, and `database` sets the SQL's `{name:Type}` placeholder of that name, with or without the `param_` prefix: `n=21` and `param_n=21` both set `{n:UInt32}`. Use the prefix for placeholders named like a request or scope parameter, such as `param_format`. Statements that create, change, or remove data or configuration (including `SELECT ... CACHE INTO`) are rejected; send them with `POST /v1/query`. The SQL is part of the URL, so proxies and access logs may record it; use `POST /v1/query` for queries with sensitive literals.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -24539,7 +24547,7 @@ func (c *ClientWithResponses) OrganizationsServiceAccountsDeleteWithResponse(ctx
 
 // QueryRunReadOnlyWithResponse Execute a read-only SQL query passed as URL parameters
 //
-// Runs SELECT, WITH, EXPLAIN, and DESCRIBE queries with the same parameters, formats, and responses as `POST /v1/query`. Statements that create, change, or remove data or configuration (including `SELECT ... CACHE INTO`) are rejected; send them with `POST /v1/query`. The SQL is part of the URL, so proxies and access logs may record it; use `POST /v1/query` for queries with sensitive literals.
+// Runs SELECT, WITH, EXPLAIN, and DESCRIBE queries with the same parameters, formats, and responses as `POST /v1/query`. Every other URL parameter except `organization`, `cluster`, and `database` sets the SQL's `{name:Type}` placeholder of that name, with or without the `param_` prefix: `n=21` and `param_n=21` both set `{n:UInt32}`. Use the prefix for placeholders named like a request or scope parameter, such as `param_format`. Statements that create, change, or remove data or configuration (including `SELECT ... CACHE INTO`) are rejected; send them with `POST /v1/query`. The SQL is part of the URL, so proxies and access logs may record it; use `POST /v1/query` for queries with sensitive literals.
 //
 // Returns a wrapper object for the known response body format(s).
 //

@@ -6693,7 +6693,7 @@
           "Data"
         ],
         "summary": "Execute a read-only SQL query passed as URL parameters",
-        "description": "Runs SELECT, WITH, EXPLAIN, and DESCRIBE queries with the same parameters, formats, and responses as `POST /v1/query`. Statements that create, change, or remove data or configuration (including `SELECT ... CACHE INTO`) are rejected; send them with `POST /v1/query`. The SQL is part of the URL, so proxies and access logs may record it; use `POST /v1/query` for queries with sensitive literals.",
+        "description": "Runs SELECT, WITH, EXPLAIN, and DESCRIBE queries with the same parameters, formats, and responses as `POST /v1/query`. Every other URL parameter except `organization`, `cluster`, and `database` sets the SQL's `{name:Type}` placeholder of that name, with or without the `param_` prefix: `n=21` and `param_n=21` both set `{n:UInt32}`. Use the prefix for placeholders named like a request or scope parameter, such as `param_format`. Statements that create, change, or remove data or configuration (including `SELECT ... CACHE INTO`) are rejected; send them with `POST /v1/query`. The SQL is part of the URL, so proxies and access logs may record it; use `POST /v1/query` for queries with sensitive literals.",
         "operationId": "query.runReadOnly",
         "parameters": [
           {
@@ -11296,7 +11296,7 @@
             "type": "object",
             "description": "Values for the workflow SQL's `{name:Type}` placeholders, keyed by name.\nRawTree parses each value as the placeholder's type. An omitted\n`Nullable` placeholder is NULL; any other omitted placeholder fails the run.",
             "additionalProperties": {
-              "$ref": "#/components/schemas/WorkflowRunParameterValue"
+              "$ref": "#/components/schemas/QueryParameterValue"
             },
             "propertyNames": {
               "type": "string"
@@ -12695,6 +12695,20 @@
           }
         }
       },
+      "QueryParameterValue": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          }
+        ],
+        "description": "A string, number, or boolean. Send arrays, maps, and values that do not fit a JSON number as strings in the type's text form, such as ['a','b']."
+      },
       "QueryRequest": {
         "type": "object",
         "required": [
@@ -12716,6 +12730,16 @@
               "null"
             ],
             "description": "Optional ClickHouse output format. Defaults to JSON.\nJSONEachRowWithProgress streams read-query records; errors after headers\nare reported in the body and clients must consume the complete stream."
+          },
+          "parameters": {
+            "type": "object",
+            "description": "Values for the SQL's `{name:Type}` placeholders, keyed by name. Only read\nqueries and INSERT ... SELECT accept parameters. RawTree parses each value\nas the placeholder's type; an omitted `Nullable` placeholder is NULL.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/QueryParameterValue"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
           }
         }
       },
@@ -14090,6 +14114,13 @@
             ],
             "format": "int32",
             "minimum": 0
+          },
+          "commands": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Aggregate functions list their accepting commands. Eval functions share expression syntax."
           }
         }
       },
@@ -15475,20 +15506,6 @@
             "description": "How to fix the query, when the error has a known fix."
           }
         }
-      },
-      "WorkflowRunParameterValue": {
-        "oneOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "number"
-          },
-          {
-            "type": "boolean"
-          }
-        ],
-        "description": "A string, number, or boolean. Send arrays, maps, and values that do not fit a JSON number as strings in the type's text form, such as ['a','b']."
       },
       "WorkflowRunSource": {
         "type": "string",
