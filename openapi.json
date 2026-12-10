@@ -950,6 +950,393 @@
         ]
       }
     },
+    "/v1/apps/splunk/lookups": {
+      "get": {
+        "tags": [
+          "Apps"
+        ],
+        "summary": "List CSV lookup files in the installed Splunk app",
+        "operationId": "apps.splunk.lookups.list",
+        "parameters": [
+          {
+            "name": "X-RawTree-Cluster-Id",
+            "in": "header",
+            "description": "Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-RawTree-Organization-Id",
+            "in": "header",
+            "description": "If supplied, must match the organization that owns the selected cluster.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "organization",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cluster",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LookupList"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": [
+              "full_access"
+            ]
+          }
+        ]
+      }
+    },
+    "/v1/apps/splunk/lookups/{filename}": {
+      "get": {
+        "tags": [
+          "Apps"
+        ],
+        "summary": "Download the original lookup CSV",
+        "operationId": "apps.splunk.lookups.download",
+        "parameters": [
+          {
+            "name": "filename",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-RawTree-Cluster-Id",
+            "in": "header",
+            "description": "Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-RawTree-Organization-Id",
+            "in": "header",
+            "description": "If supplied, must match the organization that owns the selected cluster.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "organization",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cluster",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": [
+              "full_access"
+            ]
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Apps"
+        ],
+        "summary": "Upload or replace a CSV lookup file",
+        "operationId": "apps.splunk.lookups.upload",
+        "parameters": [
+          {
+            "name": "filename",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-RawTree-Cluster-Id",
+            "in": "header",
+            "description": "Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-RawTree-Organization-Id",
+            "in": "header",
+            "description": "If supplied, must match the organization that owns the selected cluster.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "organization",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cluster",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "text/csv": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LookupMetadata"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "File exceeds 10 MiB"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": [
+              "full_access"
+            ]
+          }
+        ]
+      }
+    },
+    "/v1/apps/splunk/lookups/{filename}/preview": {
+      "get": {
+        "tags": [
+          "Apps"
+        ],
+        "summary": "Preview the header and first 20 CSV rows",
+        "operationId": "apps.splunk.lookups.preview",
+        "parameters": [
+          {
+            "name": "filename",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-RawTree-Cluster-Id",
+            "in": "header",
+            "description": "Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-RawTree-Organization-Id",
+            "in": "header",
+            "description": "If supplied, must match the organization that owns the selected cluster.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "organization",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cluster",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LookupPreview"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": [
+              "full_access"
+            ]
+          }
+        ]
+      }
+    },
     "/v1/apps/splunk/searches": {
       "get": {
         "tags": [
@@ -7407,7 +7794,27 @@
               }
             }
           },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "408": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
             "description": "",
             "content": {
               "application/json": {
@@ -7438,6 +7845,16 @@
             }
           },
           "429": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
             "description": "",
             "content": {
               "application/json": {
@@ -12375,6 +12792,70 @@
           }
         }
       },
+      "LookupList": {
+        "type": "object",
+        "required": [
+          "lookups"
+        ],
+        "properties": {
+          "lookups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LookupMetadata"
+            }
+          }
+        }
+      },
+      "LookupMetadata": {
+        "type": "object",
+        "required": [
+          "filename",
+          "size_bytes",
+          "row_count"
+        ],
+        "properties": {
+          "filename": {
+            "type": "string"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "row_count": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "LookupPreview": {
+        "type": "object",
+        "required": [
+          "columns",
+          "rows",
+          "row_count"
+        ],
+        "properties": {
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "row_count": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
       "NatsAuthSettings": {
         "oneOf": [
           {
@@ -13961,8 +14442,7 @@
         "type": "object",
         "required": [
           "max_pipeline_stages",
-          "max_result_rows",
-          "max_head_rows"
+          "max_result_rows"
         ],
         "properties": {
           "max_pipeline_stages": {
@@ -13974,7 +14454,12 @@
             "minimum": 0
           },
           "max_head_rows": {
-            "type": "integer",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Null when head accepts a positive integer without a separate application limit.",
             "minimum": 0
           }
         }
@@ -14218,6 +14703,13 @@
           },
           "stream_progress": {
             "type": "boolean"
+          },
+          "allow_lookup_write": {
+            "type": "boolean"
+          },
+          "retain_results": {
+            "type": "boolean",
+            "description": "Retain the complete result and return a search job ID for loadjob."
           }
         }
       },
@@ -14235,6 +14727,13 @@
           "truncated"
         ],
         "properties": {
+          "sid": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
           "result_format": {
             "oneOf": [
               {

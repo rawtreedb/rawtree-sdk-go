@@ -1530,6 +1530,25 @@ type LogsResponse struct {
 	NextOffset nullable.Nullable[int64] `json:"next_offset,omitempty"`
 }
 
+// LookupList defines model for LookupList.
+type LookupList struct {
+	Lookups []LookupMetadata `json:"lookups"`
+}
+
+// LookupMetadata defines model for LookupMetadata.
+type LookupMetadata struct {
+	Filename  string `json:"filename"`
+	RowCount  int32  `json:"row_count"`
+	SizeBytes int32  `json:"size_bytes"`
+}
+
+// LookupPreview defines model for LookupPreview.
+type LookupPreview struct {
+	Columns  []string   `json:"columns"`
+	RowCount int32      `json:"row_count"`
+	Rows     [][]string `json:"rows"`
+}
+
 // OrganizationItem defines model for OrganizationItem.
 type OrganizationItem struct {
 	Name           string `json:"name"`
@@ -2029,9 +2048,10 @@ type SplCapabilitiesResponse struct {
 
 // SplCapabilityLimits defines model for SplCapabilityLimits.
 type SplCapabilityLimits struct {
-	MaxHeadRows       int `json:"max_head_rows"`
-	MaxPipelineStages int `json:"max_pipeline_stages"`
-	MaxResultRows     int `json:"max_result_rows"`
+	// MaxHeadRows Null when head accepts a positive integer without a separate application limit.
+	MaxHeadRows       nullable.Nullable[int64] `json:"max_head_rows,omitempty"`
+	MaxPipelineStages int                      `json:"max_pipeline_stages"`
+	MaxResultRows     int                      `json:"max_result_rows"`
 }
 
 // SplCommandCapability defines model for SplCommandCapability.
@@ -2098,12 +2118,16 @@ type SplSearchDataset struct {
 
 // SplSearchRequest defines model for SplSearchRequest.
 type SplSearchRequest struct {
+	AllowLookupWrite       *bool                     `json:"allow_lookup_write,omitempty"`
 	Earliest               nullable.Nullable[string] `json:"earliest,omitempty"`
 	IncludeFieldStatistics *bool                     `json:"include_field_statistics,omitempty"`
 	Latest                 nullable.Nullable[string] `json:"latest,omitempty"`
 	QueryId                nullable.Nullable[string] `json:"query_id,omitempty"`
-	Spl                    string                    `json:"spl"`
-	StreamProgress         *bool                     `json:"stream_progress,omitempty"`
+
+	// RetainResults Retain the complete result and return a search job ID for loadjob.
+	RetainResults  *bool  `json:"retain_results,omitempty"`
+	Spl            string `json:"spl"`
+	StreamProgress *bool  `json:"stream_progress,omitempty"`
 }
 
 // SplSearchResponse defines model for SplSearchResponse.
@@ -2116,6 +2140,7 @@ type SplSearchResponse struct {
 	ResultFormat    nullable.Nullable[SplResultFormat]     `json:"result_format,omitempty"`
 	ResultKind      SplResultKind                          `json:"result_kind"`
 	Rows            int64                                  `json:"rows"`
+	Sid             nullable.Nullable[openapi_types.UUID]  `json:"sid,omitempty"`
 	Spl             string                                 `json:"spl"`
 	Stages          []SplSearchStage                       `json:"stages"`
 	Statistics      QueryResponseStatistics                `json:"statistics"`
@@ -2725,6 +2750,74 @@ type AppsDatahubSyncParams struct {
 
 // AppsDatahubTestConnectionParams defines parameters for AppsDatahubTestConnection.
 type AppsDatahubTestConnectionParams struct {
+	// Organization Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Organization *string `form:"organization,omitempty" json:"organization,omitempty"`
+
+	// Cluster Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Cluster *string `form:"cluster,omitempty" json:"cluster,omitempty"`
+
+	// XRawTreeClusterId Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.
+	XRawTreeClusterId *openapi_types.UUID `json:"X-RawTree-Cluster-Id,omitempty"`
+
+	// XRawTreeOrganizationId If supplied, must match the organization that owns the selected cluster.
+	XRawTreeOrganizationId *openapi_types.UUID `json:"X-RawTree-Organization-Id,omitempty"`
+}
+
+// AppsSplunkLookupsListParams defines parameters for AppsSplunkLookupsList.
+type AppsSplunkLookupsListParams struct {
+	// Organization Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Organization *string `form:"organization,omitempty" json:"organization,omitempty"`
+
+	// Cluster Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Cluster *string `form:"cluster,omitempty" json:"cluster,omitempty"`
+
+	// XRawTreeClusterId Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.
+	XRawTreeClusterId *openapi_types.UUID `json:"X-RawTree-Cluster-Id,omitempty"`
+
+	// XRawTreeOrganizationId If supplied, must match the organization that owns the selected cluster.
+	XRawTreeOrganizationId *openapi_types.UUID `json:"X-RawTree-Organization-Id,omitempty"`
+}
+
+// AppsSplunkLookupsDownloadParams defines parameters for AppsSplunkLookupsDownload.
+type AppsSplunkLookupsDownloadParams struct {
+	// Organization Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Organization *string `form:"organization,omitempty" json:"organization,omitempty"`
+
+	// Cluster Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Cluster *string `form:"cluster,omitempty" json:"cluster,omitempty"`
+
+	// XRawTreeClusterId Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.
+	XRawTreeClusterId *openapi_types.UUID `json:"X-RawTree-Cluster-Id,omitempty"`
+
+	// XRawTreeOrganizationId If supplied, must match the organization that owns the selected cluster.
+	XRawTreeOrganizationId *openapi_types.UUID `json:"X-RawTree-Organization-Id,omitempty"`
+}
+
+// AppsSplunkLookupsUploadParams defines parameters for AppsSplunkLookupsUpload.
+type AppsSplunkLookupsUploadParams struct {
+	// Organization Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Organization *string `form:"organization,omitempty" json:"organization,omitempty"`
+
+	// Cluster Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Cluster *string `form:"cluster,omitempty" json:"cluster,omitempty"`
+
+	// XRawTreeClusterId Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.
+	XRawTreeClusterId *openapi_types.UUID `json:"X-RawTree-Cluster-Id,omitempty"`
+
+	// XRawTreeOrganizationId If supplied, must match the organization that owns the selected cluster.
+	XRawTreeOrganizationId *openapi_types.UUID `json:"X-RawTree-Organization-Id,omitempty"`
+}
+
+// AppsSplunkLookupsPreviewParams defines parameters for AppsSplunkLookupsPreview.
+type AppsSplunkLookupsPreviewParams struct {
 	// Organization Deprecated. Send X-RawTree-Cluster-Id instead.
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	Organization *string `form:"organization,omitempty" json:"organization,omitempty"`
@@ -5821,6 +5914,28 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	AppsDatahubTestConnection(ctx context.Context, params *AppsDatahubTestConnectionParams, body AppsDatahubTestConnectionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// AppsSplunkLookupsList List CSV lookup files in the installed Splunk app
+	//
+	// Corresponds with GET /v1/apps/splunk/lookups (the `AppsSplunkLookupsList` operationId).
+	AppsSplunkLookupsList(ctx context.Context, params *AppsSplunkLookupsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AppsSplunkLookupsDownload Download the original lookup CSV
+	//
+	// Corresponds with GET /v1/apps/splunk/lookups/{filename} (the `AppsSplunkLookupsDownload` operationId).
+	AppsSplunkLookupsDownload(ctx context.Context, filename string, params *AppsSplunkLookupsDownloadParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AppsSplunkLookupsUploadWithBody Upload or replace a CSV lookup file
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v1/apps/splunk/lookups/{filename} (the `AppsSplunkLookupsUpload` operationId).
+	AppsSplunkLookupsUploadWithBody(ctx context.Context, filename string, params *AppsSplunkLookupsUploadParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AppsSplunkLookupsPreview Preview the header and first 20 CSV rows
+	//
+	// Corresponds with GET /v1/apps/splunk/lookups/{filename}/preview (the `AppsSplunkLookupsPreview` operationId).
+	AppsSplunkLookupsPreview(ctx context.Context, filename string, params *AppsSplunkLookupsPreviewParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// AppsSplunkSearchesList List saved Splunk searches for a cluster
 	//
 	// Corresponds with GET /v1/apps/splunk/searches (the `AppsSplunkSearchesList` operationId).
@@ -6706,6 +6821,68 @@ func (c *BaseClient) AppsDatahubTestConnectionWithBody(ctx context.Context, para
 // Takes a body of the `application/json` content type.
 func (c *BaseClient) AppsDatahubTestConnection(ctx context.Context, params *AppsDatahubTestConnectionParams, body AppsDatahubTestConnectionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAppsDatahubTestConnectionRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AppsSplunkLookupsList List CSV lookup files in the installed Splunk app
+//
+// Corresponds with GET /v1/apps/splunk/lookups (the `AppsSplunkLookupsList` operationId).
+func (c *BaseClient) AppsSplunkLookupsList(ctx context.Context, params *AppsSplunkLookupsListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAppsSplunkLookupsListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AppsSplunkLookupsDownload Download the original lookup CSV
+//
+// Corresponds with GET /v1/apps/splunk/lookups/{filename} (the `AppsSplunkLookupsDownload` operationId).
+func (c *BaseClient) AppsSplunkLookupsDownload(ctx context.Context, filename string, params *AppsSplunkLookupsDownloadParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAppsSplunkLookupsDownloadRequest(c.Server, filename, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AppsSplunkLookupsUploadWithBody Upload or replace a CSV lookup file
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v1/apps/splunk/lookups/{filename} (the `AppsSplunkLookupsUpload` operationId).
+func (c *BaseClient) AppsSplunkLookupsUploadWithBody(ctx context.Context, filename string, params *AppsSplunkLookupsUploadParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAppsSplunkLookupsUploadRequestWithBody(c.Server, filename, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AppsSplunkLookupsPreview Preview the header and first 20 CSV rows
+//
+// Corresponds with GET /v1/apps/splunk/lookups/{filename}/preview (the `AppsSplunkLookupsPreview` operationId).
+func (c *BaseClient) AppsSplunkLookupsPreview(ctx context.Context, filename string, params *AppsSplunkLookupsPreviewParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAppsSplunkLookupsPreviewRequest(c.Server, filename, params)
 	if err != nil {
 		return nil, err
 	}
@@ -9445,6 +9622,397 @@ func NewAppsDatahubTestConnectionRequestWithBody(server string, params *AppsData
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XRawTreeClusterId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Cluster-Id", *params.XRawTreeClusterId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Cluster-Id", headerParam0)
+		}
+
+		if params.XRawTreeOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Organization-Id", *params.XRawTreeOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewAppsSplunkLookupsListRequest constructs an http.Request for the AppsSplunkLookupsList method
+func NewAppsSplunkLookupsListRequest(server string, params *AppsSplunkLookupsListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/apps/splunk/lookups"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Organization != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organization", *params.Organization, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cluster != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cluster", *params.Cluster, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XRawTreeClusterId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Cluster-Id", *params.XRawTreeClusterId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Cluster-Id", headerParam0)
+		}
+
+		if params.XRawTreeOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Organization-Id", *params.XRawTreeOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewAppsSplunkLookupsDownloadRequest constructs an http.Request for the AppsSplunkLookupsDownload method
+func NewAppsSplunkLookupsDownloadRequest(server string, filename string, params *AppsSplunkLookupsDownloadParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "filename", filename, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/apps/splunk/lookups/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Organization != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organization", *params.Organization, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cluster != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cluster", *params.Cluster, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XRawTreeClusterId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Cluster-Id", *params.XRawTreeClusterId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Cluster-Id", headerParam0)
+		}
+
+		if params.XRawTreeOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Organization-Id", *params.XRawTreeOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewAppsSplunkLookupsUploadRequestWithBody constructs an http.Request for the AppsSplunkLookupsUpload method, with any body, and a specified content type
+func NewAppsSplunkLookupsUploadRequestWithBody(server string, filename string, params *AppsSplunkLookupsUploadParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "filename", filename, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/apps/splunk/lookups/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Organization != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organization", *params.Organization, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cluster != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cluster", *params.Cluster, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XRawTreeClusterId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Cluster-Id", *params.XRawTreeClusterId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Cluster-Id", headerParam0)
+		}
+
+		if params.XRawTreeOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Organization-Id", *params.XRawTreeOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewAppsSplunkLookupsPreviewRequest constructs an http.Request for the AppsSplunkLookupsPreview method
+func NewAppsSplunkLookupsPreviewRequest(server string, filename string, params *AppsSplunkLookupsPreviewParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "filename", filename, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/apps/splunk/lookups/" + pathParam0 + "/preview"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Organization != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organization", *params.Organization, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cluster != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cluster", *params.Cluster, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	if params != nil {
 
@@ -17125,6 +17693,34 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	AppsDatahubTestConnectionWithResponse(ctx context.Context, params *AppsDatahubTestConnectionParams, body AppsDatahubTestConnectionJSONRequestBody, reqEditors ...RequestEditorFn) (*AppsDatahubTestConnectionResp, error)
 
+	// AppsSplunkLookupsListWithResponse List CSV lookup files in the installed Splunk app
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/apps/splunk/lookups (the `AppsSplunkLookupsList` operationId).
+	AppsSplunkLookupsListWithResponse(ctx context.Context, params *AppsSplunkLookupsListParams, reqEditors ...RequestEditorFn) (*AppsSplunkLookupsListResp, error)
+
+	// AppsSplunkLookupsDownloadWithResponse Download the original lookup CSV
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/apps/splunk/lookups/{filename} (the `AppsSplunkLookupsDownload` operationId).
+	AppsSplunkLookupsDownloadWithResponse(ctx context.Context, filename string, params *AppsSplunkLookupsDownloadParams, reqEditors ...RequestEditorFn) (*AppsSplunkLookupsDownloadResp, error)
+
+	// AppsSplunkLookupsUploadWithBodyWithResponse Upload or replace a CSV lookup file
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/apps/splunk/lookups/{filename} (the `AppsSplunkLookupsUpload` operationId).
+	AppsSplunkLookupsUploadWithBodyWithResponse(ctx context.Context, filename string, params *AppsSplunkLookupsUploadParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AppsSplunkLookupsUploadResp, error)
+
+	// AppsSplunkLookupsPreviewWithResponse Preview the header and first 20 CSV rows
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/apps/splunk/lookups/{filename}/preview (the `AppsSplunkLookupsPreview` operationId).
+	AppsSplunkLookupsPreviewWithResponse(ctx context.Context, filename string, params *AppsSplunkLookupsPreviewParams, reqEditors ...RequestEditorFn) (*AppsSplunkLookupsPreviewResp, error)
+
 	// AppsSplunkSearchesListWithResponse List saved Splunk searches for a cluster
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -18429,6 +19025,205 @@ func (r AppsDatahubTestConnectionResp) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r AppsDatahubTestConnectionResp) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AppsSplunkLookupsListResp struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *LookupList
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AppsSplunkLookupsListResp) GetJSON200() *LookupList {
+	return r.JSON200
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AppsSplunkLookupsListResp) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r AppsSplunkLookupsListResp) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AppsSplunkLookupsListResp) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AppsSplunkLookupsListResp) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AppsSplunkLookupsListResp) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AppsSplunkLookupsDownloadResp struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ErrorResponse
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AppsSplunkLookupsDownloadResp) GetJSON404() *ErrorResponse {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r AppsSplunkLookupsDownloadResp) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AppsSplunkLookupsDownloadResp) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AppsSplunkLookupsDownloadResp) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AppsSplunkLookupsDownloadResp) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AppsSplunkLookupsUploadResp struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *LookupMetadata
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AppsSplunkLookupsUploadResp) GetJSON200() *LookupMetadata {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r AppsSplunkLookupsUploadResp) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AppsSplunkLookupsUploadResp) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r AppsSplunkLookupsUploadResp) GetJSON409() *ErrorResponse {
+	return r.JSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r AppsSplunkLookupsUploadResp) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AppsSplunkLookupsUploadResp) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AppsSplunkLookupsUploadResp) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AppsSplunkLookupsUploadResp) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AppsSplunkLookupsPreviewResp struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *LookupPreview
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AppsSplunkLookupsPreviewResp) GetJSON200() *LookupPreview {
+	return r.JSON200
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AppsSplunkLookupsPreviewResp) GetJSON404() *ErrorResponse {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r AppsSplunkLookupsPreviewResp) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AppsSplunkLookupsPreviewResp) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AppsSplunkLookupsPreviewResp) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AppsSplunkLookupsPreviewResp) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -22066,14 +22861,20 @@ type SplSearchResp struct {
 	JSON401 *ErrorResponse
 	// JSON403 the response for an HTTP 403 `application/json` response
 	JSON403 *ErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ErrorResponse
 	// JSON408 the response for an HTTP 408 `application/json` response
 	JSON408 *ErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
 	// JSON413 the response for an HTTP 413 `application/json` response
 	JSON413 *ErrorResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *ErrorResponse
 	// JSON429 the response for an HTTP 429 `application/json` response
 	JSON429 *ErrorResponse
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *ErrorResponse
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -22096,9 +22897,19 @@ func (r SplSearchResp) GetJSON403() *ErrorResponse {
 	return r.JSON403
 }
 
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r SplSearchResp) GetJSON404() *ErrorResponse {
+	return r.JSON404
+}
+
 // GetJSON408 returns the response for an HTTP 408 `application/json` response
 func (r SplSearchResp) GetJSON408() *ErrorResponse {
 	return r.JSON408
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r SplSearchResp) GetJSON409() *ErrorResponse {
+	return r.JSON409
 }
 
 // GetJSON413 returns the response for an HTTP 413 `application/json` response
@@ -22114,6 +22925,11 @@ func (r SplSearchResp) GetJSON422() *ErrorResponse {
 // GetJSON429 returns the response for an HTTP 429 `application/json` response
 func (r SplSearchResp) GetJSON429() *ErrorResponse {
 	return r.JSON429
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r SplSearchResp) GetJSON503() *ErrorResponse {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -23650,6 +24466,58 @@ func (c *ClientWithResponses) AppsDatahubTestConnectionWithResponse(ctx context.
 		return nil, err
 	}
 	return ParseAppsDatahubTestConnectionResp(rsp)
+}
+
+// AppsSplunkLookupsListWithResponse List CSV lookup files in the installed Splunk app
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/apps/splunk/lookups (the `AppsSplunkLookupsList` operationId).
+func (c *ClientWithResponses) AppsSplunkLookupsListWithResponse(ctx context.Context, params *AppsSplunkLookupsListParams, reqEditors ...RequestEditorFn) (*AppsSplunkLookupsListResp, error) {
+	rsp, err := c.AppsSplunkLookupsList(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAppsSplunkLookupsListResp(rsp)
+}
+
+// AppsSplunkLookupsDownloadWithResponse Download the original lookup CSV
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/apps/splunk/lookups/{filename} (the `AppsSplunkLookupsDownload` operationId).
+func (c *ClientWithResponses) AppsSplunkLookupsDownloadWithResponse(ctx context.Context, filename string, params *AppsSplunkLookupsDownloadParams, reqEditors ...RequestEditorFn) (*AppsSplunkLookupsDownloadResp, error) {
+	rsp, err := c.AppsSplunkLookupsDownload(ctx, filename, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAppsSplunkLookupsDownloadResp(rsp)
+}
+
+// AppsSplunkLookupsUploadWithBodyWithResponse Upload or replace a CSV lookup file
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/apps/splunk/lookups/{filename} (the `AppsSplunkLookupsUpload` operationId).
+func (c *ClientWithResponses) AppsSplunkLookupsUploadWithBodyWithResponse(ctx context.Context, filename string, params *AppsSplunkLookupsUploadParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AppsSplunkLookupsUploadResp, error) {
+	rsp, err := c.AppsSplunkLookupsUploadWithBody(ctx, filename, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAppsSplunkLookupsUploadResp(rsp)
+}
+
+// AppsSplunkLookupsPreviewWithResponse Preview the header and first 20 CSV rows
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/apps/splunk/lookups/{filename}/preview (the `AppsSplunkLookupsPreview` operationId).
+func (c *ClientWithResponses) AppsSplunkLookupsPreviewWithResponse(ctx context.Context, filename string, params *AppsSplunkLookupsPreviewParams, reqEditors ...RequestEditorFn) (*AppsSplunkLookupsPreviewResp, error) {
+	rsp, err := c.AppsSplunkLookupsPreview(ctx, filename, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAppsSplunkLookupsPreviewResp(rsp)
 }
 
 // AppsSplunkSearchesListWithResponse List saved Splunk searches for a cluster
@@ -25432,6 +26300,148 @@ func ParseAppsDatahubTestConnectionResp(rsp *http.Response) (*AppsDatahubTestCon
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAppsSplunkLookupsListResp parses an HTTP response from a AppsSplunkLookupsListWithResponse call
+func ParseAppsSplunkLookupsListResp(rsp *http.Response) (*AppsSplunkLookupsListResp, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AppsSplunkLookupsListResp{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest LookupList
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAppsSplunkLookupsDownloadResp parses an HTTP response from a AppsSplunkLookupsDownloadWithResponse call
+func ParseAppsSplunkLookupsDownloadResp(rsp *http.Response) (*AppsSplunkLookupsDownloadResp, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AppsSplunkLookupsDownloadResp{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAppsSplunkLookupsUploadResp parses an HTTP response from a AppsSplunkLookupsUploadWithResponse call
+func ParseAppsSplunkLookupsUploadResp(rsp *http.Response) (*AppsSplunkLookupsUploadResp, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AppsSplunkLookupsUploadResp{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest LookupMetadata
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case rsp.StatusCode == 413:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseAppsSplunkLookupsPreviewResp parses an HTTP response from a AppsSplunkLookupsPreviewWithResponse call
+func ParseAppsSplunkLookupsPreviewResp(rsp *http.Response) (*AppsSplunkLookupsPreviewResp, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AppsSplunkLookupsPreviewResp{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest LookupPreview
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	}
 
@@ -28317,12 +29327,26 @@ func ParseSplSearchResp(rsp *http.Response) (*SplSearchResp, error) {
 		}
 		response.JSON403 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
 		var dest ErrorResponse
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
 		var dest ErrorResponse
@@ -28344,6 +29368,13 @@ func ParseSplSearchResp(rsp *http.Response) (*SplSearchResp, error) {
 			return nil, err
 		}
 		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
 
 	}
 
