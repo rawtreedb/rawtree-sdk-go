@@ -2711,6 +2711,143 @@
         ]
       }
     },
+    "/v1/auth/login-methods": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Discover sign-in methods for an email address",
+        "operationId": "auth.loginMethods",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginMethodsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginMethodsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid email address or malformed JSON"
+          },
+          "422": {
+            "description": "Invalid request fields"
+          }
+        }
+      }
+    },
+    "/v1/auth/sso/callback": {
+      "get": {
+        "tags": [
+          "Auth"
+        ],
+        "operationId": "auth.sso.callback",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "error",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "error_description",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "307": {
+            "description": "Completes SAML login and redirects to RawTree"
+          },
+          "404": {
+            "description": "SAML disabled"
+          }
+        }
+      }
+    },
+    "/v1/auth/sso/start": {
+      "get": {
+        "tags": [
+          "Auth"
+        ],
+        "operationId": "auth.sso.start",
+        "parameters": [
+          {
+            "name": "email",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "redirect_to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "organization_invite_token",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "signup_context",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "307": {
+            "description": "Redirects to the organization's SAML connection or back to login"
+          },
+          "404": {
+            "description": "SAML disabled"
+          }
+        }
+      }
+    },
     "/v1/clusters": {
       "get": {
         "tags": [
@@ -3852,6 +3989,120 @@
         ]
       }
     },
+    "/v1/connectors/s3/aws-iam-policies": {
+      "post": {
+        "tags": [
+          "Connectors"
+        ],
+        "summary": "Get the AWS IAM policies an S3 connector will need",
+        "description": "Renders the IAM role's trust and access policies before the connector exists, so the role can be set up and tested first.",
+        "operationId": "connectors.awsIamPolicies.render",
+        "parameters": [
+          {
+            "name": "X-RawTree-Cluster-Id",
+            "in": "header",
+            "description": "Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-RawTree-Organization-Id",
+            "in": "header",
+            "description": "If supplied, must match the organization that owns the selected cluster.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "organization",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cluster",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/S3ConnectorAwsPoliciesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/S3ConnectorAwsPolicies"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": [
+              "full_access"
+            ]
+          }
+        ]
+      }
+    },
     "/v1/connectors/{connector_id}": {
       "get": {
         "tags": [
@@ -4179,6 +4430,128 @@
             }
           },
           "422": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": [
+              "full_access"
+            ]
+          }
+        ]
+      }
+    },
+    "/v1/connectors/{connector_id}/aws-iam-policies": {
+      "get": {
+        "tags": [
+          "Connectors"
+        ],
+        "summary": "Get the AWS IAM policies an S3 connector needs",
+        "operationId": "connectors.awsIamPolicies.get",
+        "parameters": [
+          {
+            "name": "connector_id",
+            "in": "path",
+            "description": "Connector ID",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-RawTree-Cluster-Id",
+            "in": "header",
+            "description": "Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-RawTree-Organization-Id",
+            "in": "header",
+            "description": "If supplied, must match the organization that owns the selected cluster.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "organization",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cluster",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/S3ConnectorAwsPolicies"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
             "description": "",
             "content": {
               "application/json": {
@@ -11142,7 +11515,7 @@
             }
           }
         ],
-        "description": "A connector destination. Its source fields are inline and shaped by the connector's type:\nKafka destinations read named `topics` with an optional `group_id`; Postgres destinations\nread named `postgres_tables` and choose whether to copy their existing rows with\n`initial_load`; NATS destinations name a `nats_stream` and durable `nats_consumer`.\nUnknown fields are rejected by the source shapes."
+        "description": "A connector destination. Its source fields are inline and shaped by the connector's type:\nKafka destinations read named `topics` with an optional `group_id`; Postgres destinations\nread named `postgres_tables` and choose whether to copy their existing rows with\n`initial_load`; NATS destinations name a `nats_stream` and durable `nats_consumer`; an S3\nconnector has exactly one destination, which names only its table.\nUnknown fields are rejected by the source shapes."
       },
       "ConnectorItem": {
         "type": "object",
@@ -11232,7 +11605,8 @@
         "enum": [
           "kafka",
           "postgres",
-          "nats"
+          "nats",
+          "s3"
         ]
       },
       "CreateApiKeyRequest": {
@@ -11939,6 +12313,10 @@
                 "description": "Whether the connector copies these tables' existing rows before streaming their\nchanges. Only possible as the connector creates its replication slot, so destinations\nsaved before this existed, and destinations added later, stream changes only."
               }
             }
+          },
+          {
+            "type": "object",
+            "description": "An S3 connector imports its bucket's files into one table: there is nothing to choose."
           }
         ],
         "description": "A saved destination's source. Untagged: the variants share no field names, and the\npublic API has always sent and returned them inline with the destination. Inline, a\nvariant's fields must not reuse the destination's `id`, `database` or `table`, which would\nhide them (hence `postgres_tables`); the destination tests check every connector type."
@@ -12000,6 +12378,9 @@
                 "description": "Defaults to true for a new connector's destinations and to the saved value for\nexisting ones; a destination added to an existing connector cannot ask for it."
               }
             }
+          },
+          {
+            "type": "object"
           }
         ],
         "description": "A source as requested. Kafka may omit `group_id`: a new destination gets a generated\none and an existing destination keeps its own."
@@ -12766,6 +13147,42 @@
           }
         }
       },
+      "LoginMethod": {
+        "type": "string",
+        "enum": [
+          "email",
+          "sso"
+        ]
+      },
+      "LoginMethodsRequest": {
+        "type": "object",
+        "required": [
+          "email"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "Work email address, for example \"user@example.com\"."
+          }
+        },
+        "additionalProperties": false
+      },
+      "LoginMethodsResponse": {
+        "type": "object",
+        "required": [
+          "methods"
+        ],
+        "properties": {
+          "methods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LoginMethod"
+            },
+            "description": "Ordered sign-in methods, with the preferred method first.",
+            "minItems": 1
+          }
+        }
+      },
       "LogsResponse": {
         "type": "object",
         "required": [
@@ -13458,6 +13875,206 @@
             "type": "string"
           }
         }
+      },
+      "S3AuthInput": {
+        "oneOf": [
+          {
+            "type": "object",
+            "description": "RawTree assumes this role with the organization's external ID.",
+            "required": [
+              "role_arn",
+              "type"
+            ],
+            "properties": {
+              "role_arn": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "iam_role"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "S3AuthSettings": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "role_arn",
+              "type"
+            ],
+            "properties": {
+              "role_arn": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "iam_role"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "S3ConnectorAwsPolicies": {
+        "type": "object",
+        "description": "IAM documents for granting an S3 connector read access to its bucket.",
+        "required": [
+          "access_policy",
+          "role_trust",
+          "required_role_tags"
+        ],
+        "properties": {
+          "access_policy": {
+            "type": "object",
+            "description": "Read-only permissions, plus bucket notification management, to attach to the role."
+          },
+          "role_trust": {
+            "$ref": "#/components/schemas/S3ConnectorRoleTrust"
+          },
+          "required_role_tags": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/S3ConnectorRoleTag"
+            },
+            "description": "Tags the customer's role must carry, all of them, or RawTree cannot assume it:\n`rawtree.com/cluster` names the cluster whose RawTree servers may assume the role,\nand BYOC deployments also require `RawTreeS3Access`."
+          }
+        }
+      },
+      "S3ConnectorAwsPoliciesRequest": {
+        "type": "object",
+        "description": "Where an S3 connector will read, to render the IAM policies it needs before\nit exists. The bucket must be in the deployment's AWS region.",
+        "required": [
+          "bucket_uri"
+        ],
+        "properties": {
+          "bucket_uri": {
+            "type": "string",
+            "description": "`s3://bucket/key-pattern`, as in the connector's settings."
+          }
+        },
+        "additionalProperties": false
+      },
+      "S3ConnectorRoleTag": {
+        "type": "object",
+        "description": "An IAM tag, as a key and value to set on the customer's role.",
+        "required": [
+          "key",
+          "value"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "S3ConnectorRoleTrust": {
+        "type": "object",
+        "required": [
+          "cluster_role_arn",
+          "backend_role_arn",
+          "external_id",
+          "trust_policy"
+        ],
+        "properties": {
+          "cluster_role_arn": {
+            "type": "string",
+            "description": "The organization cluster's IAM role. Its RawTree server assumes the role to read files."
+          },
+          "backend_role_arn": {
+            "type": "string",
+            "description": "RawTree's backend IAM role. It assumes the role to manage bucket notifications."
+          },
+          "external_id": {
+            "type": "string",
+            "description": "The organization's external ID, the same for all of its S3 connectors."
+          },
+          "trust_policy": {
+            "type": "object",
+            "description": "Trust policy for the role."
+          }
+        }
+      },
+      "S3ConnectorSettings": {
+        "type": "object",
+        "description": "Stored and returned S3 connector settings.",
+        "required": [
+          "bucket_uri",
+          "format",
+          "auth"
+        ],
+        "properties": {
+          "bucket_uri": {
+            "type": "string"
+          },
+          "format": {
+            "$ref": "#/components/schemas/S3FileFormat"
+          },
+          "auth": {
+            "$ref": "#/components/schemas/S3AuthSettings"
+          },
+          "from_time": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "S3ConnectorSettingsInput": {
+        "type": "object",
+        "description": "Settings accepted when creating or updating an S3 connector.",
+        "required": [
+          "bucket_uri",
+          "auth"
+        ],
+        "properties": {
+          "bucket_uri": {
+            "type": "string",
+            "description": "`s3://bucket/key-pattern`. `*` and `?` match within one path segment,\n`**` crosses segments, and `**/` matches zero or more directories."
+          },
+          "format": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/S3FileFormat",
+                "description": "Inferred from a `.ndjson`, `.jsonl`, `.csv`, or `.parquet` key pattern\nextension when omitted."
+              }
+            ]
+          },
+          "auth": {
+            "$ref": "#/components/schemas/S3AuthInput"
+          },
+          "from_time": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Ignore objects last modified before this RFC 3339 time."
+          }
+        },
+        "additionalProperties": false
+      },
+      "S3FileFormat": {
+        "type": "string",
+        "enum": [
+          "ndjson",
+          "csv",
+          "parquet"
+        ]
       },
       "S3StorageAccess": {
         "type": "object",

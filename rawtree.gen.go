@@ -169,19 +169,22 @@ func (e ConnectorStatus) Valid() bool {
 
 // Defines values for ConnectorType.
 const (
-	Kafka    ConnectorType = "kafka"
-	Nats     ConnectorType = "nats"
-	Postgres ConnectorType = "postgres"
+	ConnectorTypeKafka    ConnectorType = "kafka"
+	ConnectorTypeNats     ConnectorType = "nats"
+	ConnectorTypePostgres ConnectorType = "postgres"
+	ConnectorTypeS3       ConnectorType = "s3"
 )
 
 // Valid indicates whether the value is a known member of the ConnectorType enum.
 func (e ConnectorType) Valid() bool {
 	switch e {
-	case Kafka:
+	case ConnectorTypeKafka:
 		return true
-	case Nats:
+	case ConnectorTypeNats:
 		return true
-	case Postgres:
+	case ConnectorTypePostgres:
+		return true
+	case ConnectorTypeS3:
 		return true
 	default:
 		return false
@@ -218,6 +221,24 @@ func (e ListedWorkflowRunSource) Valid() bool {
 	case ListedWorkflowRunSourceManual:
 		return true
 	case ListedWorkflowRunSourceScheduled:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for LoginMethod.
+const (
+	Email LoginMethod = "email"
+	Sso   LoginMethod = "sso"
+)
+
+// Valid indicates whether the value is a known member of the LoginMethod enum.
+func (e LoginMethod) Valid() bool {
+	switch e {
+	case Email:
+		return true
+	case Sso:
 		return true
 	default:
 		return false
@@ -658,13 +679,13 @@ func (e TableStorageResponse0Type) Valid() bool {
 
 // Defines values for TableStorageResponse1Type.
 const (
-	S3 TableStorageResponse1Type = "s3"
+	TableStorageResponse1TypeS3 TableStorageResponse1Type = "s3"
 )
 
 // Valid indicates whether the value is a known member of the TableStorageResponse1Type enum.
 func (e TableStorageResponse1Type) Valid() bool {
 	switch e {
-	case S3:
+	case TableStorageResponse1TypeS3:
 		return true
 	default:
 		return false
@@ -945,10 +966,14 @@ type ConnectorDestination2 struct {
 	PostgresTables []string `json:"postgres_tables"`
 }
 
+// ConnectorDestination3 An S3 connector imports its bucket's files into one table: there is nothing to choose.
+type ConnectorDestination3 = map[string]any
+
 // ConnectorDestinationRequest A connector destination. Its source fields are inline and shaped by the connector's type:
 // Kafka destinations read named `topics` with an optional `group_id`; Postgres destinations
 // read named `postgres_tables` and choose whether to copy their existing rows with
-// `initial_load`; NATS destinations name a `nats_stream` and durable `nats_consumer`.
+// `initial_load`; NATS destinations name a `nats_stream` and durable `nats_consumer`; an S3
+// connector has exactly one destination, which names only its table.
 // Unknown fields are rejected by the source shapes.
 type ConnectorDestinationRequest struct {
 	Database string                    `json:"database"`
@@ -976,6 +1001,9 @@ type ConnectorDestinationRequest2 struct {
 	InitialLoad    nullable.Nullable[bool] `json:"initial_load,omitempty"`
 	PostgresTables []string                `json:"postgres_tables"`
 }
+
+// ConnectorDestinationRequest3 defines model for ConnectorDestinationRequest.3.
+type ConnectorDestinationRequest3 = map[string]any
 
 // ConnectorItem defines model for ConnectorItem.
 type ConnectorItem struct {
@@ -1249,6 +1277,9 @@ type DestinationSource2 struct {
 	PostgresTables []string `json:"postgres_tables"`
 }
 
+// DestinationSource3 An S3 connector imports its bucket's files into one table: there is nothing to choose.
+type DestinationSource3 = map[string]any
+
 // DestinationSourceRequest A source as requested. Kafka may omit `group_id`: a new destination gets a generated
 // one and an existing destination keeps its own.
 type DestinationSourceRequest struct {
@@ -1274,6 +1305,9 @@ type DestinationSourceRequest2 struct {
 	InitialLoad    nullable.Nullable[bool] `json:"initial_load,omitempty"`
 	PostgresTables []string                `json:"postgres_tables"`
 }
+
+// DestinationSourceRequest3 defines model for DestinationSourceRequest.3.
+type DestinationSourceRequest3 = map[string]any
 
 // EffectiveTableSetting defines model for EffectiveTableSetting.
 type EffectiveTableSetting struct {
@@ -1523,6 +1557,21 @@ type LogEntry struct {
 	Uuid string `json:"uuid"`
 }
 
+// LoginMethod defines model for LoginMethod.
+type LoginMethod string
+
+// LoginMethodsRequest defines model for LoginMethodsRequest.
+type LoginMethodsRequest struct {
+	// Email Work email address, for example "user@example.com".
+	Email string `json:"email"`
+}
+
+// LoginMethodsResponse defines model for LoginMethodsResponse.
+type LoginMethodsResponse struct {
+	// Methods Ordered sign-in methods, with the preferred method first.
+	Methods []LoginMethod `json:"methods"`
+}
+
 // LogsResponse defines model for LogsResponse.
 type LogsResponse struct {
 	HasMore    bool                     `json:"has_more"`
@@ -1694,6 +1743,46 @@ type RuleConfiguration struct {
 type S3AccessVerification struct {
 	Message  string `json:"message"`
 	Verified bool   `json:"verified"`
+}
+
+// S3ConnectorAwsPolicies IAM documents for granting an S3 connector read access to its bucket.
+type S3ConnectorAwsPolicies struct {
+	// AccessPolicy Read-only permissions, plus bucket notification management, to attach to the role.
+	AccessPolicy map[string]any `json:"access_policy"`
+
+	// RequiredRoleTags Tags the customer's role must carry, all of them, or RawTree cannot assume it:
+	// `rawtree.com/cluster` names the cluster whose RawTree servers may assume the role,
+	// and BYOC deployments also require `RawTreeS3Access`.
+	RequiredRoleTags []S3ConnectorRoleTag `json:"required_role_tags"`
+	RoleTrust        S3ConnectorRoleTrust `json:"role_trust"`
+}
+
+// S3ConnectorAwsPoliciesRequest Where an S3 connector will read, to render the IAM policies it needs before
+// it exists. The bucket must be in the deployment's AWS region.
+type S3ConnectorAwsPoliciesRequest struct {
+	// BucketUri `s3://bucket/key-pattern`, as in the connector's settings.
+	BucketUri string `json:"bucket_uri"`
+}
+
+// S3ConnectorRoleTag An IAM tag, as a key and value to set on the customer's role.
+type S3ConnectorRoleTag struct {
+	Key   string `json:"key"`
+	Value string `json:"value"`
+}
+
+// S3ConnectorRoleTrust defines model for S3ConnectorRoleTrust.
+type S3ConnectorRoleTrust struct {
+	// BackendRoleArn RawTree's backend IAM role. It assumes the role to manage bucket notifications.
+	BackendRoleArn string `json:"backend_role_arn"`
+
+	// ClusterRoleArn The organization cluster's IAM role. Its RawTree server assumes the role to read files.
+	ClusterRoleArn string `json:"cluster_role_arn"`
+
+	// ExternalId The organization's external ID, the same for all of its S3 connectors.
+	ExternalId string `json:"external_id"`
+
+	// TrustPolicy Trust policy for the role.
+	TrustPolicy map[string]any `json:"trust_policy"`
 }
 
 // S3StorageAccess defines model for S3StorageAccess.
@@ -3054,6 +3143,22 @@ type AppsInstallParams struct {
 	XRawTreeOrganizationId *openapi_types.UUID `json:"X-RawTree-Organization-Id,omitempty"`
 }
 
+// AuthSsoCallbackParams defines parameters for AuthSsoCallback.
+type AuthSsoCallbackParams struct {
+	Code             *string `form:"code,omitempty" json:"code,omitempty"`
+	State            *string `form:"state,omitempty" json:"state,omitempty"`
+	Error            *string `form:"error,omitempty" json:"error,omitempty"`
+	ErrorDescription *string `form:"error_description,omitempty" json:"error_description,omitempty"`
+}
+
+// AuthSsoStartParams defines parameters for AuthSsoStart.
+type AuthSsoStartParams struct {
+	Email                   string  `form:"email" json:"email"`
+	RedirectTo              *string `form:"redirect_to,omitempty" json:"redirect_to,omitempty"`
+	OrganizationInviteToken *string `form:"organization_invite_token,omitempty" json:"organization_invite_token,omitempty"`
+	SignupContext           *string `form:"signup_context,omitempty" json:"signup_context,omitempty"`
+}
+
 // ClustersListParams defines parameters for ClustersList.
 type ClustersListParams struct {
 	// Organization Deprecated. Send X-RawTree-Organization-Id instead.
@@ -3183,6 +3288,23 @@ type ConnectorsCreateParams struct {
 	XRawTreeOrganizationId *openapi_types.UUID `json:"X-RawTree-Organization-Id,omitempty"`
 }
 
+// ConnectorsAwsIamPoliciesRenderParams defines parameters for ConnectorsAwsIamPoliciesRender.
+type ConnectorsAwsIamPoliciesRenderParams struct {
+	// Organization Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Organization *string `form:"organization,omitempty" json:"organization,omitempty"`
+
+	// Cluster Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Cluster *string `form:"cluster,omitempty" json:"cluster,omitempty"`
+
+	// XRawTreeClusterId Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.
+	XRawTreeClusterId *openapi_types.UUID `json:"X-RawTree-Cluster-Id,omitempty"`
+
+	// XRawTreeOrganizationId If supplied, must match the organization that owns the selected cluster.
+	XRawTreeOrganizationId *openapi_types.UUID `json:"X-RawTree-Organization-Id,omitempty"`
+}
+
 // ConnectorsDeleteParams defines parameters for ConnectorsDelete.
 type ConnectorsDeleteParams struct {
 	// Organization Deprecated. Send X-RawTree-Cluster-Id instead.
@@ -3219,6 +3341,23 @@ type ConnectorsGetParams struct {
 
 // ConnectorsUpdateParams defines parameters for ConnectorsUpdate.
 type ConnectorsUpdateParams struct {
+	// Organization Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Organization *string `form:"organization,omitempty" json:"organization,omitempty"`
+
+	// Cluster Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Cluster *string `form:"cluster,omitempty" json:"cluster,omitempty"`
+
+	// XRawTreeClusterId Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.
+	XRawTreeClusterId *openapi_types.UUID `json:"X-RawTree-Cluster-Id,omitempty"`
+
+	// XRawTreeOrganizationId If supplied, must match the organization that owns the selected cluster.
+	XRawTreeOrganizationId *openapi_types.UUID `json:"X-RawTree-Organization-Id,omitempty"`
+}
+
+// ConnectorsAwsIamPoliciesGetParams defines parameters for ConnectorsAwsIamPoliciesGet.
+type ConnectorsAwsIamPoliciesGetParams struct {
 	// Organization Deprecated. Send X-RawTree-Cluster-Id instead.
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	Organization *string `form:"organization,omitempty" json:"organization,omitempty"`
@@ -4077,6 +4216,9 @@ type AppsSplunkSnapshotsUpdateJSONRequestBody = UpdateSnapshotRequest
 // AppsInstallJSONRequestBody defines body for AppsInstall for application/json ContentType.
 type AppsInstallJSONRequestBody = AppsInstallJSONBody
 
+// AuthLoginMethodsJSONRequestBody defines body for AuthLoginMethods for application/json ContentType.
+type AuthLoginMethodsJSONRequestBody = LoginMethodsRequest
+
 // ClustersCreateJSONRequestBody defines body for ClustersCreate for application/json ContentType.
 type ClustersCreateJSONRequestBody = CreateClusterRequest
 
@@ -4088,6 +4230,9 @@ type ClustersUpdateJSONRequestBody = UpdateClusterRequest
 
 // ConnectorsCreateJSONRequestBody defines body for ConnectorsCreate for application/json ContentType.
 type ConnectorsCreateJSONRequestBody = CreateConnectorRequest
+
+// ConnectorsAwsIamPoliciesRenderJSONRequestBody defines body for ConnectorsAwsIamPoliciesRender for application/json ContentType.
+type ConnectorsAwsIamPoliciesRenderJSONRequestBody = S3ConnectorAwsPoliciesRequest
 
 // ConnectorsUpdateJSONRequestBody defines body for ConnectorsUpdate for application/json ContentType.
 type ConnectorsUpdateJSONRequestBody = UpdateConnectorRequest
@@ -4362,6 +4507,40 @@ func (t *ConnectorDestination) MergeConnectorDestination2(v ConnectorDestination
 	return err
 }
 
+// AsConnectorDestination3 returns the union data inside the ConnectorDestination as a ConnectorDestination3
+func (t ConnectorDestination) AsConnectorDestination3() (ConnectorDestination3, error) {
+	var body ConnectorDestination3
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromConnectorDestination3 overwrites any union data inside the ConnectorDestination as the provided ConnectorDestination3
+func (t *ConnectorDestination) FromConnectorDestination3(v ConnectorDestination3) error {
+	b, err := runtime.JSONMarshal(v)
+	previous := t.union
+	t.union = b
+	if err == nil {
+		t.adoptUnion(previous, b)
+	}
+	return err
+}
+
+// MergeConnectorDestination3 performs a merge with any union data inside the ConnectorDestination, using the provided ConnectorDestination3
+func (t *ConnectorDestination) MergeConnectorDestination3(v ConnectorDestination3) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	previous := t.union
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	if err == nil {
+		t.adoptUnion(previous, b)
+	}
+	return err
+}
+
 func (t ConnectorDestination) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	if err != nil {
@@ -4562,6 +4741,40 @@ func (t *ConnectorDestinationRequest) MergeConnectorDestinationRequest2(v Connec
 	return err
 }
 
+// AsConnectorDestinationRequest3 returns the union data inside the ConnectorDestinationRequest as a ConnectorDestinationRequest3
+func (t ConnectorDestinationRequest) AsConnectorDestinationRequest3() (ConnectorDestinationRequest3, error) {
+	var body ConnectorDestinationRequest3
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromConnectorDestinationRequest3 overwrites any union data inside the ConnectorDestinationRequest as the provided ConnectorDestinationRequest3
+func (t *ConnectorDestinationRequest) FromConnectorDestinationRequest3(v ConnectorDestinationRequest3) error {
+	b, err := runtime.JSONMarshal(v)
+	previous := t.union
+	t.union = b
+	if err == nil {
+		t.adoptUnion(previous, b)
+	}
+	return err
+}
+
+// MergeConnectorDestinationRequest3 performs a merge with any union data inside the ConnectorDestinationRequest, using the provided ConnectorDestinationRequest3
+func (t *ConnectorDestinationRequest) MergeConnectorDestinationRequest3(v ConnectorDestinationRequest3) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	previous := t.union
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	if err == nil {
+		t.adoptUnion(previous, b)
+	}
+	return err
+}
+
 func (t ConnectorDestinationRequest) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	if err != nil {
@@ -4709,6 +4922,32 @@ func (t *DestinationSource) MergeDestinationSource2(v DestinationSource2) error 
 	return err
 }
 
+// AsDestinationSource3 returns the union data inside the DestinationSource as a DestinationSource3
+func (t DestinationSource) AsDestinationSource3() (DestinationSource3, error) {
+	var body DestinationSource3
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDestinationSource3 overwrites any union data inside the DestinationSource as the provided DestinationSource3
+func (t *DestinationSource) FromDestinationSource3(v DestinationSource3) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeDestinationSource3 performs a merge with any union data inside the DestinationSource, using the provided DestinationSource3
+func (t *DestinationSource) MergeDestinationSource3(v DestinationSource3) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 func (t DestinationSource) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
@@ -4787,6 +5026,32 @@ func (t *DestinationSourceRequest) FromDestinationSourceRequest2(v DestinationSo
 
 // MergeDestinationSourceRequest2 performs a merge with any union data inside the DestinationSourceRequest, using the provided DestinationSourceRequest2
 func (t *DestinationSourceRequest) MergeDestinationSourceRequest2(v DestinationSourceRequest2) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsDestinationSourceRequest3 returns the union data inside the DestinationSourceRequest as a DestinationSourceRequest3
+func (t DestinationSourceRequest) AsDestinationSourceRequest3() (DestinationSourceRequest3, error) {
+	var body DestinationSourceRequest3
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDestinationSourceRequest3 overwrites any union data inside the DestinationSourceRequest as the provided DestinationSourceRequest3
+func (t *DestinationSourceRequest) FromDestinationSourceRequest3(v DestinationSourceRequest3) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeDestinationSourceRequest3 performs a merge with any union data inside the DestinationSourceRequest, using the provided DestinationSourceRequest3
+func (t *DestinationSourceRequest) MergeDestinationSourceRequest3(v DestinationSourceRequest3) error {
 	b, err := runtime.JSONMarshal(v)
 	if err != nil {
 		return err
@@ -6041,6 +6306,26 @@ type ClientInterface interface {
 	// Corresponds with PUT /v1/apps/{app_id} (the `AppsInstall` operationId).
 	AppsInstall(ctx context.Context, appId AppId, params *AppsInstallParams, body AppsInstallJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// AuthLoginMethodsWithBody Discover sign-in methods for an email address
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/auth/login-methods (the `AuthLoginMethods` operationId).
+	AuthLoginMethodsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AuthLoginMethods Discover sign-in methods for an email address
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/auth/login-methods (the `AuthLoginMethods` operationId).
+	AuthLoginMethods(ctx context.Context, body AuthLoginMethodsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AuthSsoCallback performs a GET /v1/auth/sso/callback (the `AuthSsoCallback` operationId) request.
+	AuthSsoCallback(ctx context.Context, params *AuthSsoCallbackParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AuthSsoStart performs a GET /v1/auth/sso/start (the `AuthSsoStart` operationId) request.
+	AuthSsoStart(ctx context.Context, params *AuthSsoStartParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ClustersList List permanent clusters and their current status
 	//
 	// User credentials list clusters in the selected organization. API keys receive the same details for their bound cluster.
@@ -6130,6 +6415,24 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	ConnectorsCreate(ctx context.Context, params *ConnectorsCreateParams, body ConnectorsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ConnectorsAwsIamPoliciesRenderWithBody Get the AWS IAM policies an S3 connector will need
+	//
+	// Renders the IAM role's trust and access policies before the connector exists, so the role can be set up and tested first.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/connectors/s3/aws-iam-policies (the `ConnectorsAwsIamPoliciesRender` operationId).
+	ConnectorsAwsIamPoliciesRenderWithBody(ctx context.Context, params *ConnectorsAwsIamPoliciesRenderParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ConnectorsAwsIamPoliciesRender Get the AWS IAM policies an S3 connector will need
+	//
+	// Renders the IAM role's trust and access policies before the connector exists, so the role can be set up and tested first.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/connectors/s3/aws-iam-policies (the `ConnectorsAwsIamPoliciesRender` operationId).
+	ConnectorsAwsIamPoliciesRender(ctx context.Context, params *ConnectorsAwsIamPoliciesRenderParams, body ConnectorsAwsIamPoliciesRenderJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ConnectorsDelete performs a DELETE /v1/connectors/{connector_id} (the `ConnectorsDelete` operationId) request.
 	ConnectorsDelete(ctx context.Context, connectorId string, params *ConnectorsDeleteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -6143,6 +6446,11 @@ type ClientInterface interface {
 	// ConnectorsUpdate performs a PATCH /v1/connectors/{connector_id} (the `ConnectorsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type.
 	ConnectorsUpdate(ctx context.Context, connectorId string, params *ConnectorsUpdateParams, body ConnectorsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ConnectorsAwsIamPoliciesGet Get the AWS IAM policies an S3 connector needs
+	//
+	// Corresponds with GET /v1/connectors/{connector_id}/aws-iam-policies (the `ConnectorsAwsIamPoliciesGet` operationId).
+	ConnectorsAwsIamPoliciesGet(ctx context.Context, connectorId string, params *ConnectorsAwsIamPoliciesGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DatabasesList List databases in an organization
 	//
@@ -7168,6 +7476,66 @@ func (c *BaseClient) AppsInstall(ctx context.Context, appId AppId, params *AppsI
 	return c.Client.Do(req)
 }
 
+// AuthLoginMethodsWithBody Discover sign-in methods for an email address
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/auth/login-methods (the `AuthLoginMethods` operationId).
+func (c *BaseClient) AuthLoginMethodsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAuthLoginMethodsRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AuthLoginMethods Discover sign-in methods for an email address
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/auth/login-methods (the `AuthLoginMethods` operationId).
+func (c *BaseClient) AuthLoginMethods(ctx context.Context, body AuthLoginMethodsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAuthLoginMethodsRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AuthSsoCallback performs a GET /v1/auth/sso/callback (the `AuthSsoCallback` operationId) request.
+func (c *BaseClient) AuthSsoCallback(ctx context.Context, params *AuthSsoCallbackParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAuthSsoCallbackRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AuthSsoStart performs a GET /v1/auth/sso/start (the `AuthSsoStart` operationId) request.
+func (c *BaseClient) AuthSsoStart(ctx context.Context, params *AuthSsoStartParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAuthSsoStartRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ClustersList List permanent clusters and their current status
 //
 // User credentials list clusters in the selected organization. API keys receive the same details for their bound cluster.
@@ -7407,6 +7775,44 @@ func (c *BaseClient) ConnectorsCreate(ctx context.Context, params *ConnectorsCre
 	return c.Client.Do(req)
 }
 
+// ConnectorsAwsIamPoliciesRenderWithBody Get the AWS IAM policies an S3 connector will need
+//
+// Renders the IAM role's trust and access policies before the connector exists, so the role can be set up and tested first.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/connectors/s3/aws-iam-policies (the `ConnectorsAwsIamPoliciesRender` operationId).
+func (c *BaseClient) ConnectorsAwsIamPoliciesRenderWithBody(ctx context.Context, params *ConnectorsAwsIamPoliciesRenderParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewConnectorsAwsIamPoliciesRenderRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ConnectorsAwsIamPoliciesRender Get the AWS IAM policies an S3 connector will need
+//
+// Renders the IAM role's trust and access policies before the connector exists, so the role can be set up and tested first.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/connectors/s3/aws-iam-policies (the `ConnectorsAwsIamPoliciesRender` operationId).
+func (c *BaseClient) ConnectorsAwsIamPoliciesRender(ctx context.Context, params *ConnectorsAwsIamPoliciesRenderParams, body ConnectorsAwsIamPoliciesRenderJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewConnectorsAwsIamPoliciesRenderRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ConnectorsDelete performs a DELETE /v1/connectors/{connector_id} (the `ConnectorsDelete` operationId) request.
 func (c *BaseClient) ConnectorsDelete(ctx context.Context, connectorId string, params *ConnectorsDeleteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewConnectorsDeleteRequest(c.Server, connectorId, params)
@@ -7451,6 +7857,21 @@ func (c *BaseClient) ConnectorsUpdateWithBody(ctx context.Context, connectorId s
 // Takes a body of the `application/json` content type.
 func (c *BaseClient) ConnectorsUpdate(ctx context.Context, connectorId string, params *ConnectorsUpdateParams, body ConnectorsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewConnectorsUpdateRequest(c.Server, connectorId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ConnectorsAwsIamPoliciesGet Get the AWS IAM policies an S3 connector needs
+//
+// Corresponds with GET /v1/connectors/{connector_id}/aws-iam-policies (the `ConnectorsAwsIamPoliciesGet` operationId).
+func (c *BaseClient) ConnectorsAwsIamPoliciesGet(ctx context.Context, connectorId string, params *ConnectorsAwsIamPoliciesGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewConnectorsAwsIamPoliciesGetRequest(c.Server, connectorId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -11340,6 +11761,222 @@ func NewAppsInstallRequestWithBody(server string, appId AppId, params *AppsInsta
 	return req, nil
 }
 
+// NewAuthLoginMethodsRequest calls the generic AuthLoginMethods builder with application/json body
+func NewAuthLoginMethodsRequest(server string, body AuthLoginMethodsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAuthLoginMethodsRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewAuthLoginMethodsRequestWithBody constructs an http.Request for the AuthLoginMethods method, with any body, and a specified content type
+func NewAuthLoginMethodsRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/auth/login-methods"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewAuthSsoCallbackRequest constructs an http.Request for the AuthSsoCallback method
+func NewAuthSsoCallbackRequest(server string, params *AuthSsoCallbackParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/auth/sso/callback"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Code != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "code", *params.Code, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.State != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "state", *params.State, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Error != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "error", *params.Error, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ErrorDescription != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "error_description", *params.ErrorDescription, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAuthSsoStartRequest constructs an http.Request for the AuthSsoStart method
+func NewAuthSsoStartRequest(server string, params *AuthSsoStartParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/auth/sso/start"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "email", params.Email, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.RedirectTo != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "redirect_to", *params.RedirectTo, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.OrganizationInviteToken != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organization_invite_token", *params.OrganizationInviteToken, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SignupContext != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "signup_context", *params.SignupContext, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewClustersListRequest constructs an http.Request for the ClustersList method
 func NewClustersListRequest(server string, params *ClustersListParams) (*http.Request, error) {
 	var err error
@@ -12245,6 +12882,111 @@ func NewConnectorsCreateRequestWithBody(server string, params *ConnectorsCreateP
 	return req, nil
 }
 
+// NewConnectorsAwsIamPoliciesRenderRequest calls the generic ConnectorsAwsIamPoliciesRender builder with application/json body
+func NewConnectorsAwsIamPoliciesRenderRequest(server string, params *ConnectorsAwsIamPoliciesRenderParams, body ConnectorsAwsIamPoliciesRenderJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewConnectorsAwsIamPoliciesRenderRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewConnectorsAwsIamPoliciesRenderRequestWithBody constructs an http.Request for the ConnectorsAwsIamPoliciesRender method, with any body, and a specified content type
+func NewConnectorsAwsIamPoliciesRenderRequestWithBody(server string, params *ConnectorsAwsIamPoliciesRenderParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/connectors/s3/aws-iam-policies"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Organization != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organization", *params.Organization, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cluster != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cluster", *params.Cluster, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XRawTreeClusterId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Cluster-Id", *params.XRawTreeClusterId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Cluster-Id", headerParam0)
+		}
+
+		if params.XRawTreeOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Organization-Id", *params.XRawTreeOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewConnectorsDeleteRequest constructs an http.Request for the ConnectorsDelete method
 func NewConnectorsDeleteRequest(server string, connectorId string, params *ConnectorsDeleteParams) (*http.Request, error) {
 	var err error
@@ -12525,6 +13267,105 @@ func NewConnectorsUpdateRequestWithBody(server string, connectorId string, param
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XRawTreeClusterId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Cluster-Id", *params.XRawTreeClusterId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Cluster-Id", headerParam0)
+		}
+
+		if params.XRawTreeOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Organization-Id", *params.XRawTreeOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewConnectorsAwsIamPoliciesGetRequest constructs an http.Request for the ConnectorsAwsIamPoliciesGet method
+func NewConnectorsAwsIamPoliciesGetRequest(server string, connectorId string, params *ConnectorsAwsIamPoliciesGetParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "connector_id", connectorId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/connectors/" + pathParam0 + "/aws-iam-policies"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Organization != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organization", *params.Organization, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cluster != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cluster", *params.Cluster, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	if params != nil {
 
@@ -17840,6 +18681,30 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PUT /v1/apps/{app_id} (the `AppsInstall` operationId).
 	AppsInstallWithResponse(ctx context.Context, appId AppId, params *AppsInstallParams, body AppsInstallJSONRequestBody, reqEditors ...RequestEditorFn) (*AppsInstallResp, error)
 
+	// AuthLoginMethodsWithBodyWithResponse Discover sign-in methods for an email address
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/auth/login-methods (the `AuthLoginMethods` operationId).
+	AuthLoginMethodsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AuthLoginMethodsResp, error)
+
+	// AuthLoginMethodsWithResponse Discover sign-in methods for an email address
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/auth/login-methods (the `AuthLoginMethods` operationId).
+	AuthLoginMethodsWithResponse(ctx context.Context, body AuthLoginMethodsJSONRequestBody, reqEditors ...RequestEditorFn) (*AuthLoginMethodsResp, error)
+
+	// AuthSsoCallbackWithResponse performs a GET /v1/auth/sso/callback (the `AuthSsoCallback` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	AuthSsoCallbackWithResponse(ctx context.Context, params *AuthSsoCallbackParams, reqEditors ...RequestEditorFn) (*AuthSsoCallbackResp, error)
+
+	// AuthSsoStartWithResponse performs a GET /v1/auth/sso/start (the `AuthSsoStart` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	AuthSsoStartWithResponse(ctx context.Context, params *AuthSsoStartParams, reqEditors ...RequestEditorFn) (*AuthSsoStartResp, error)
+
 	// ClustersListWithResponse List permanent clusters and their current status
 	//
 	// User credentials list clusters in the selected organization. API keys receive the same details for their bound cluster.
@@ -17945,6 +18810,24 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	ConnectorsCreateWithResponse(ctx context.Context, params *ConnectorsCreateParams, body ConnectorsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*ConnectorsCreateResp, error)
 
+	// ConnectorsAwsIamPoliciesRenderWithBodyWithResponse Get the AWS IAM policies an S3 connector will need
+	//
+	// Renders the IAM role's trust and access policies before the connector exists, so the role can be set up and tested first.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/connectors/s3/aws-iam-policies (the `ConnectorsAwsIamPoliciesRender` operationId).
+	ConnectorsAwsIamPoliciesRenderWithBodyWithResponse(ctx context.Context, params *ConnectorsAwsIamPoliciesRenderParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ConnectorsAwsIamPoliciesRenderResp, error)
+
+	// ConnectorsAwsIamPoliciesRenderWithResponse Get the AWS IAM policies an S3 connector will need
+	//
+	// Renders the IAM role's trust and access policies before the connector exists, so the role can be set up and tested first.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/connectors/s3/aws-iam-policies (the `ConnectorsAwsIamPoliciesRender` operationId).
+	ConnectorsAwsIamPoliciesRenderWithResponse(ctx context.Context, params *ConnectorsAwsIamPoliciesRenderParams, body ConnectorsAwsIamPoliciesRenderJSONRequestBody, reqEditors ...RequestEditorFn) (*ConnectorsAwsIamPoliciesRenderResp, error)
+
 	// ConnectorsDeleteWithResponse performs a DELETE /v1/connectors/{connector_id} (the `ConnectorsDelete` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -17964,6 +18847,13 @@ type ClientWithResponsesInterface interface {
 	// ConnectorsUpdateWithResponse performs a PATCH /v1/connectors/{connector_id} (the `ConnectorsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	ConnectorsUpdateWithResponse(ctx context.Context, connectorId string, params *ConnectorsUpdateParams, body ConnectorsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ConnectorsUpdateResp, error)
+
+	// ConnectorsAwsIamPoliciesGetWithResponse Get the AWS IAM policies an S3 connector needs
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/connectors/{connector_id}/aws-iam-policies (the `ConnectorsAwsIamPoliciesGet` operationId).
+	ConnectorsAwsIamPoliciesGetWithResponse(ctx context.Context, connectorId string, params *ConnectorsAwsIamPoliciesGetParams, reqEditors ...RequestEditorFn) (*ConnectorsAwsIamPoliciesGetResp, error)
 
 	// DatabasesListWithResponse List databases in an organization
 	//
@@ -19953,6 +20843,115 @@ func (r AppsInstallResp) ContentType() string {
 	return ""
 }
 
+type AuthLoginMethodsResp struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *LoginMethodsResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AuthLoginMethodsResp) GetJSON200() *LoginMethodsResponse {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r AuthLoginMethodsResp) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AuthLoginMethodsResp) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AuthLoginMethodsResp) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AuthLoginMethodsResp) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AuthSsoCallbackResp struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r AuthSsoCallbackResp) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AuthSsoCallbackResp) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AuthSsoCallbackResp) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AuthSsoCallbackResp) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AuthSsoStartResp struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r AuthSsoStartResp) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AuthSsoStartResp) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AuthSsoStartResp) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AuthSsoStartResp) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ClustersListResp struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -20691,6 +21690,68 @@ func (r ConnectorsCreateResp) ContentType() string {
 	return ""
 }
 
+type ConnectorsAwsIamPoliciesRenderResp struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *S3ConnectorAwsPolicies
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ConnectorsAwsIamPoliciesRenderResp) GetJSON200() *S3ConnectorAwsPolicies {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ConnectorsAwsIamPoliciesRenderResp) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r ConnectorsAwsIamPoliciesRenderResp) GetJSON409() *ErrorResponse {
+	return r.JSON409
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r ConnectorsAwsIamPoliciesRenderResp) GetJSON503() *ErrorResponse {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r ConnectorsAwsIamPoliciesRenderResp) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ConnectorsAwsIamPoliciesRenderResp) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ConnectorsAwsIamPoliciesRenderResp) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ConnectorsAwsIamPoliciesRenderResp) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ConnectorsDeleteResp struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -20885,6 +21946,75 @@ func (r ConnectorsUpdateResp) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ConnectorsUpdateResp) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ConnectorsAwsIamPoliciesGetResp struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *S3ConnectorAwsPolicies
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ConnectorsAwsIamPoliciesGetResp) GetJSON200() *S3ConnectorAwsPolicies {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ConnectorsAwsIamPoliciesGetResp) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ConnectorsAwsIamPoliciesGetResp) GetJSON404() *ErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r ConnectorsAwsIamPoliciesGetResp) GetJSON409() *ErrorResponse {
+	return r.JSON409
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r ConnectorsAwsIamPoliciesGetResp) GetJSON503() *ErrorResponse {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r ConnectorsAwsIamPoliciesGetResp) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ConnectorsAwsIamPoliciesGetResp) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ConnectorsAwsIamPoliciesGetResp) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ConnectorsAwsIamPoliciesGetResp) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -24741,6 +25871,54 @@ func (c *ClientWithResponses) AppsInstallWithResponse(ctx context.Context, appId
 	return ParseAppsInstallResp(rsp)
 }
 
+// AuthLoginMethodsWithBodyWithResponse Discover sign-in methods for an email address
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/auth/login-methods (the `AuthLoginMethods` operationId).
+func (c *ClientWithResponses) AuthLoginMethodsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AuthLoginMethodsResp, error) {
+	rsp, err := c.AuthLoginMethodsWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAuthLoginMethodsResp(rsp)
+}
+
+// AuthLoginMethodsWithResponse Discover sign-in methods for an email address
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/auth/login-methods (the `AuthLoginMethods` operationId).
+func (c *ClientWithResponses) AuthLoginMethodsWithResponse(ctx context.Context, body AuthLoginMethodsJSONRequestBody, reqEditors ...RequestEditorFn) (*AuthLoginMethodsResp, error) {
+	rsp, err := c.AuthLoginMethods(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAuthLoginMethodsResp(rsp)
+}
+
+// AuthSsoCallbackWithResponse performs a GET /v1/auth/sso/callback (the `AuthSsoCallback` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) AuthSsoCallbackWithResponse(ctx context.Context, params *AuthSsoCallbackParams, reqEditors ...RequestEditorFn) (*AuthSsoCallbackResp, error) {
+	rsp, err := c.AuthSsoCallback(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAuthSsoCallbackResp(rsp)
+}
+
+// AuthSsoStartWithResponse performs a GET /v1/auth/sso/start (the `AuthSsoStart` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) AuthSsoStartWithResponse(ctx context.Context, params *AuthSsoStartParams, reqEditors ...RequestEditorFn) (*AuthSsoStartResp, error) {
+	rsp, err := c.AuthSsoStart(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAuthSsoStartResp(rsp)
+}
+
 // ClustersListWithResponse List permanent clusters and their current status
 //
 // User credentials list clusters in the selected organization. API keys receive the same details for their bound cluster.
@@ -24936,6 +26114,36 @@ func (c *ClientWithResponses) ConnectorsCreateWithResponse(ctx context.Context, 
 	return ParseConnectorsCreateResp(rsp)
 }
 
+// ConnectorsAwsIamPoliciesRenderWithBodyWithResponse Get the AWS IAM policies an S3 connector will need
+//
+// Renders the IAM role's trust and access policies before the connector exists, so the role can be set up and tested first.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/connectors/s3/aws-iam-policies (the `ConnectorsAwsIamPoliciesRender` operationId).
+func (c *ClientWithResponses) ConnectorsAwsIamPoliciesRenderWithBodyWithResponse(ctx context.Context, params *ConnectorsAwsIamPoliciesRenderParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ConnectorsAwsIamPoliciesRenderResp, error) {
+	rsp, err := c.ConnectorsAwsIamPoliciesRenderWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseConnectorsAwsIamPoliciesRenderResp(rsp)
+}
+
+// ConnectorsAwsIamPoliciesRenderWithResponse Get the AWS IAM policies an S3 connector will need
+//
+// Renders the IAM role's trust and access policies before the connector exists, so the role can be set up and tested first.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/connectors/s3/aws-iam-policies (the `ConnectorsAwsIamPoliciesRender` operationId).
+func (c *ClientWithResponses) ConnectorsAwsIamPoliciesRenderWithResponse(ctx context.Context, params *ConnectorsAwsIamPoliciesRenderParams, body ConnectorsAwsIamPoliciesRenderJSONRequestBody, reqEditors ...RequestEditorFn) (*ConnectorsAwsIamPoliciesRenderResp, error) {
+	rsp, err := c.ConnectorsAwsIamPoliciesRender(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseConnectorsAwsIamPoliciesRenderResp(rsp)
+}
+
 // ConnectorsDeleteWithResponse performs a DELETE /v1/connectors/{connector_id} (the `ConnectorsDelete` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -24978,6 +26186,19 @@ func (c *ClientWithResponses) ConnectorsUpdateWithResponse(ctx context.Context, 
 		return nil, err
 	}
 	return ParseConnectorsUpdateResp(rsp)
+}
+
+// ConnectorsAwsIamPoliciesGetWithResponse Get the AWS IAM policies an S3 connector needs
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/connectors/{connector_id}/aws-iam-policies (the `ConnectorsAwsIamPoliciesGet` operationId).
+func (c *ClientWithResponses) ConnectorsAwsIamPoliciesGetWithResponse(ctx context.Context, connectorId string, params *ConnectorsAwsIamPoliciesGetParams, reqEditors ...RequestEditorFn) (*ConnectorsAwsIamPoliciesGetResp, error) {
+	rsp, err := c.ConnectorsAwsIamPoliciesGet(ctx, connectorId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseConnectorsAwsIamPoliciesGetResp(rsp)
 }
 
 // DatabasesListWithResponse List databases in an organization
@@ -26994,6 +28215,70 @@ func ParseAppsInstallResp(rsp *http.Response) (*AppsInstallResp, error) {
 	return response, nil
 }
 
+// ParseAuthLoginMethodsResp parses an HTTP response from a AuthLoginMethodsWithResponse call
+func ParseAuthLoginMethodsResp(rsp *http.Response) (*AuthLoginMethodsResp, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AuthLoginMethodsResp{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest LoginMethodsResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 422:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseAuthSsoCallbackResp parses an HTTP response from a AuthSsoCallbackWithResponse call
+func ParseAuthSsoCallbackResp(rsp *http.Response) (*AuthSsoCallbackResp, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AuthSsoCallbackResp{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseAuthSsoStartResp parses an HTTP response from a AuthSsoStartWithResponse call
+func ParseAuthSsoStartResp(rsp *http.Response) (*AuthSsoStartResp, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AuthSsoStartResp{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
 // ParseClustersListResp parses an HTTP response from a ClustersListWithResponse call
 func ParseClustersListResp(rsp *http.Response) (*ClustersListResp, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -27567,6 +28852,53 @@ func ParseConnectorsCreateResp(rsp *http.Response) (*ConnectorsCreateResp, error
 	return response, nil
 }
 
+// ParseConnectorsAwsIamPoliciesRenderResp parses an HTTP response from a ConnectorsAwsIamPoliciesRenderWithResponse call
+func ParseConnectorsAwsIamPoliciesRenderResp(rsp *http.Response) (*ConnectorsAwsIamPoliciesRenderResp, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ConnectorsAwsIamPoliciesRenderResp{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest S3ConnectorAwsPolicies
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseConnectorsDeleteResp parses an HTTP response from a ConnectorsDeleteWithResponse call
 func ParseConnectorsDeleteResp(rsp *http.Response) (*ConnectorsDeleteResp, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -27709,6 +29041,60 @@ func ParseConnectorsUpdateResp(rsp *http.Response) (*ConnectorsUpdateResp, error
 			return nil, err
 		}
 		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseConnectorsAwsIamPoliciesGetResp parses an HTTP response from a ConnectorsAwsIamPoliciesGetWithResponse call
+func ParseConnectorsAwsIamPoliciesGetResp(rsp *http.Response) (*ConnectorsAwsIamPoliciesGetResp, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ConnectorsAwsIamPoliciesGetResp{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest S3ConnectorAwsPolicies
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
 		var dest ErrorResponse
