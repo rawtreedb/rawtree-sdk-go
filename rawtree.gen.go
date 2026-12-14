@@ -88,61 +88,112 @@ func (e Category) Valid() bool {
 
 // Defines values for ClusterLifecyclePhase.
 const (
-	Degraded          ClusterLifecyclePhase = "degraded"
-	Error             ClusterLifecyclePhase = "error"
-	Pausing           ClusterLifecyclePhase = "pausing"
-	Provisioning      ClusterLifecyclePhase = "provisioning"
-	Ready             ClusterLifecyclePhase = "ready"
-	ReadyWithFailures ClusterLifecyclePhase = "ready_with_failures"
-	Reconciling       ClusterLifecyclePhase = "reconciling"
-	Resuming          ClusterLifecyclePhase = "resuming"
-	RollingKeeper     ClusterLifecyclePhase = "rolling_keeper"
-	RollingRawtree    ClusterLifecyclePhase = "rolling_rawtree"
-	Routing           ClusterLifecyclePhase = "routing"
-	Stopped           ClusterLifecyclePhase = "stopped"
-	SyncingReplica    ClusterLifecyclePhase = "syncing_replica"
-	Terminating       ClusterLifecyclePhase = "terminating"
-	Unknown           ClusterLifecyclePhase = "unknown"
-	UpdateAvailable   ClusterLifecyclePhase = "update_available"
-	Upgrading         ClusterLifecyclePhase = "upgrading"
+	ClusterLifecyclePhaseDegraded          ClusterLifecyclePhase = "degraded"
+	ClusterLifecyclePhaseError             ClusterLifecyclePhase = "error"
+	ClusterLifecyclePhasePausing           ClusterLifecyclePhase = "pausing"
+	ClusterLifecyclePhaseProvisioning      ClusterLifecyclePhase = "provisioning"
+	ClusterLifecyclePhaseReady             ClusterLifecyclePhase = "ready"
+	ClusterLifecyclePhaseReadyWithFailures ClusterLifecyclePhase = "ready_with_failures"
+	ClusterLifecyclePhaseReconciling       ClusterLifecyclePhase = "reconciling"
+	ClusterLifecyclePhaseResuming          ClusterLifecyclePhase = "resuming"
+	ClusterLifecyclePhaseRollingKeeper     ClusterLifecyclePhase = "rolling_keeper"
+	ClusterLifecyclePhaseRollingRawtree    ClusterLifecyclePhase = "rolling_rawtree"
+	ClusterLifecyclePhaseRouting           ClusterLifecyclePhase = "routing"
+	ClusterLifecyclePhaseStopped           ClusterLifecyclePhase = "stopped"
+	ClusterLifecyclePhaseSyncingReplica    ClusterLifecyclePhase = "syncing_replica"
+	ClusterLifecyclePhaseTerminating       ClusterLifecyclePhase = "terminating"
+	ClusterLifecyclePhaseUnknown           ClusterLifecyclePhase = "unknown"
+	ClusterLifecyclePhaseUpdateAvailable   ClusterLifecyclePhase = "update_available"
+	ClusterLifecyclePhaseUpgrading         ClusterLifecyclePhase = "upgrading"
 )
 
 // Valid indicates whether the value is a known member of the ClusterLifecyclePhase enum.
 func (e ClusterLifecyclePhase) Valid() bool {
 	switch e {
-	case Degraded:
+	case ClusterLifecyclePhaseDegraded:
 		return true
-	case Error:
+	case ClusterLifecyclePhaseError:
 		return true
-	case Pausing:
+	case ClusterLifecyclePhasePausing:
 		return true
-	case Provisioning:
+	case ClusterLifecyclePhaseProvisioning:
 		return true
-	case Ready:
+	case ClusterLifecyclePhaseReady:
 		return true
-	case ReadyWithFailures:
+	case ClusterLifecyclePhaseReadyWithFailures:
 		return true
-	case Reconciling:
+	case ClusterLifecyclePhaseReconciling:
 		return true
-	case Resuming:
+	case ClusterLifecyclePhaseResuming:
 		return true
-	case RollingKeeper:
+	case ClusterLifecyclePhaseRollingKeeper:
 		return true
-	case RollingRawtree:
+	case ClusterLifecyclePhaseRollingRawtree:
 		return true
-	case Routing:
+	case ClusterLifecyclePhaseRouting:
 		return true
-	case Stopped:
+	case ClusterLifecyclePhaseStopped:
 		return true
-	case SyncingReplica:
+	case ClusterLifecyclePhaseSyncingReplica:
 		return true
-	case Terminating:
+	case ClusterLifecyclePhaseTerminating:
 		return true
-	case Unknown:
+	case ClusterLifecyclePhaseUnknown:
 		return true
-	case UpdateAvailable:
+	case ClusterLifecyclePhaseUpdateAvailable:
 		return true
-	case Upgrading:
+	case ClusterLifecyclePhaseUpgrading:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ClusterSetupStep.
+const (
+	Configuring ClusterSetupStep = "configuring"
+	Connecting  ClusterSetupStep = "connecting"
+	Preparing   ClusterSetupStep = "preparing"
+	Starting    ClusterSetupStep = "starting"
+)
+
+// Valid indicates whether the value is a known member of the ClusterSetupStep enum.
+func (e ClusterSetupStep) Valid() bool {
+	switch e {
+	case Configuring:
+		return true
+	case Connecting:
+		return true
+	case Preparing:
+		return true
+	case Starting:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ClusterStatusSeverity.
+const (
+	ClusterStatusSeverityError   ClusterStatusSeverity = "error"
+	ClusterStatusSeverityInfo    ClusterStatusSeverity = "info"
+	ClusterStatusSeverityNeutral ClusterStatusSeverity = "neutral"
+	ClusterStatusSeveritySuccess ClusterStatusSeverity = "success"
+	ClusterStatusSeverityWarning ClusterStatusSeverity = "warning"
+)
+
+// Valid indicates whether the value is a known member of the ClusterStatusSeverity enum.
+func (e ClusterStatusSeverity) Valid() bool {
+	switch e {
+	case ClusterStatusSeverityError:
+		return true
+	case ClusterStatusSeverityInfo:
+		return true
+	case ClusterStatusSeverityNeutral:
+		return true
+	case ClusterStatusSeveritySuccess:
+		return true
+	case ClusterStatusSeverityWarning:
 		return true
 	default:
 		return false
@@ -838,6 +889,7 @@ type Category string
 
 // ClusterItem defines model for ClusterItem.
 type ClusterItem struct {
+	CanDelete bool `json:"can_delete"`
 	CanPause  bool `json:"can_pause"`
 	CanResume bool `json:"can_resume"`
 
@@ -869,7 +921,11 @@ type ClusterLifecycleStatus struct {
 	Label   string                    `json:"label"`
 	Message nullable.Nullable[string] `json:"message,omitempty"`
 	Phase   ClusterLifecyclePhase     `json:"phase"`
-	Ready   bool                      `json:"ready"`
+
+	// Ready Database readiness, independent of lifecycle permissions.
+	Ready     bool                                `json:"ready"`
+	SetupStep nullable.Nullable[ClusterSetupStep] `json:"setup_step,omitempty"`
+	Severity  ClusterStatusSeverity               `json:"severity"`
 }
 
 // ClusterResourceSize defines model for ClusterResourceSize.
@@ -888,6 +944,9 @@ type ClusterResources struct {
 	Shards                int32                                  `json:"shards"`
 }
 
+// ClusterSetupStep defines model for ClusterSetupStep.
+type ClusterSetupStep string
+
 // ClusterSizeItem defines model for ClusterSizeItem.
 type ClusterSizeItem struct {
 	CpuCores  int32  `json:"cpu_cores"`
@@ -903,6 +962,9 @@ type ClusterSizesResponse struct {
 	MinNumberOfReplicas int32             `json:"min_number_of_replicas"`
 	Sizes               []ClusterSizeItem `json:"sizes"`
 }
+
+// ClusterStatusSeverity defines model for ClusterStatusSeverity.
+type ClusterStatusSeverity string
 
 // ColumnInfo defines model for ColumnInfo.
 type ColumnInfo struct {
