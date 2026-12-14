@@ -3839,6 +3839,9 @@
         },
         "security": [
           {
+            "apiKeyAuth": []
+          },
+          {
             "bearerAuth": []
           },
           {
@@ -3979,6 +3982,9 @@
         },
         "security": [
           {
+            "apiKeyAuth": []
+          },
+          {
             "bearerAuth": []
           },
           {
@@ -4093,6 +4099,9 @@
         },
         "security": [
           {
+            "apiKeyAuth": []
+          },
+          {
             "bearerAuth": []
           },
           {
@@ -4193,6 +4202,9 @@
           }
         },
         "security": [
+          {
+            "apiKeyAuth": []
+          },
           {
             "bearerAuth": []
           },
@@ -4302,6 +4314,9 @@
           }
         },
         "security": [
+          {
+            "apiKeyAuth": []
+          },
           {
             "bearerAuth": []
           },
@@ -4452,6 +4467,9 @@
         },
         "security": [
           {
+            "apiKeyAuth": []
+          },
+          {
             "bearerAuth": []
           },
           {
@@ -4573,6 +4591,9 @@
           }
         },
         "security": [
+          {
+            "apiKeyAuth": []
+          },
           {
             "bearerAuth": []
           },
@@ -7529,6 +7550,23 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "parameters",
+            "in": "query",
+            "description": "Values for the SQL's `{name:Type}` placeholders, sent as one URL parameter per placeholder name: `n=21` or `param_n=21` sets `{n:UInt32}`. Not a literal `parameters` URL parameter.",
+            "required": false,
+            "schema": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/components/schemas/QueryParameterValue"
+              },
+              "propertyNames": {
+                "type": "string"
+              }
+            },
+            "style": "form",
+            "explode": true
           }
         ],
         "responses": {
@@ -8720,6 +8758,16 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Content-Encoding",
+            "in": "header",
+            "description": "For JSON body inserts without transform or url, omit this header for uncompressed data, or send exactly one identity or gzip value. Accepted tokens are case-insensitive. Empty values, unsupported encodings, comma-separated lists, and repeated headers return 415 with an empty body before the upload is forwarded.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "gzip"
           }
         ],
         "requestBody": {
@@ -8772,6 +8820,9 @@
                 }
               }
             }
+          },
+          "415": {
+            "description": "Unsupported Content-Encoding for a JSON body insert without transform or url. Admission rejects the request before forwarding the upload. The response body is empty; it is not an ErrorResponse JSON object."
           },
           "429": {
             "description": "",
@@ -12806,7 +12857,8 @@
       "ListConnectorsResponse": {
         "type": "object",
         "required": [
-          "connectors"
+          "connectors",
+          "available_types"
         ],
         "properties": {
           "connectors": {
@@ -12814,6 +12866,13 @@
             "items": {
               "$ref": "#/components/schemas/ConnectorItem"
             }
+          },
+          "available_types": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConnectorType"
+            },
+            "description": "Connector types that can be created in this environment."
           }
         }
       },
@@ -15937,13 +15996,15 @@
             ],
             "items": {
               "$ref": "#/components/schemas/ConnectorDestinationRequest"
-            }
+            },
+            "description": "Not supported for S3 connectors."
           },
           "settings": {
             "type": [
               "object",
               "null"
-            ]
+            ],
+            "description": "Not supported for S3 connectors."
           },
           "status": {
             "oneOf": [
