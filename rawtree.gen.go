@@ -1451,7 +1451,9 @@ type ListClustersResponse struct {
 
 // ListConnectorsResponse defines model for ListConnectorsResponse.
 type ListConnectorsResponse struct {
-	Connectors []ConnectorItem `json:"connectors"`
+	// AvailableTypes Connector types that can be created in this environment.
+	AvailableTypes []ConnectorType `json:"available_types"`
+	Connectors     []ConnectorItem `json:"connectors"`
 }
 
 // ListDatabasesResponse defines model for ListDatabasesResponse.
@@ -2428,10 +2430,13 @@ type UpdateClusterRequest struct {
 
 // UpdateConnectorRequest defines model for UpdateConnectorRequest.
 type UpdateConnectorRequest struct {
+	// Destinations Not supported for S3 connectors.
 	Destinations nullable.Nullable[[]ConnectorDestinationRequest] `json:"destinations,omitempty"`
 	Name         nullable.Nullable[string]                        `json:"name,omitempty"`
-	Settings     nullable.Nullable[map[string]any]                `json:"settings,omitempty"`
-	Status       nullable.Nullable[ConnectorStatus]               `json:"status,omitempty"`
+
+	// Settings Not supported for S3 connectors.
+	Settings nullable.Nullable[map[string]any]  `json:"settings,omitempty"`
+	Status   nullable.Nullable[ConnectorStatus] `json:"status,omitempty"`
 }
 
 // UpdateSavedSearchRequest defines model for UpdateSavedSearchRequest.
@@ -3701,6 +3706,9 @@ type QueryRunReadOnlyParams struct {
 	// Database Database to use. Defaults to the API key's database, or default for user sessions and OAuth tokens.
 	Database *string `form:"database,omitempty" json:"database,omitempty"`
 
+	// Parameters Values for the SQL's `{name:Type}` placeholders, sent as one URL parameter per placeholder name: `n=21` or `param_n=21` sets `{n:UInt32}`. Not a literal `parameters` URL parameter.
+	Parameters *map[string]QueryParameterValue `form:"parameters,omitempty" json:"parameters,omitempty"`
+
 	// XRawTreeClusterId Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.
 	XRawTreeClusterId *openapi_types.UUID `json:"X-RawTree-Cluster-Id,omitempty"`
 
@@ -3920,6 +3928,9 @@ type TablesInsertParams struct {
 
 	// XRawTreeOrganizationId If supplied, must match the organization that owns the selected cluster.
 	XRawTreeOrganizationId *openapi_types.UUID `json:"X-RawTree-Organization-Id,omitempty"`
+
+	// ContentEncoding For JSON body inserts without transform or url, omit this header for uncompressed data, or send exactly one identity or gzip value. Accepted tokens are case-insensitive. Empty values, unsupported encodings, comma-separated lists, and repeated headers return 415 with an empty body before the upload is forwarded.
+	ContentEncoding *string `json:"Content-Encoding,omitempty"`
 }
 
 // TablesSettingsGetParams defines parameters for TablesSettingsGet.
@@ -15596,6 +15607,18 @@ func NewQueryRunReadOnlyRequest(server string, params *QueryRunReadOnlyParams) (
 
 		}
 
+		if params.Parameters != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "parameters", *params.Parameters, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "object", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -16800,6 +16823,17 @@ func NewTablesInsertRequestWithBody(server string, table string, params *TablesI
 			}
 
 			req.Header.Set("X-RawTree-Organization-Id", headerParam1)
+		}
+
+		if params.ContentEncoding != nil {
+			var headerParam2 string
+
+			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "Content-Encoding", *params.ContentEncoding, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Content-Encoding", headerParam2)
 		}
 
 	}
@@ -31043,6 +31077,9 @@ func ParseTablesInsertResp(rsp *http.Response) (*TablesInsertResp, error) {
 			return nil, err
 		}
 		response.JSON413 = &dest
+
+	case rsp.StatusCode == 415:
+		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
 		var dest ErrorResponse
