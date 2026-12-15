@@ -11151,6 +11151,7 @@
           "status",
           "can_pause",
           "can_resume",
+          "can_delete",
           "idle_timeout_minutes"
         ],
         "properties": {
@@ -11215,6 +11216,9 @@
           "can_resume": {
             "type": "boolean"
           },
+          "can_delete": {
+            "type": "boolean"
+          },
           "s3_storage": {
             "oneOf": [
               {
@@ -11270,14 +11274,16 @@
         "required": [
           "phase",
           "ready",
-          "label"
+          "label",
+          "severity"
         ],
         "properties": {
           "phase": {
             "$ref": "#/components/schemas/ClusterLifecyclePhase"
           },
           "ready": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Database readiness, independent of lifecycle permissions."
           },
           "label": {
             "type": "string"
@@ -11286,6 +11292,19 @@
             "type": [
               "string",
               "null"
+            ]
+          },
+          "severity": {
+            "$ref": "#/components/schemas/ClusterStatusSeverity"
+          },
+          "setup_step": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ClusterSetupStep"
+              }
             ]
           }
         }
@@ -11362,6 +11381,15 @@
           }
         }
       },
+      "ClusterSetupStep": {
+        "type": "string",
+        "enum": [
+          "preparing",
+          "configuring",
+          "starting",
+          "connecting"
+        ]
+      },
       "ClusterSizeItem": {
         "type": "object",
         "required": [
@@ -11418,6 +11446,16 @@
             "$ref": "#/components/schemas/ClusterSizeItem"
           }
         }
+      },
+      "ClusterStatusSeverity": {
+        "type": "string",
+        "enum": [
+          "success",
+          "info",
+          "warning",
+          "error",
+          "neutral"
+        ]
       },
       "ColumnInfo": {
         "type": "object",
