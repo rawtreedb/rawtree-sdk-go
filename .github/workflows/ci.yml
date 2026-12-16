@@ -21,3 +21,28 @@ jobs:
       - run: go test -race ./...
       # rawtree.gen.go must match openapi.json and oapi-codegen.yaml.
       - run: go generate ./... && git diff --exit-code
+
+  # Builds and tests the Terraform provider's main branch against this SDK
+  # commit. A failure shows a change that the provider must follow. It is not
+  # a required check, because a breaking SDK change can be intentional.
+  provider:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: sdk
+      - uses: actions/checkout@v6
+        with:
+          repository: rawtreedb/terraform-provider-rawtree
+          path: provider
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: provider/go.mod
+      - working-directory: provider
+        run: |
+          go mod edit -replace github.com/rawtreedb/rawtree-sdk-go=../sdk
+          go mod tidy
+          go build ./...
+          go vet ./...
+          go test ./...
