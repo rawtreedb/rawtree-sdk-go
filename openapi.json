@@ -2443,6 +2443,1060 @@
         ]
       }
     },
+    "/v1/apps/tinybird-migration/connection": {
+      "post": {
+        "tags": [
+          "Apps"
+        ],
+        "operationId": "apps.tinybirdMigration.connect",
+        "parameters": [
+          {
+            "name": "X-RawTree-Cluster-Id",
+            "in": "header",
+            "description": "Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-RawTree-Organization-Id",
+            "in": "header",
+            "description": "If supplied, must match the organization that owns the selected cluster.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "organization",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cluster",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConnectionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MigrationView"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": [
+              "full_access"
+            ]
+          }
+        ]
+      }
+    },
+    "/v1/apps/tinybird-migration/finish": {
+      "post": {
+        "tags": [
+          "Apps"
+        ],
+        "operationId": "apps.tinybirdMigration.finish",
+        "parameters": [
+          {
+            "name": "X-RawTree-Cluster-Id",
+            "in": "header",
+            "description": "Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-RawTree-Organization-Id",
+            "in": "header",
+            "description": "If supplied, must match the organization that owns the selected cluster.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "organization",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cluster",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MigrationView"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": [
+              "full_access"
+            ]
+          }
+        ]
+      }
+    },
+    "/v1/apps/tinybird-migration/pipes": {
+      "post": {
+        "tags": [
+          "Apps"
+        ],
+        "operationId": "apps.tinybirdMigration.pipes",
+        "parameters": [
+          {
+            "name": "X-RawTree-Cluster-Id",
+            "in": "header",
+            "description": "Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-RawTree-Organization-Id",
+            "in": "header",
+            "description": "If supplied, must match the organization that owns the selected cluster.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "organization",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cluster",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PipesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MigrationView"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": [
+              "full_access"
+            ]
+          }
+        ]
+      }
+    },
+    "/v1/apps/tinybird-migration/prepare": {
+      "post": {
+        "tags": [
+          "Apps"
+        ],
+        "operationId": "apps.tinybirdMigration.prepare",
+        "parameters": [
+          {
+            "name": "X-RawTree-Cluster-Id",
+            "in": "header",
+            "description": "Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-RawTree-Organization-Id",
+            "in": "header",
+            "description": "If supplied, must match the organization that owns the selected cluster.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "organization",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cluster",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PrepareRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MigrationView"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": [
+              "full_access"
+            ]
+          }
+        ]
+      }
+    },
+    "/v1/apps/tinybird-migration/scan": {
+      "post": {
+        "tags": [
+          "Apps"
+        ],
+        "operationId": "apps.tinybirdMigration.scan",
+        "parameters": [
+          {
+            "name": "X-RawTree-Cluster-Id",
+            "in": "header",
+            "description": "Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-RawTree-Organization-Id",
+            "in": "header",
+            "description": "If supplied, must match the organization that owns the selected cluster.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "organization",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cluster",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TokenRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MigrationView"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": [
+              "full_access"
+            ]
+          }
+        ]
+      }
+    },
+    "/v1/apps/tinybird-migration/sources": {
+      "post": {
+        "tags": [
+          "Apps"
+        ],
+        "operationId": "apps.tinybirdMigration.start",
+        "parameters": [
+          {
+            "name": "X-RawTree-Cluster-Id",
+            "in": "header",
+            "description": "Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-RawTree-Organization-Id",
+            "in": "header",
+            "description": "If supplied, must match the organization that owns the selected cluster.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "organization",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cluster",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StartRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MigrationView"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": [
+              "full_access"
+            ]
+          }
+        ]
+      }
+    },
+    "/v1/apps/tinybird-migration/sources/{name}/remove": {
+      "post": {
+        "tags": [
+          "Apps"
+        ],
+        "operationId": "apps.tinybirdMigration.remove",
+        "parameters": [
+          {
+            "name": "X-RawTree-Cluster-Id",
+            "in": "header",
+            "description": "Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-RawTree-Organization-Id",
+            "in": "header",
+            "description": "If supplied, must match the organization that owns the selected cluster.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "organization",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cluster",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MigrationView"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": [
+              "full_access"
+            ]
+          }
+        ]
+      }
+    },
+    "/v1/apps/tinybird-migration/sources/{name}/repair": {
+      "post": {
+        "tags": [
+          "Apps"
+        ],
+        "operationId": "apps.tinybirdMigration.repair",
+        "parameters": [
+          {
+            "name": "X-RawTree-Cluster-Id",
+            "in": "header",
+            "description": "Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-RawTree-Organization-Id",
+            "in": "header",
+            "description": "If supplied, must match the organization that owns the selected cluster.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "organization",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cluster",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RepairRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MigrationView"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": [
+              "full_access"
+            ]
+          }
+        ]
+      }
+    },
+    "/v1/apps/tinybird-migration/sources/{name}/retry": {
+      "post": {
+        "tags": [
+          "Apps"
+        ],
+        "operationId": "apps.tinybirdMigration.retry",
+        "parameters": [
+          {
+            "name": "X-RawTree-Cluster-Id",
+            "in": "header",
+            "description": "Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-RawTree-Organization-Id",
+            "in": "header",
+            "description": "If supplied, must match the organization that owns the selected cluster.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "organization",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cluster",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MigrationView"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": [
+              "full_access"
+            ]
+          }
+        ]
+      }
+    },
+    "/v1/apps/tinybird-migration/sources/{name}/stop": {
+      "post": {
+        "tags": [
+          "Apps"
+        ],
+        "operationId": "apps.tinybirdMigration.stop",
+        "parameters": [
+          {
+            "name": "X-RawTree-Cluster-Id",
+            "in": "header",
+            "description": "Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-RawTree-Organization-Id",
+            "in": "header",
+            "description": "If supplied, must match the organization that owns the selected cluster.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "organization",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cluster",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MigrationView"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": [
+              "full_access"
+            ]
+          }
+        ]
+      }
+    },
+    "/v1/apps/tinybird-migration/sources/{name}/switched": {
+      "post": {
+        "tags": [
+          "Apps"
+        ],
+        "operationId": "apps.tinybirdMigration.switched",
+        "parameters": [
+          {
+            "name": "X-RawTree-Cluster-Id",
+            "in": "header",
+            "description": "Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-RawTree-Organization-Id",
+            "in": "header",
+            "description": "If supplied, must match the organization that owns the selected cluster.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "organization",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cluster",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MigrationView"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": [
+              "full_access"
+            ]
+          }
+        ]
+      }
+    },
+    "/v1/apps/tinybird-migration/sources/{name}/verify": {
+      "post": {
+        "tags": [
+          "Apps"
+        ],
+        "operationId": "apps.tinybirdMigration.verify",
+        "parameters": [
+          {
+            "name": "X-RawTree-Cluster-Id",
+            "in": "header",
+            "description": "Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-RawTree-Organization-Id",
+            "in": "header",
+            "description": "If supplied, must match the organization that owns the selected cluster.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "organization",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cluster",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TokenRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MigrationView"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": [
+              "full_access"
+            ]
+          }
+        ]
+      }
+    },
+    "/v1/apps/tinybird-migration/state": {
+      "get": {
+        "tags": [
+          "Apps"
+        ],
+        "operationId": "apps.tinybirdMigration.get",
+        "parameters": [
+          {
+            "name": "X-RawTree-Cluster-Id",
+            "in": "header",
+            "description": "Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-RawTree-Organization-Id",
+            "in": "header",
+            "description": "If supplied, must match the organization that owns the selected cluster.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "organization",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cluster",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MigrationView"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": [
+              "full_access"
+            ]
+          }
+        ]
+      }
+    },
     "/v1/apps/{app_id}": {
       "put": {
         "tags": [
@@ -7274,6 +8328,79 @@
         ]
       }
     },
+    "/v1/organizations/{organization_id}/roles": {
+      "get": {
+        "tags": [
+          "Organizations"
+        ],
+        "summary": "List organization roles",
+        "operationId": "organizations.roles.list",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization ID returned by GET /v1/organizations.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListOrganizationRolesResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": [
+              "full_access"
+            ]
+          }
+        ]
+      }
+    },
     "/v1/organizations/{organization_id}/service-accounts": {
       "get": {
         "tags": [
@@ -8509,15 +9636,6 @@
             "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
             "required": false,
             "deprecated": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "database",
-            "in": "query",
-            "description": "Database to use. Defaults to the API key's database, or default for user sessions and OAuth tokens.",
-            "required": false,
             "schema": {
               "type": "string"
             }
@@ -11094,6 +12212,14 @@
           }
         }
       },
+      "Access": {
+        "type": "string",
+        "enum": [
+          "token",
+          "jwt",
+          "workspace"
+        ]
+      },
       "ActorType": {
         "type": "string",
         "enum": [
@@ -11194,7 +12320,8 @@
           "opentelemetry",
           "prometheus",
           "splunk",
-          "datahub"
+          "datahub",
+          "tinybird-migration"
         ]
       },
       "AppItem": {
@@ -11227,6 +12354,21 @@
           "feature_request",
           "question",
           "other"
+        ]
+      },
+      "CheckStatus": {
+        "type": "string",
+        "enum": [
+          "equal",
+          "differs",
+          "open"
+        ]
+      },
+      "Cloud": {
+        "type": "string",
+        "enum": [
+          "aws",
+          "gcp"
         ]
       },
       "ClusterItem": {
@@ -11557,7 +12699,8 @@
           "type": {
             "type": "string"
           }
-        }
+        },
+        "additionalProperties": false
       },
       "Configuration": {
         "type": "object",
@@ -11608,6 +12751,25 @@
               "null"
             ],
             "description": "Optimistic concurrency token from GET. Omit for the first configuration."
+          }
+        },
+        "additionalProperties": false
+      },
+      "ConnectionRequest": {
+        "type": "object",
+        "required": [
+          "token"
+        ],
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "host": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Tinybird API host, required only when the token does not name its region."
           }
         },
         "additionalProperties": false
@@ -11784,6 +12946,41 @@
           "nats",
           "s3"
         ]
+      },
+      "Consumer": {
+        "type": "object",
+        "required": [
+          "name",
+          "access"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "access": {
+            "$ref": "#/components/schemas/Access"
+          },
+          "requests_7d": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Endpoint requests in the last 7 days; `None` when usage is unknown.",
+            "minimum": 0
+          },
+          "row_filters": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Row filters of its read scopes: RawTree needs the same restriction."
+          },
+          "query_api": {
+            "type": "boolean",
+            "description": "Also queries with SQL through the Query API: the tables it reads that\nway don't show in its requests."
+          }
+        }
       },
       "CreateApiKeyRequest": {
         "type": "object",
@@ -12186,9 +13383,23 @@
           "name"
         ],
         "properties": {
+          "database": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Database to use. Defaults to the API key's database or default for user sessions and OAuth."
+          },
           "name": {
             "type": "string",
             "description": "Table name in the selected database. The table uses the database's\ncustomer-owned S3 storage when configured, then the cluster default."
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ColumnInfo"
+            },
+            "description": "Typed JSON paths in declaration order. Names must be unique.\nOther paths remain dynamic. Requires default storage."
           },
           "sorting_key": {
             "type": [
@@ -12232,6 +13443,13 @@
           },
           "table": {
             "type": "string"
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ColumnInfo"
+            },
+            "description": "Declared JSON paths and types. Omitted when no paths were declared."
           },
           "storage": {
             "$ref": "#/components/schemas/TableStorageResponse"
@@ -12561,6 +13779,21 @@
         ],
         "description": "A source as requested. Kafka may omit `group_id`: a new destination gets a generated\none and an existing destination keeps its own."
       },
+      "Edge": {
+        "type": "object",
+        "required": [
+          "from",
+          "to"
+        ],
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          }
+        }
+      },
       "EffectiveTableSetting": {
         "type": "object",
         "required": [
@@ -12580,6 +13813,16 @@
             "$ref": "#/components/schemas/TableSettingLevel"
           }
         }
+      },
+      "ErrorCode": {
+        "type": "string",
+        "description": "What the user can do about a failed source.",
+        "enum": [
+          "retry",
+          "token_needed",
+          "repair",
+          "support"
+        ]
       },
       "ErrorResponse": {
         "type": "object",
@@ -12738,6 +13981,20 @@
           }
         }
       },
+      "Ingestion": {
+        "type": "string",
+        "enum": [
+          "events_api",
+          "kafka",
+          "s3",
+          "gcs",
+          "dynamodb",
+          "import",
+          "mv_target",
+          "copy_target",
+          "none"
+        ]
+      },
       "InsertBody": {
         "oneOf": [
           {
@@ -12821,6 +14078,259 @@
           },
           "sync": {
             "$ref": "#/components/schemas/SyncStatus"
+          }
+        }
+      },
+      "Inventory": {
+        "type": "object",
+        "required": [
+          "scanned_at",
+          "counts",
+          "datasources",
+          "pipes",
+          "edges",
+          "use_cases"
+        ],
+        "properties": {
+          "scanned_at": {
+            "type": "string"
+          },
+          "counts": {
+            "$ref": "#/components/schemas/InventoryCounts"
+          },
+          "datasources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InventoryDatasource"
+            }
+          },
+          "pipes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InventoryPipe"
+            }
+          },
+          "edges": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Edge"
+            }
+          },
+          "use_cases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UseCase"
+            },
+            "description": "What consumes the workspace and the lineage each consumer needs."
+          }
+        }
+      },
+      "InventoryColumn": {
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        }
+      },
+      "InventoryCounts": {
+        "type": "object",
+        "required": [
+          "datasources",
+          "pipes",
+          "endpoints",
+          "materializations",
+          "copies",
+          "sinks",
+          "connectors",
+          "tokens"
+        ],
+        "properties": {
+          "datasources": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "pipes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "endpoints": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "materializations": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "copies": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sinks": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "connectors": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "tokens": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "InventoryDatasource": {
+        "type": "object",
+        "required": [
+          "name",
+          "ingestion",
+          "engine",
+          "rows",
+          "bytes",
+          "columns",
+          "readiness",
+          "reasons",
+          "depends_on",
+          "used_by"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "ingestion": {
+            "$ref": "#/components/schemas/Ingestion"
+          },
+          "engine": {
+            "type": "string"
+          },
+          "sorting_key": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rows": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InventoryColumn"
+            }
+          },
+          "time_column": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Column that splits history from live rows; `None` means no time column."
+          },
+          "readiness": {
+            "$ref": "#/components/schemas/Readiness"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "used_by": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "projection_of": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The aggregating view this table's data comes from in RawTree: it isn't\ncreated or copied, and its readers query the view instead."
+          }
+        }
+      },
+      "InventoryPipe": {
+        "type": "object",
+        "required": [
+          "name",
+          "type",
+          "params",
+          "depends_on",
+          "readiness",
+          "reasons",
+          "outcome",
+          "notes"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/PipeType"
+          },
+          "params": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "readiness": {
+            "$ref": "#/components/schemas/Readiness"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "outcome": {
+            "$ref": "#/components/schemas/PipeOutcome"
+          },
+          "rawtree_sql": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "target": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "For materialized views: the data source they write."
           }
         }
       },
@@ -13011,6 +14521,20 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/DatabaseListItem"
+            }
+          }
+        }
+      },
+      "ListOrganizationRolesResponse": {
+        "type": "object",
+        "required": [
+          "roles"
+        ],
+        "properties": {
+          "roles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrganizationRole"
             }
           }
         }
@@ -13457,6 +14981,106 @@
           }
         }
       },
+      "MigrationView": {
+        "type": "object",
+        "required": [
+          "configured",
+          "cluster_region",
+          "cross_region",
+          "sources",
+          "pipes",
+          "tinybird_regions"
+        ],
+        "properties": {
+          "configured": {
+            "type": "boolean",
+            "description": "False when this region has no migration settings: the app can't run here."
+          },
+          "cluster_region": {
+            "type": "string"
+          },
+          "workspace": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/Workspace"
+              }
+            ]
+          },
+          "cross_region": {
+            "type": "boolean"
+          },
+          "database": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "inventory": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/Inventory"
+              }
+            ]
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SourceView"
+            }
+          },
+          "pipes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PipeView"
+            }
+          },
+          "finished_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tinybird_regions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TinybirdRegionOption"
+            },
+            "description": "Tinybird regions to pick from when the token doesn't name its own."
+          }
+        }
+      },
+      "MonthCheck": {
+        "type": "object",
+        "required": [
+          "month",
+          "tinybird_rows",
+          "rawtree_rows",
+          "status"
+        ],
+        "properties": {
+          "month": {
+            "type": "string",
+            "description": "`YYYY-MM`"
+          },
+          "tinybird_rows": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "rawtree_rows": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "status": {
+            "$ref": "#/components/schemas/CheckStatus"
+          }
+        }
+      },
       "NatsAuthSettings": {
         "oneOf": [
           {
@@ -13606,6 +15230,32 @@
           }
         }
       },
+      "OrganizationRole": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "predefined"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "predefined": {
+            "type": "boolean"
+          }
+        }
+      },
       "PermissionLevel": {
         "type": "string",
         "enum": [
@@ -13614,6 +15264,87 @@
           "write_only",
           "read_only"
         ]
+      },
+      "PipeOutcome": {
+        "type": "string",
+        "description": "What a pipe becomes in RawTree.",
+        "enum": [
+          "handler",
+          "materialized_view",
+          "projection",
+          "manual"
+        ]
+      },
+      "PipeState": {
+        "type": "string",
+        "enum": [
+          "created",
+          "failed",
+          "manual"
+        ]
+      },
+      "PipeType": {
+        "type": "string",
+        "enum": [
+          "endpoint",
+          "materialized",
+          "copy",
+          "sink",
+          "stream",
+          "default"
+        ]
+      },
+      "PipeView": {
+        "type": "object",
+        "required": [
+          "name",
+          "type",
+          "state"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/PipeType"
+          },
+          "state": {
+            "$ref": "#/components/schemas/PipeState"
+          },
+          "handler_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tinybird_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "PipesRequest": {
+        "type": "object",
+        "required": [
+          "pipes"
+        ],
+        "properties": {
+          "pipes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
       },
       "PostgresConnectorSettings": {
         "type": "object",
@@ -13684,6 +15415,27 @@
           "ca_certificate": {
             "type": "string",
             "description": "PEM certificate bundle. When configured, it is the only trusted CA bundle."
+          }
+        },
+        "additionalProperties": false
+      },
+      "PrepareRequest": {
+        "type": "object",
+        "required": [
+          "sources"
+        ],
+        "properties": {
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SourceTarget"
+            }
+          },
+          "pipes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "additionalProperties": false
@@ -13918,6 +15670,14 @@
           }
         }
       },
+      "Readiness": {
+        "type": "string",
+        "enum": [
+          "clean",
+          "with_changes",
+          "blocked"
+        ]
+      },
       "Region": {
         "type": "object",
         "required": [
@@ -13967,6 +15727,26 @@
             "type": "string"
           }
         }
+      },
+      "RepairRequest": {
+        "type": "object",
+        "required": [
+          "token",
+          "months"
+        ],
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "months": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "`YYYY-MM` months to copy again."
+          }
+        },
+        "additionalProperties": false
       },
       "RuleConfiguration": {
         "type": "object",
@@ -15155,6 +16935,157 @@
           "results"
         ]
       },
+      "SourceState": {
+        "type": "string",
+        "enum": [
+          "starting",
+          "copying",
+          "live",
+          "switched",
+          "stopped",
+          "failed"
+        ]
+      },
+      "SourceTarget": {
+        "type": "object",
+        "required": [
+          "name",
+          "database",
+          "table"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "database": {
+            "type": "string"
+          },
+          "table": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SourceView": {
+        "type": "object",
+        "required": [
+          "name",
+          "database",
+          "table",
+          "state",
+          "chunks_total",
+          "chunks_done",
+          "rows_copied",
+          "live",
+          "checks",
+          "write_endpoint"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "database": {
+            "type": "string"
+          },
+          "table": {
+            "type": "string"
+          },
+          "state": {
+            "$ref": "#/components/schemas/SourceState"
+          },
+          "error_code": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ErrorCode"
+              }
+            ]
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "time_column": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "watermark": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "chunks_total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "chunks_done": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "rows_copied": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "rows_expected": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          },
+          "live": {
+            "type": "boolean",
+            "description": "A live feed (mirror or RawTree materialized view) keeps the table current."
+          },
+          "last_live_insert_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MonthCheck"
+            }
+          },
+          "verified_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "started_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "live_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "switched_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "write_endpoint": {
+            "type": "string",
+            "description": "Where producers send events after switching."
+          }
+        }
+      },
       "SplBuiltinFieldCapability": {
         "type": "object",
         "required": [
@@ -15699,6 +17630,25 @@
         },
         "additionalProperties": false
       },
+      "StartRequest": {
+        "type": "object",
+        "required": [
+          "token",
+          "sources"
+        ],
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SourceTarget"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
       "SubmitFeedback": {
         "type": "object",
         "required": [
@@ -16093,6 +18043,38 @@
           }
         }
       },
+      "TinybirdRegionOption": {
+        "type": "object",
+        "description": "A Tinybird region the user can pick; `host` is sent back as the connection host.",
+        "required": [
+          "host",
+          "cloud",
+          "region"
+        ],
+        "properties": {
+          "host": {
+            "type": "string"
+          },
+          "cloud": {
+            "$ref": "#/components/schemas/Cloud"
+          },
+          "region": {
+            "type": "string"
+          }
+        }
+      },
+      "TokenRequest": {
+        "type": "object",
+        "required": [
+          "token"
+        ],
+        "properties": {
+          "token": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
       "UpdateClusterRequest": {
         "type": "object",
         "properties": {
@@ -16439,6 +18421,93 @@
           }
         },
         "additionalProperties": false
+      },
+      "UseCase": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "consumers",
+          "reads",
+          "datasources",
+          "pipes",
+          "shared",
+          "producers",
+          "bytes",
+          "selected"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stable across scans while the consumers don't change."
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/UseCaseKind"
+          },
+          "consumers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Consumer"
+            }
+          },
+          "reads": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What the consumers read directly: endpoints, sink pipes, data sources."
+          },
+          "datasources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Upstream closure, data sources and pipes, including `reads`."
+          },
+          "pipes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "shared": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Resources of this use case that other use cases also need. They move once."
+          },
+          "producers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Tokens that append to this use case's data sources."
+          },
+          "bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "selected": {
+            "type": "boolean",
+            "description": "Preselected in the plan: read by someone in the last 7 days, or usage unknown."
+          }
+        }
+      },
+      "UseCaseKind": {
+        "type": "string",
+        "enum": [
+          "app",
+          "export",
+          "job",
+          "shared",
+          "not_read"
+        ]
       },
       "VerifyS3AccessRequest": {
         "type": "object",
@@ -16974,6 +19043,33 @@
             }
           }
         ]
+      },
+      "Workspace": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "host",
+          "region",
+          "cloud"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "host": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "cloud": {
+            "$ref": "#/components/schemas/Cloud"
+          }
+        }
       }
     },
     "securitySchemes": {

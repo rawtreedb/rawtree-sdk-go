@@ -20,6 +20,27 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// Defines values for Access.
+const (
+	AccessJwt       Access = "jwt"
+	AccessToken     Access = "token"
+	AccessWorkspace Access = "workspace"
+)
+
+// Valid indicates whether the value is a known member of the Access enum.
+func (e Access) Valid() bool {
+	switch e {
+	case AccessJwt:
+		return true
+	case AccessToken:
+		return true
+	case AccessWorkspace:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ActorType.
 const (
 	Agent ActorType = "agent"
@@ -40,10 +61,11 @@ func (e ActorType) Valid() bool {
 
 // Defines values for AppId.
 const (
-	Datahub       AppId = "datahub"
-	Opentelemetry AppId = "opentelemetry"
-	Prometheus    AppId = "prometheus"
-	Splunk        AppId = "splunk"
+	Datahub           AppId = "datahub"
+	Opentelemetry     AppId = "opentelemetry"
+	Prometheus        AppId = "prometheus"
+	Splunk            AppId = "splunk"
+	TinybirdMigration AppId = "tinybird-migration"
 )
 
 // Valid indicates whether the value is a known member of the AppId enum.
@@ -56,6 +78,8 @@ func (e AppId) Valid() bool {
 	case Prometheus:
 		return true
 	case Splunk:
+		return true
+	case TinybirdMigration:
 		return true
 	default:
 		return false
@@ -80,6 +104,45 @@ func (e Category) Valid() bool {
 	case Other:
 		return true
 	case Question:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CheckStatus.
+const (
+	Differs CheckStatus = "differs"
+	Equal   CheckStatus = "equal"
+	Open    CheckStatus = "open"
+)
+
+// Valid indicates whether the value is a known member of the CheckStatus enum.
+func (e CheckStatus) Valid() bool {
+	switch e {
+	case Differs:
+		return true
+	case Equal:
+		return true
+	case Open:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for Cloud.
+const (
+	Aws Cloud = "aws"
+	Gcp Cloud = "gcp"
+)
+
+// Valid indicates whether the value is a known member of the Cloud enum.
+func (e Cloud) Valid() bool {
+	switch e {
+	case Aws:
+		return true
+	case Gcp:
 		return true
 	default:
 		return false
@@ -151,22 +214,22 @@ func (e ClusterLifecyclePhase) Valid() bool {
 
 // Defines values for ClusterSetupStep.
 const (
-	Configuring ClusterSetupStep = "configuring"
-	Connecting  ClusterSetupStep = "connecting"
-	Preparing   ClusterSetupStep = "preparing"
-	Starting    ClusterSetupStep = "starting"
+	ClusterSetupStepConfiguring ClusterSetupStep = "configuring"
+	ClusterSetupStepConnecting  ClusterSetupStep = "connecting"
+	ClusterSetupStepPreparing   ClusterSetupStep = "preparing"
+	ClusterSetupStepStarting    ClusterSetupStep = "starting"
 )
 
 // Valid indicates whether the value is a known member of the ClusterSetupStep enum.
 func (e ClusterSetupStep) Valid() bool {
 	switch e {
-	case Configuring:
+	case ClusterSetupStepConfiguring:
 		return true
-	case Connecting:
+	case ClusterSetupStepConnecting:
 		return true
-	case Preparing:
+	case ClusterSetupStepPreparing:
 		return true
-	case Starting:
+	case ClusterSetupStepStarting:
 		return true
 	default:
 		return false
@@ -236,6 +299,69 @@ func (e ConnectorType) Valid() bool {
 	case ConnectorTypePostgres:
 		return true
 	case ConnectorTypeS3:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ErrorCode.
+const (
+	Repair      ErrorCode = "repair"
+	Retry       ErrorCode = "retry"
+	Support     ErrorCode = "support"
+	TokenNeeded ErrorCode = "token_needed"
+)
+
+// Valid indicates whether the value is a known member of the ErrorCode enum.
+func (e ErrorCode) Valid() bool {
+	switch e {
+	case Repair:
+		return true
+	case Retry:
+		return true
+	case Support:
+		return true
+	case TokenNeeded:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for Ingestion.
+const (
+	IngestionCopyTarget Ingestion = "copy_target"
+	IngestionDynamodb   Ingestion = "dynamodb"
+	IngestionEventsApi  Ingestion = "events_api"
+	IngestionGcs        Ingestion = "gcs"
+	IngestionImport     Ingestion = "import"
+	IngestionKafka      Ingestion = "kafka"
+	IngestionMvTarget   Ingestion = "mv_target"
+	IngestionNone       Ingestion = "none"
+	IngestionS3         Ingestion = "s3"
+)
+
+// Valid indicates whether the value is a known member of the Ingestion enum.
+func (e Ingestion) Valid() bool {
+	switch e {
+	case IngestionCopyTarget:
+		return true
+	case IngestionDynamodb:
+		return true
+	case IngestionEventsApi:
+		return true
+	case IngestionGcs:
+		return true
+	case IngestionImport:
+		return true
+	case IngestionKafka:
+		return true
+	case IngestionMvTarget:
+		return true
+	case IngestionNone:
+		return true
+	case IngestionS3:
 		return true
 	default:
 		return false
@@ -320,6 +446,81 @@ func (e PermissionLevel) Valid() bool {
 	}
 }
 
+// Defines values for PipeOutcome.
+const (
+	PipeOutcomeHandler          PipeOutcome = "handler"
+	PipeOutcomeManual           PipeOutcome = "manual"
+	PipeOutcomeMaterializedView PipeOutcome = "materialized_view"
+	PipeOutcomeProjection       PipeOutcome = "projection"
+)
+
+// Valid indicates whether the value is a known member of the PipeOutcome enum.
+func (e PipeOutcome) Valid() bool {
+	switch e {
+	case PipeOutcomeHandler:
+		return true
+	case PipeOutcomeManual:
+		return true
+	case PipeOutcomeMaterializedView:
+		return true
+	case PipeOutcomeProjection:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PipeState.
+const (
+	PipeStateCreated PipeState = "created"
+	PipeStateFailed  PipeState = "failed"
+	PipeStateManual  PipeState = "manual"
+)
+
+// Valid indicates whether the value is a known member of the PipeState enum.
+func (e PipeState) Valid() bool {
+	switch e {
+	case PipeStateCreated:
+		return true
+	case PipeStateFailed:
+		return true
+	case PipeStateManual:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PipeType.
+const (
+	PipeTypeCopy         PipeType = "copy"
+	PipeTypeDefault      PipeType = "default"
+	PipeTypeEndpoint     PipeType = "endpoint"
+	PipeTypeMaterialized PipeType = "materialized"
+	PipeTypeSink         PipeType = "sink"
+	PipeTypeStream       PipeType = "stream"
+)
+
+// Valid indicates whether the value is a known member of the PipeType enum.
+func (e PipeType) Valid() bool {
+	switch e {
+	case PipeTypeCopy:
+		return true
+	case PipeTypeDefault:
+		return true
+	case PipeTypeEndpoint:
+		return true
+	case PipeTypeMaterialized:
+		return true
+	case PipeTypeSink:
+		return true
+	case PipeTypeStream:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PrincipalType.
 const (
 	PrincipalTypeServiceAccount PrincipalType = "service_account"
@@ -338,18 +539,39 @@ func (e PrincipalType) Valid() bool {
 	}
 }
 
+// Defines values for Readiness.
+const (
+	Blocked     Readiness = "blocked"
+	Clean       Readiness = "clean"
+	WithChanges Readiness = "with_changes"
+)
+
+// Valid indicates whether the value is a known member of the Readiness enum.
+func (e Readiness) Valid() bool {
+	switch e {
+	case Blocked:
+		return true
+	case Clean:
+		return true
+	case WithChanges:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SavedSearchVisibility.
 const (
-	Private SavedSearchVisibility = "private"
-	Shared  SavedSearchVisibility = "shared"
+	SavedSearchVisibilityPrivate SavedSearchVisibility = "private"
+	SavedSearchVisibilityShared  SavedSearchVisibility = "shared"
 )
 
 // Valid indicates whether the value is a known member of the SavedSearchVisibility enum.
 func (e SavedSearchVisibility) Valid() bool {
 	switch e {
-	case Private:
+	case SavedSearchVisibilityPrivate:
 		return true
-	case Shared:
+	case SavedSearchVisibilityShared:
 		return true
 	default:
 		return false
@@ -557,6 +779,36 @@ func (e SnapshotTab) Valid() bool {
 	}
 }
 
+// Defines values for SourceState.
+const (
+	SourceStateCopying  SourceState = "copying"
+	SourceStateFailed   SourceState = "failed"
+	SourceStateLive     SourceState = "live"
+	SourceStateStarting SourceState = "starting"
+	SourceStateStopped  SourceState = "stopped"
+	SourceStateSwitched SourceState = "switched"
+)
+
+// Valid indicates whether the value is a known member of the SourceState enum.
+func (e SourceState) Valid() bool {
+	switch e {
+	case SourceStateCopying:
+		return true
+	case SourceStateFailed:
+		return true
+	case SourceStateLive:
+		return true
+	case SourceStateStarting:
+		return true
+	case SourceStateStopped:
+		return true
+	case SourceStateSwitched:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SplCommandPosition.
 const (
 	FirstStage SplCommandPosition = "first_stage"
@@ -580,19 +832,19 @@ func (e SplCommandPosition) Valid() bool {
 
 // Defines values for SplFieldArgument.
 const (
-	None     SplFieldArgument = "none"
-	Optional SplFieldArgument = "optional"
-	Required SplFieldArgument = "required"
+	SplFieldArgumentNone     SplFieldArgument = "none"
+	SplFieldArgumentOptional SplFieldArgument = "optional"
+	SplFieldArgumentRequired SplFieldArgument = "required"
 )
 
 // Valid indicates whether the value is a known member of the SplFieldArgument enum.
 func (e SplFieldArgument) Valid() bool {
 	switch e {
-	case None:
+	case SplFieldArgumentNone:
 		return true
-	case Optional:
+	case SplFieldArgumentOptional:
 		return true
-	case Required:
+	case SplFieldArgumentRequired:
 		return true
 	default:
 		return false
@@ -715,13 +967,13 @@ func (e TableSettingLevel) Valid() bool {
 
 // Defines values for TableStorageResponse0Type.
 const (
-	Default TableStorageResponse0Type = "default"
+	TableStorageResponse0TypeDefault TableStorageResponse0Type = "default"
 )
 
 // Valid indicates whether the value is a known member of the TableStorageResponse0Type enum.
 func (e TableStorageResponse0Type) Valid() bool {
 	switch e {
-	case Default:
+	case TableStorageResponse0TypeDefault:
 		return true
 	default:
 		return false
@@ -737,6 +989,33 @@ const (
 func (e TableStorageResponse1Type) Valid() bool {
 	switch e {
 	case TableStorageResponse1TypeS3:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UseCaseKind.
+const (
+	UseCaseKindApp     UseCaseKind = "app"
+	UseCaseKindExport  UseCaseKind = "export"
+	UseCaseKindJob     UseCaseKind = "job"
+	UseCaseKindNotRead UseCaseKind = "not_read"
+	UseCaseKindShared  UseCaseKind = "shared"
+)
+
+// Valid indicates whether the value is a known member of the UseCaseKind enum.
+func (e UseCaseKind) Valid() bool {
+	switch e {
+	case UseCaseKindApp:
+		return true
+	case UseCaseKindExport:
+		return true
+	case UseCaseKindJob:
+		return true
+	case UseCaseKindNotRead:
+		return true
+	case UseCaseKindShared:
 		return true
 	default:
 		return false
@@ -847,6 +1126,9 @@ type AcceptedWorkflowRun struct {
 	WorkflowId string            `json:"workflow_id"`
 }
 
+// Access defines model for Access.
+type Access string
+
 // ActorType defines model for ActorType.
 type ActorType string
 
@@ -886,6 +1168,12 @@ type AppItem struct {
 
 // Category defines model for Category.
 type Category string
+
+// CheckStatus defines model for CheckStatus.
+type CheckStatus string
+
+// Cloud defines model for Cloud.
+type Cloud string
 
 // ClusterItem defines model for ClusterItem.
 type ClusterItem struct {
@@ -992,6 +1280,13 @@ type ConfigureRequest struct {
 	Token nullable.Nullable[string] `json:"token,omitempty"`
 }
 
+// ConnectionRequest defines model for ConnectionRequest.
+type ConnectionRequest struct {
+	// Host Tinybird API host, required only when the token does not name its region.
+	Host  nullable.Nullable[string] `json:"host,omitempty"`
+	Token string                    `json:"token"`
+}
+
 // ConnectionResponse defines model for ConnectionResponse.
 type ConnectionResponse struct {
 	Connected bool `json:"connected"`
@@ -1090,6 +1385,22 @@ type ConnectorStatus string
 
 // ConnectorType defines model for ConnectorType.
 type ConnectorType string
+
+// Consumer defines model for Consumer.
+type Consumer struct {
+	Access Access `json:"access"`
+	Name   string `json:"name"`
+
+	// QueryApi Also queries with SQL through the Query API: the tables it reads that
+	// way don't show in its requests.
+	QueryApi *bool `json:"query_api,omitempty"`
+
+	// Requests7d Endpoint requests in the last 7 days; `None` when usage is unknown.
+	Requests7d nullable.Nullable[int64] `json:"requests_7d,omitempty"`
+
+	// RowFilters Row filters of its read scopes: RawTree needs the same restriction.
+	RowFilters *[]string `json:"row_filters,omitempty"`
+}
 
 // CreateApiKeyRequest defines model for CreateApiKeyRequest.
 type CreateApiKeyRequest struct {
@@ -1207,6 +1518,13 @@ type CreateSnapshotRequest struct {
 
 // CreateTableRequest defines model for CreateTableRequest.
 type CreateTableRequest struct {
+	// Columns Typed JSON paths in declaration order. Names must be unique.
+	// Other paths remain dynamic. Requires default storage.
+	Columns *[]ColumnInfo `json:"columns,omitempty"`
+
+	// Database Database to use. Defaults to the API key's database or default for user sessions and OAuth.
+	Database nullable.Nullable[string] `json:"database,omitempty"`
+
 	// Name Table name in the selected database. The table uses the database's
 	// customer-owned S3 storage when configured, then the cluster default.
 	Name string `json:"name"`
@@ -1224,7 +1542,9 @@ type CreateTableRequest struct {
 
 // CreateTableResponse defines model for CreateTableResponse.
 type CreateTableResponse struct {
-	Database string `json:"database"`
+	// Columns Declared JSON paths and types. Omitted when no paths were declared.
+	Columns  *[]ColumnInfo `json:"columns,omitempty"`
+	Database string        `json:"database"`
 
 	// Settings Explicit table settings, with SQL values and secrets masked by the engine.
 	Settings   []TableSetting       `json:"settings"`
@@ -1371,6 +1691,12 @@ type DestinationSourceRequest2 struct {
 // DestinationSourceRequest3 defines model for DestinationSourceRequest.3.
 type DestinationSourceRequest3 = map[string]any
 
+// Edge defines model for Edge.
+type Edge struct {
+	From string `json:"from"`
+	To   string `json:"to"`
+}
+
 // EffectiveTableSetting defines model for EffectiveTableSetting.
 type EffectiveTableSetting struct {
 	Level TableSettingLevel `json:"level"`
@@ -1379,6 +1705,9 @@ type EffectiveTableSetting struct {
 	// Value SQL representation of the effective value.
 	Value string `json:"value"`
 }
+
+// ErrorCode What the user can do about a failed source.
+type ErrorCode string
 
 // ErrorResponse Error response shape returned by all endpoints.
 type ErrorResponse struct {
@@ -1442,6 +1771,9 @@ type HttpSinkSettingsView struct {
 	UrlConfigured bool                      `json:"url_configured"`
 }
 
+// Ingestion defines model for Ingestion.
+type Ingestion string
+
 // InsertBody A single JSON object (one row) or an array of JSON objects (one row each).
 type InsertBody struct {
 	union json.RawMessage
@@ -1475,6 +1807,76 @@ type InstallAppRequest struct {
 type IntegrationResponse struct {
 	Configuration nullable.Nullable[Configuration] `json:"configuration,omitempty"`
 	Sync          SyncStatus                       `json:"sync"`
+}
+
+// Inventory defines model for Inventory.
+type Inventory struct {
+	Counts      InventoryCounts       `json:"counts"`
+	Datasources []InventoryDatasource `json:"datasources"`
+	Edges       []Edge                `json:"edges"`
+	Pipes       []InventoryPipe       `json:"pipes"`
+	ScannedAt   string                `json:"scanned_at"`
+
+	// UseCases What consumes the workspace and the lineage each consumer needs.
+	UseCases []UseCase `json:"use_cases"`
+}
+
+// InventoryColumn defines model for InventoryColumn.
+type InventoryColumn struct {
+	Name string `json:"name"`
+	Type string `json:"type"`
+}
+
+// InventoryCounts defines model for InventoryCounts.
+type InventoryCounts struct {
+	Connectors       int `json:"connectors"`
+	Copies           int `json:"copies"`
+	Datasources      int `json:"datasources"`
+	Endpoints        int `json:"endpoints"`
+	Materializations int `json:"materializations"`
+	Pipes            int `json:"pipes"`
+	Sinks            int `json:"sinks"`
+	Tokens           int `json:"tokens"`
+}
+
+// InventoryDatasource defines model for InventoryDatasource.
+type InventoryDatasource struct {
+	Bytes     int64             `json:"bytes"`
+	Columns   []InventoryColumn `json:"columns"`
+	DependsOn []string          `json:"depends_on"`
+	Engine    string            `json:"engine"`
+	Ingestion Ingestion         `json:"ingestion"`
+	Name      string            `json:"name"`
+
+	// ProjectionOf The aggregating view this table's data comes from in RawTree: it isn't
+	// created or copied, and its readers query the view instead.
+	ProjectionOf nullable.Nullable[string] `json:"projection_of,omitempty"`
+	Readiness    Readiness                 `json:"readiness"`
+	Reasons      []string                  `json:"reasons"`
+	Rows         int64                     `json:"rows"`
+	SortingKey   nullable.Nullable[string] `json:"sorting_key,omitempty"`
+
+	// TimeColumn Column that splits history from live rows; `None` means no time column.
+	TimeColumn nullable.Nullable[string] `json:"time_column,omitempty"`
+	UsedBy     []string                  `json:"used_by"`
+}
+
+// InventoryPipe defines model for InventoryPipe.
+type InventoryPipe struct {
+	DependsOn []string `json:"depends_on"`
+	Name      string   `json:"name"`
+	Notes     []string `json:"notes"`
+
+	// Outcome What a pipe becomes in RawTree.
+	Outcome    PipeOutcome               `json:"outcome"`
+	Params     []string                  `json:"params"`
+	RawtreeSql nullable.Nullable[string] `json:"rawtree_sql,omitempty"`
+	Readiness  Readiness                 `json:"readiness"`
+	Reasons    []string                  `json:"reasons"`
+
+	// Target For materialized views: the data source they write.
+	Target nullable.Nullable[string] `json:"target,omitempty"`
+	Type   PipeType                  `json:"type"`
 }
 
 // IssuerConfiguration Complete issuer configuration for create and replace operations.
@@ -1521,6 +1923,11 @@ type ListConnectorsResponse struct {
 // ListDatabasesResponse defines model for ListDatabasesResponse.
 type ListDatabasesResponse struct {
 	Databases []DatabaseListItem `json:"databases"`
+}
+
+// ListOrganizationRolesResponse defines model for ListOrganizationRolesResponse.
+type ListOrganizationRolesResponse struct {
+	Roles []OrganizationRole `json:"roles"`
 }
 
 // ListOrganizationsResponse defines model for ListOrganizationsResponse.
@@ -1662,6 +2069,33 @@ type LookupPreview struct {
 	Rows     [][]string `json:"rows"`
 }
 
+// MigrationView defines model for MigrationView.
+type MigrationView struct {
+	ClusterRegion string `json:"cluster_region"`
+
+	// Configured False when this region has no migration settings: the app can't run here.
+	Configured  bool                         `json:"configured"`
+	CrossRegion bool                         `json:"cross_region"`
+	Database    nullable.Nullable[string]    `json:"database,omitempty"`
+	FinishedAt  nullable.Nullable[string]    `json:"finished_at,omitempty"`
+	Inventory   nullable.Nullable[Inventory] `json:"inventory,omitempty"`
+	Pipes       []PipeView                   `json:"pipes"`
+	Sources     []SourceView                 `json:"sources"`
+
+	// TinybirdRegions Tinybird regions to pick from when the token doesn't name its own.
+	TinybirdRegions []TinybirdRegionOption       `json:"tinybird_regions"`
+	Workspace       nullable.Nullable[Workspace] `json:"workspace,omitempty"`
+}
+
+// MonthCheck defines model for MonthCheck.
+type MonthCheck struct {
+	// Month `YYYY-MM`
+	Month        string      `json:"month"`
+	RawtreeRows  int64       `json:"rawtree_rows"`
+	Status       CheckStatus `json:"status"`
+	TinybirdRows int64       `json:"tinybird_rows"`
+}
+
 // OrganizationItem defines model for OrganizationItem.
 type OrganizationItem struct {
 	Name           string `json:"name"`
@@ -1672,8 +2106,46 @@ type OrganizationItem struct {
 	Role nullable.Nullable[string] `json:"role,omitempty"`
 }
 
+// OrganizationRole defines model for OrganizationRole.
+type OrganizationRole struct {
+	Description nullable.Nullable[string] `json:"description,omitempty"`
+	Id          openapi_types.UUID        `json:"id"`
+	Name        string                    `json:"name"`
+	Predefined  bool                      `json:"predefined"`
+}
+
 // PermissionLevel defines model for PermissionLevel.
 type PermissionLevel string
+
+// PipeOutcome What a pipe becomes in RawTree.
+type PipeOutcome string
+
+// PipeState defines model for PipeState.
+type PipeState string
+
+// PipeType defines model for PipeType.
+type PipeType string
+
+// PipeView defines model for PipeView.
+type PipeView struct {
+	Error       nullable.Nullable[string] `json:"error,omitempty"`
+	HandlerUrl  nullable.Nullable[string] `json:"handler_url,omitempty"`
+	Name        string                    `json:"name"`
+	State       PipeState                 `json:"state"`
+	TinybirdUrl nullable.Nullable[string] `json:"tinybird_url,omitempty"`
+	Type        PipeType                  `json:"type"`
+}
+
+// PipesRequest defines model for PipesRequest.
+type PipesRequest struct {
+	Pipes []string `json:"pipes"`
+}
+
+// PrepareRequest defines model for PrepareRequest.
+type PrepareRequest struct {
+	Pipes   *[]string      `json:"pipes,omitempty"`
+	Sources []SourceTarget `json:"sources"`
+}
 
 // PreviewRequest defines model for PreviewRequest.
 type PreviewRequest struct {
@@ -1764,6 +2236,9 @@ type QueryResponseStatistics struct {
 	WrittenRows nullable.Nullable[int64] `json:"written_rows,omitempty"`
 }
 
+// Readiness defines model for Readiness.
+type Readiness string
+
 // Region defines model for Region.
 type Region struct {
 	AccountId    nullable.Nullable[string] `json:"account_id,omitempty"`
@@ -1777,6 +2252,13 @@ type Region struct {
 	// OrganizationId NULL means public; otherwise this region belongs exclusively to that organization.
 	OrganizationId nullable.Nullable[string] `json:"organization_id,omitempty"`
 	UpdatedAt      string                    `json:"updated_at"`
+}
+
+// RepairRequest defines model for RepairRequest.
+type RepairRequest struct {
+	// Months `YYYY-MM` months to copy again.
+	Months []string `json:"months"`
+	Token  string   `json:"token"`
 }
 
 // RuleConfiguration defines model for RuleConfiguration.
@@ -2180,6 +2662,44 @@ type SnapshotSummary struct {
 // SnapshotTab defines model for SnapshotTab.
 type SnapshotTab string
 
+// SourceState defines model for SourceState.
+type SourceState string
+
+// SourceTarget defines model for SourceTarget.
+type SourceTarget struct {
+	Database string `json:"database"`
+	Name     string `json:"name"`
+	Table    string `json:"table"`
+}
+
+// SourceView defines model for SourceView.
+type SourceView struct {
+	Checks           []MonthCheck                 `json:"checks"`
+	ChunksDone       int64                        `json:"chunks_done"`
+	ChunksTotal      int64                        `json:"chunks_total"`
+	Database         string                       `json:"database"`
+	Error            nullable.Nullable[string]    `json:"error,omitempty"`
+	ErrorCode        nullable.Nullable[ErrorCode] `json:"error_code,omitempty"`
+	LastLiveInsertAt nullable.Nullable[string]    `json:"last_live_insert_at,omitempty"`
+
+	// Live A live feed (mirror or RawTree materialized view) keeps the table current.
+	Live         bool                      `json:"live"`
+	LiveAt       nullable.Nullable[string] `json:"live_at,omitempty"`
+	Name         string                    `json:"name"`
+	RowsCopied   int64                     `json:"rows_copied"`
+	RowsExpected nullable.Nullable[int64]  `json:"rows_expected,omitempty"`
+	StartedAt    nullable.Nullable[string] `json:"started_at,omitempty"`
+	State        SourceState               `json:"state"`
+	SwitchedAt   nullable.Nullable[string] `json:"switched_at,omitempty"`
+	Table        string                    `json:"table"`
+	TimeColumn   nullable.Nullable[string] `json:"time_column,omitempty"`
+	VerifiedAt   nullable.Nullable[string] `json:"verified_at,omitempty"`
+	Watermark    nullable.Nullable[string] `json:"watermark,omitempty"`
+
+	// WriteEndpoint Where producers send events after switching.
+	WriteEndpoint string `json:"write_endpoint"`
+}
+
 // SplBuiltinFieldCapability defines model for SplBuiltinFieldCapability.
 type SplBuiltinFieldCapability struct {
 	Detail string `json:"detail"`
@@ -2324,6 +2844,12 @@ type SplunkRenderDocument struct {
 	RendererVersion int32                `json:"renderer_version"`
 	Result          SplSearchResponse    `json:"result"`
 	SchemaVersion   int32                `json:"schema_version"`
+}
+
+// StartRequest defines model for StartRequest.
+type StartRequest struct {
+	Sources []SourceTarget `json:"sources"`
+	Token   string         `json:"token"`
 }
 
 // SubmitFeedback defines model for SubmitFeedback.
@@ -2486,6 +3012,18 @@ type TablesResponse struct {
 	Tables []TableInfo `json:"tables"`
 }
 
+// TinybirdRegionOption A Tinybird region the user can pick; `host` is sent back as the connection host.
+type TinybirdRegionOption struct {
+	Cloud  Cloud  `json:"cloud"`
+	Host   string `json:"host"`
+	Region string `json:"region"`
+}
+
+// TokenRequest defines model for TokenRequest.
+type TokenRequest struct {
+	Token string `json:"token"`
+}
+
 // UpdateClusterRequest defines model for UpdateClusterRequest.
 type UpdateClusterRequest struct {
 	IdleTimeoutMinutes nullable.Nullable[int64]  `json:"idle_timeout_minutes,omitempty"`
@@ -2591,6 +3129,36 @@ type UpdateWorkflowSchedule struct {
 	Cron    nullable.Nullable[string] `json:"cron,omitempty"`
 	Enabled nullable.Nullable[bool]   `json:"enabled,omitempty"`
 }
+
+// UseCase defines model for UseCase.
+type UseCase struct {
+	Bytes     int64      `json:"bytes"`
+	Consumers []Consumer `json:"consumers"`
+
+	// Datasources Upstream closure, data sources and pipes, including `reads`.
+	Datasources []string `json:"datasources"`
+
+	// Id Stable across scans while the consumers don't change.
+	Id    string      `json:"id"`
+	Kind  UseCaseKind `json:"kind"`
+	Name  string      `json:"name"`
+	Pipes []string    `json:"pipes"`
+
+	// Producers Tokens that append to this use case's data sources.
+	Producers []string `json:"producers"`
+
+	// Reads What the consumers read directly: endpoints, sink pipes, data sources.
+	Reads []string `json:"reads"`
+
+	// Selected Preselected in the plan: read by someone in the last 7 days, or usage unknown.
+	Selected bool `json:"selected"`
+
+	// Shared Resources of this use case that other use cases also need. They move once.
+	Shared []string `json:"shared"`
+}
+
+// UseCaseKind defines model for UseCaseKind.
+type UseCaseKind string
 
 // VerifyS3AccessRequest defines model for VerifyS3AccessRequest.
 type VerifyS3AccessRequest struct {
@@ -2753,6 +3321,15 @@ type WorkloadFederationRule struct {
 	PrincipalId   openapi_types.UUID        `json:"principal_id"`
 	PrincipalType PrincipalType             `json:"principal_type"`
 	UpdatedAt     time.Time                 `json:"updated_at"`
+}
+
+// Workspace defines model for Workspace.
+type Workspace struct {
+	Cloud  Cloud  `json:"cloud"`
+	Host   string `json:"host"`
+	Id     string `json:"id"`
+	Name   string `json:"name"`
+	Region string `json:"region"`
 }
 
 // ApiKeysListParams defines parameters for ApiKeysList.
@@ -3165,6 +3742,227 @@ type AppsSplunkSnapshotsGetParams struct {
 
 // AppsSplunkSnapshotsUpdateParams defines parameters for AppsSplunkSnapshotsUpdate.
 type AppsSplunkSnapshotsUpdateParams struct {
+	// Organization Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Organization *string `form:"organization,omitempty" json:"organization,omitempty"`
+
+	// Cluster Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Cluster *string `form:"cluster,omitempty" json:"cluster,omitempty"`
+
+	// XRawTreeClusterId Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.
+	XRawTreeClusterId *openapi_types.UUID `json:"X-RawTree-Cluster-Id,omitempty"`
+
+	// XRawTreeOrganizationId If supplied, must match the organization that owns the selected cluster.
+	XRawTreeOrganizationId *openapi_types.UUID `json:"X-RawTree-Organization-Id,omitempty"`
+}
+
+// AppsTinybirdMigrationConnectParams defines parameters for AppsTinybirdMigrationConnect.
+type AppsTinybirdMigrationConnectParams struct {
+	// Organization Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Organization *string `form:"organization,omitempty" json:"organization,omitempty"`
+
+	// Cluster Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Cluster *string `form:"cluster,omitempty" json:"cluster,omitempty"`
+
+	// XRawTreeClusterId Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.
+	XRawTreeClusterId *openapi_types.UUID `json:"X-RawTree-Cluster-Id,omitempty"`
+
+	// XRawTreeOrganizationId If supplied, must match the organization that owns the selected cluster.
+	XRawTreeOrganizationId *openapi_types.UUID `json:"X-RawTree-Organization-Id,omitempty"`
+}
+
+// AppsTinybirdMigrationFinishParams defines parameters for AppsTinybirdMigrationFinish.
+type AppsTinybirdMigrationFinishParams struct {
+	// Organization Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Organization *string `form:"organization,omitempty" json:"organization,omitempty"`
+
+	// Cluster Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Cluster *string `form:"cluster,omitempty" json:"cluster,omitempty"`
+
+	// XRawTreeClusterId Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.
+	XRawTreeClusterId *openapi_types.UUID `json:"X-RawTree-Cluster-Id,omitempty"`
+
+	// XRawTreeOrganizationId If supplied, must match the organization that owns the selected cluster.
+	XRawTreeOrganizationId *openapi_types.UUID `json:"X-RawTree-Organization-Id,omitempty"`
+}
+
+// AppsTinybirdMigrationPipesParams defines parameters for AppsTinybirdMigrationPipes.
+type AppsTinybirdMigrationPipesParams struct {
+	// Organization Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Organization *string `form:"organization,omitempty" json:"organization,omitempty"`
+
+	// Cluster Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Cluster *string `form:"cluster,omitempty" json:"cluster,omitempty"`
+
+	// XRawTreeClusterId Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.
+	XRawTreeClusterId *openapi_types.UUID `json:"X-RawTree-Cluster-Id,omitempty"`
+
+	// XRawTreeOrganizationId If supplied, must match the organization that owns the selected cluster.
+	XRawTreeOrganizationId *openapi_types.UUID `json:"X-RawTree-Organization-Id,omitempty"`
+}
+
+// AppsTinybirdMigrationPrepareParams defines parameters for AppsTinybirdMigrationPrepare.
+type AppsTinybirdMigrationPrepareParams struct {
+	// Organization Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Organization *string `form:"organization,omitempty" json:"organization,omitempty"`
+
+	// Cluster Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Cluster *string `form:"cluster,omitempty" json:"cluster,omitempty"`
+
+	// XRawTreeClusterId Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.
+	XRawTreeClusterId *openapi_types.UUID `json:"X-RawTree-Cluster-Id,omitempty"`
+
+	// XRawTreeOrganizationId If supplied, must match the organization that owns the selected cluster.
+	XRawTreeOrganizationId *openapi_types.UUID `json:"X-RawTree-Organization-Id,omitempty"`
+}
+
+// AppsTinybirdMigrationScanParams defines parameters for AppsTinybirdMigrationScan.
+type AppsTinybirdMigrationScanParams struct {
+	// Organization Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Organization *string `form:"organization,omitempty" json:"organization,omitempty"`
+
+	// Cluster Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Cluster *string `form:"cluster,omitempty" json:"cluster,omitempty"`
+
+	// XRawTreeClusterId Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.
+	XRawTreeClusterId *openapi_types.UUID `json:"X-RawTree-Cluster-Id,omitempty"`
+
+	// XRawTreeOrganizationId If supplied, must match the organization that owns the selected cluster.
+	XRawTreeOrganizationId *openapi_types.UUID `json:"X-RawTree-Organization-Id,omitempty"`
+}
+
+// AppsTinybirdMigrationStartParams defines parameters for AppsTinybirdMigrationStart.
+type AppsTinybirdMigrationStartParams struct {
+	// Organization Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Organization *string `form:"organization,omitempty" json:"organization,omitempty"`
+
+	// Cluster Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Cluster *string `form:"cluster,omitempty" json:"cluster,omitempty"`
+
+	// XRawTreeClusterId Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.
+	XRawTreeClusterId *openapi_types.UUID `json:"X-RawTree-Cluster-Id,omitempty"`
+
+	// XRawTreeOrganizationId If supplied, must match the organization that owns the selected cluster.
+	XRawTreeOrganizationId *openapi_types.UUID `json:"X-RawTree-Organization-Id,omitempty"`
+}
+
+// AppsTinybirdMigrationRemoveParams defines parameters for AppsTinybirdMigrationRemove.
+type AppsTinybirdMigrationRemoveParams struct {
+	// Organization Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Organization *string `form:"organization,omitempty" json:"organization,omitempty"`
+
+	// Cluster Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Cluster *string `form:"cluster,omitempty" json:"cluster,omitempty"`
+
+	// XRawTreeClusterId Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.
+	XRawTreeClusterId *openapi_types.UUID `json:"X-RawTree-Cluster-Id,omitempty"`
+
+	// XRawTreeOrganizationId If supplied, must match the organization that owns the selected cluster.
+	XRawTreeOrganizationId *openapi_types.UUID `json:"X-RawTree-Organization-Id,omitempty"`
+}
+
+// AppsTinybirdMigrationRepairParams defines parameters for AppsTinybirdMigrationRepair.
+type AppsTinybirdMigrationRepairParams struct {
+	// Organization Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Organization *string `form:"organization,omitempty" json:"organization,omitempty"`
+
+	// Cluster Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Cluster *string `form:"cluster,omitempty" json:"cluster,omitempty"`
+
+	// XRawTreeClusterId Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.
+	XRawTreeClusterId *openapi_types.UUID `json:"X-RawTree-Cluster-Id,omitempty"`
+
+	// XRawTreeOrganizationId If supplied, must match the organization that owns the selected cluster.
+	XRawTreeOrganizationId *openapi_types.UUID `json:"X-RawTree-Organization-Id,omitempty"`
+}
+
+// AppsTinybirdMigrationRetryParams defines parameters for AppsTinybirdMigrationRetry.
+type AppsTinybirdMigrationRetryParams struct {
+	// Organization Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Organization *string `form:"organization,omitempty" json:"organization,omitempty"`
+
+	// Cluster Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Cluster *string `form:"cluster,omitempty" json:"cluster,omitempty"`
+
+	// XRawTreeClusterId Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.
+	XRawTreeClusterId *openapi_types.UUID `json:"X-RawTree-Cluster-Id,omitempty"`
+
+	// XRawTreeOrganizationId If supplied, must match the organization that owns the selected cluster.
+	XRawTreeOrganizationId *openapi_types.UUID `json:"X-RawTree-Organization-Id,omitempty"`
+}
+
+// AppsTinybirdMigrationStopParams defines parameters for AppsTinybirdMigrationStop.
+type AppsTinybirdMigrationStopParams struct {
+	// Organization Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Organization *string `form:"organization,omitempty" json:"organization,omitempty"`
+
+	// Cluster Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Cluster *string `form:"cluster,omitempty" json:"cluster,omitempty"`
+
+	// XRawTreeClusterId Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.
+	XRawTreeClusterId *openapi_types.UUID `json:"X-RawTree-Cluster-Id,omitempty"`
+
+	// XRawTreeOrganizationId If supplied, must match the organization that owns the selected cluster.
+	XRawTreeOrganizationId *openapi_types.UUID `json:"X-RawTree-Organization-Id,omitempty"`
+}
+
+// AppsTinybirdMigrationSwitchedParams defines parameters for AppsTinybirdMigrationSwitched.
+type AppsTinybirdMigrationSwitchedParams struct {
+	// Organization Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Organization *string `form:"organization,omitempty" json:"organization,omitempty"`
+
+	// Cluster Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Cluster *string `form:"cluster,omitempty" json:"cluster,omitempty"`
+
+	// XRawTreeClusterId Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.
+	XRawTreeClusterId *openapi_types.UUID `json:"X-RawTree-Cluster-Id,omitempty"`
+
+	// XRawTreeOrganizationId If supplied, must match the organization that owns the selected cluster.
+	XRawTreeOrganizationId *openapi_types.UUID `json:"X-RawTree-Organization-Id,omitempty"`
+}
+
+// AppsTinybirdMigrationVerifyParams defines parameters for AppsTinybirdMigrationVerify.
+type AppsTinybirdMigrationVerifyParams struct {
+	// Organization Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Organization *string `form:"organization,omitempty" json:"organization,omitempty"`
+
+	// Cluster Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Cluster *string `form:"cluster,omitempty" json:"cluster,omitempty"`
+
+	// XRawTreeClusterId Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.
+	XRawTreeClusterId *openapi_types.UUID `json:"X-RawTree-Cluster-Id,omitempty"`
+
+	// XRawTreeOrganizationId If supplied, must match the organization that owns the selected cluster.
+	XRawTreeOrganizationId *openapi_types.UUID `json:"X-RawTree-Organization-Id,omitempty"`
+}
+
+// AppsTinybirdMigrationGetParams defines parameters for AppsTinybirdMigrationGet.
+type AppsTinybirdMigrationGetParams struct {
 	// Organization Deprecated. Send X-RawTree-Cluster-Id instead.
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	Organization *string `form:"organization,omitempty" json:"organization,omitempty"`
@@ -3891,9 +4689,6 @@ type TablesCreateParams struct {
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	Cluster *string `form:"cluster,omitempty" json:"cluster,omitempty"`
 
-	// Database Database to use. Defaults to the API key's database, or default for user sessions and OAuth tokens.
-	Database *string `form:"database,omitempty" json:"database,omitempty"`
-
 	// XRawTreeClusterId Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.
 	XRawTreeClusterId *openapi_types.UUID `json:"X-RawTree-Cluster-Id,omitempty"`
 
@@ -4292,6 +5087,27 @@ type AppsSplunkSnapshotsCreateJSONRequestBody = CreateSnapshotRequest
 
 // AppsSplunkSnapshotsUpdateJSONRequestBody defines body for AppsSplunkSnapshotsUpdate for application/json ContentType.
 type AppsSplunkSnapshotsUpdateJSONRequestBody = UpdateSnapshotRequest
+
+// AppsTinybirdMigrationConnectJSONRequestBody defines body for AppsTinybirdMigrationConnect for application/json ContentType.
+type AppsTinybirdMigrationConnectJSONRequestBody = ConnectionRequest
+
+// AppsTinybirdMigrationPipesJSONRequestBody defines body for AppsTinybirdMigrationPipes for application/json ContentType.
+type AppsTinybirdMigrationPipesJSONRequestBody = PipesRequest
+
+// AppsTinybirdMigrationPrepareJSONRequestBody defines body for AppsTinybirdMigrationPrepare for application/json ContentType.
+type AppsTinybirdMigrationPrepareJSONRequestBody = PrepareRequest
+
+// AppsTinybirdMigrationScanJSONRequestBody defines body for AppsTinybirdMigrationScan for application/json ContentType.
+type AppsTinybirdMigrationScanJSONRequestBody = TokenRequest
+
+// AppsTinybirdMigrationStartJSONRequestBody defines body for AppsTinybirdMigrationStart for application/json ContentType.
+type AppsTinybirdMigrationStartJSONRequestBody = StartRequest
+
+// AppsTinybirdMigrationRepairJSONRequestBody defines body for AppsTinybirdMigrationRepair for application/json ContentType.
+type AppsTinybirdMigrationRepairJSONRequestBody = RepairRequest
+
+// AppsTinybirdMigrationVerifyJSONRequestBody defines body for AppsTinybirdMigrationVerify for application/json ContentType.
+type AppsTinybirdMigrationVerifyJSONRequestBody = TokenRequest
 
 // AppsInstallJSONRequestBody defines body for AppsInstall for application/json ContentType.
 type AppsInstallJSONRequestBody = AppsInstallJSONBody
@@ -6370,6 +7186,80 @@ type ClientInterface interface {
 	// Corresponds with PATCH /v1/apps/splunk/snapshots/{snapshot_id} (the `AppsSplunkSnapshotsUpdate` operationId).
 	AppsSplunkSnapshotsUpdate(ctx context.Context, snapshotId string, params *AppsSplunkSnapshotsUpdateParams, body AppsSplunkSnapshotsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// AppsTinybirdMigrationConnectWithBody performs a POST /v1/apps/tinybird-migration/connection (the `AppsTinybirdMigrationConnect` operationId) request,
+	// with any type of body and a specified content type.
+	AppsTinybirdMigrationConnectWithBody(ctx context.Context, params *AppsTinybirdMigrationConnectParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AppsTinybirdMigrationConnect performs a POST /v1/apps/tinybird-migration/connection (the `AppsTinybirdMigrationConnect` operationId) request.
+	// Takes a body of the `application/json` content type.
+	AppsTinybirdMigrationConnect(ctx context.Context, params *AppsTinybirdMigrationConnectParams, body AppsTinybirdMigrationConnectJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AppsTinybirdMigrationFinish performs a POST /v1/apps/tinybird-migration/finish (the `AppsTinybirdMigrationFinish` operationId) request.
+	AppsTinybirdMigrationFinish(ctx context.Context, params *AppsTinybirdMigrationFinishParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AppsTinybirdMigrationPipesWithBody performs a POST /v1/apps/tinybird-migration/pipes (the `AppsTinybirdMigrationPipes` operationId) request,
+	// with any type of body and a specified content type.
+	AppsTinybirdMigrationPipesWithBody(ctx context.Context, params *AppsTinybirdMigrationPipesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AppsTinybirdMigrationPipes performs a POST /v1/apps/tinybird-migration/pipes (the `AppsTinybirdMigrationPipes` operationId) request.
+	// Takes a body of the `application/json` content type.
+	AppsTinybirdMigrationPipes(ctx context.Context, params *AppsTinybirdMigrationPipesParams, body AppsTinybirdMigrationPipesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AppsTinybirdMigrationPrepareWithBody performs a POST /v1/apps/tinybird-migration/prepare (the `AppsTinybirdMigrationPrepare` operationId) request,
+	// with any type of body and a specified content type.
+	AppsTinybirdMigrationPrepareWithBody(ctx context.Context, params *AppsTinybirdMigrationPrepareParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AppsTinybirdMigrationPrepare performs a POST /v1/apps/tinybird-migration/prepare (the `AppsTinybirdMigrationPrepare` operationId) request.
+	// Takes a body of the `application/json` content type.
+	AppsTinybirdMigrationPrepare(ctx context.Context, params *AppsTinybirdMigrationPrepareParams, body AppsTinybirdMigrationPrepareJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AppsTinybirdMigrationScanWithBody performs a POST /v1/apps/tinybird-migration/scan (the `AppsTinybirdMigrationScan` operationId) request,
+	// with any type of body and a specified content type.
+	AppsTinybirdMigrationScanWithBody(ctx context.Context, params *AppsTinybirdMigrationScanParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AppsTinybirdMigrationScan performs a POST /v1/apps/tinybird-migration/scan (the `AppsTinybirdMigrationScan` operationId) request.
+	// Takes a body of the `application/json` content type.
+	AppsTinybirdMigrationScan(ctx context.Context, params *AppsTinybirdMigrationScanParams, body AppsTinybirdMigrationScanJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AppsTinybirdMigrationStartWithBody performs a POST /v1/apps/tinybird-migration/sources (the `AppsTinybirdMigrationStart` operationId) request,
+	// with any type of body and a specified content type.
+	AppsTinybirdMigrationStartWithBody(ctx context.Context, params *AppsTinybirdMigrationStartParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AppsTinybirdMigrationStart performs a POST /v1/apps/tinybird-migration/sources (the `AppsTinybirdMigrationStart` operationId) request.
+	// Takes a body of the `application/json` content type.
+	AppsTinybirdMigrationStart(ctx context.Context, params *AppsTinybirdMigrationStartParams, body AppsTinybirdMigrationStartJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AppsTinybirdMigrationRemove performs a POST /v1/apps/tinybird-migration/sources/{name}/remove (the `AppsTinybirdMigrationRemove` operationId) request.
+	AppsTinybirdMigrationRemove(ctx context.Context, name string, params *AppsTinybirdMigrationRemoveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AppsTinybirdMigrationRepairWithBody performs a POST /v1/apps/tinybird-migration/sources/{name}/repair (the `AppsTinybirdMigrationRepair` operationId) request,
+	// with any type of body and a specified content type.
+	AppsTinybirdMigrationRepairWithBody(ctx context.Context, name string, params *AppsTinybirdMigrationRepairParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AppsTinybirdMigrationRepair performs a POST /v1/apps/tinybird-migration/sources/{name}/repair (the `AppsTinybirdMigrationRepair` operationId) request.
+	// Takes a body of the `application/json` content type.
+	AppsTinybirdMigrationRepair(ctx context.Context, name string, params *AppsTinybirdMigrationRepairParams, body AppsTinybirdMigrationRepairJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AppsTinybirdMigrationRetry performs a POST /v1/apps/tinybird-migration/sources/{name}/retry (the `AppsTinybirdMigrationRetry` operationId) request.
+	AppsTinybirdMigrationRetry(ctx context.Context, name string, params *AppsTinybirdMigrationRetryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AppsTinybirdMigrationStop performs a POST /v1/apps/tinybird-migration/sources/{name}/stop (the `AppsTinybirdMigrationStop` operationId) request.
+	AppsTinybirdMigrationStop(ctx context.Context, name string, params *AppsTinybirdMigrationStopParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AppsTinybirdMigrationSwitched performs a POST /v1/apps/tinybird-migration/sources/{name}/switched (the `AppsTinybirdMigrationSwitched` operationId) request.
+	AppsTinybirdMigrationSwitched(ctx context.Context, name string, params *AppsTinybirdMigrationSwitchedParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AppsTinybirdMigrationVerifyWithBody performs a POST /v1/apps/tinybird-migration/sources/{name}/verify (the `AppsTinybirdMigrationVerify` operationId) request,
+	// with any type of body and a specified content type.
+	AppsTinybirdMigrationVerifyWithBody(ctx context.Context, name string, params *AppsTinybirdMigrationVerifyParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AppsTinybirdMigrationVerify performs a POST /v1/apps/tinybird-migration/sources/{name}/verify (the `AppsTinybirdMigrationVerify` operationId) request.
+	// Takes a body of the `application/json` content type.
+	AppsTinybirdMigrationVerify(ctx context.Context, name string, params *AppsTinybirdMigrationVerifyParams, body AppsTinybirdMigrationVerifyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AppsTinybirdMigrationGet performs a GET /v1/apps/tinybird-migration/state (the `AppsTinybirdMigrationGet` operationId) request.
+	AppsTinybirdMigrationGet(ctx context.Context, params *AppsTinybirdMigrationGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// AppsUninstall Uninstall an app from a cluster
 	//
 	// Corresponds with DELETE /v1/apps/{app_id} (the `AppsUninstall` operationId).
@@ -6715,6 +7605,11 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /v1/organizations/{organization_id}/federation-issuers/{id} (the `OrganizationsFederationIssuersReplace` operationId).
 	OrganizationsFederationIssuersReplace(ctx context.Context, organizationId openapi_types.UUID, id openapi_types.UUID, body OrganizationsFederationIssuersReplaceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OrganizationsRolesList List organization roles
+	//
+	// Corresponds with GET /v1/organizations/{organization_id}/roles (the `OrganizationsRolesList` operationId).
+	OrganizationsRolesList(ctx context.Context, organizationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsServiceAccountsList List service accounts. Requires an organization administrator.
 	//
@@ -7514,6 +8409,280 @@ func (c *BaseClient) AppsSplunkSnapshotsUpdateWithBody(ctx context.Context, snap
 // Corresponds with PATCH /v1/apps/splunk/snapshots/{snapshot_id} (the `AppsSplunkSnapshotsUpdate` operationId).
 func (c *BaseClient) AppsSplunkSnapshotsUpdate(ctx context.Context, snapshotId string, params *AppsSplunkSnapshotsUpdateParams, body AppsSplunkSnapshotsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAppsSplunkSnapshotsUpdateRequest(c.Server, snapshotId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AppsTinybirdMigrationConnectWithBody performs a POST /v1/apps/tinybird-migration/connection (the `AppsTinybirdMigrationConnect` operationId) request,
+// with any type of body and a specified content type.
+func (c *BaseClient) AppsTinybirdMigrationConnectWithBody(ctx context.Context, params *AppsTinybirdMigrationConnectParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAppsTinybirdMigrationConnectRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AppsTinybirdMigrationConnect performs a POST /v1/apps/tinybird-migration/connection (the `AppsTinybirdMigrationConnect` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *BaseClient) AppsTinybirdMigrationConnect(ctx context.Context, params *AppsTinybirdMigrationConnectParams, body AppsTinybirdMigrationConnectJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAppsTinybirdMigrationConnectRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AppsTinybirdMigrationFinish performs a POST /v1/apps/tinybird-migration/finish (the `AppsTinybirdMigrationFinish` operationId) request.
+func (c *BaseClient) AppsTinybirdMigrationFinish(ctx context.Context, params *AppsTinybirdMigrationFinishParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAppsTinybirdMigrationFinishRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AppsTinybirdMigrationPipesWithBody performs a POST /v1/apps/tinybird-migration/pipes (the `AppsTinybirdMigrationPipes` operationId) request,
+// with any type of body and a specified content type.
+func (c *BaseClient) AppsTinybirdMigrationPipesWithBody(ctx context.Context, params *AppsTinybirdMigrationPipesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAppsTinybirdMigrationPipesRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AppsTinybirdMigrationPipes performs a POST /v1/apps/tinybird-migration/pipes (the `AppsTinybirdMigrationPipes` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *BaseClient) AppsTinybirdMigrationPipes(ctx context.Context, params *AppsTinybirdMigrationPipesParams, body AppsTinybirdMigrationPipesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAppsTinybirdMigrationPipesRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AppsTinybirdMigrationPrepareWithBody performs a POST /v1/apps/tinybird-migration/prepare (the `AppsTinybirdMigrationPrepare` operationId) request,
+// with any type of body and a specified content type.
+func (c *BaseClient) AppsTinybirdMigrationPrepareWithBody(ctx context.Context, params *AppsTinybirdMigrationPrepareParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAppsTinybirdMigrationPrepareRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AppsTinybirdMigrationPrepare performs a POST /v1/apps/tinybird-migration/prepare (the `AppsTinybirdMigrationPrepare` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *BaseClient) AppsTinybirdMigrationPrepare(ctx context.Context, params *AppsTinybirdMigrationPrepareParams, body AppsTinybirdMigrationPrepareJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAppsTinybirdMigrationPrepareRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AppsTinybirdMigrationScanWithBody performs a POST /v1/apps/tinybird-migration/scan (the `AppsTinybirdMigrationScan` operationId) request,
+// with any type of body and a specified content type.
+func (c *BaseClient) AppsTinybirdMigrationScanWithBody(ctx context.Context, params *AppsTinybirdMigrationScanParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAppsTinybirdMigrationScanRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AppsTinybirdMigrationScan performs a POST /v1/apps/tinybird-migration/scan (the `AppsTinybirdMigrationScan` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *BaseClient) AppsTinybirdMigrationScan(ctx context.Context, params *AppsTinybirdMigrationScanParams, body AppsTinybirdMigrationScanJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAppsTinybirdMigrationScanRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AppsTinybirdMigrationStartWithBody performs a POST /v1/apps/tinybird-migration/sources (the `AppsTinybirdMigrationStart` operationId) request,
+// with any type of body and a specified content type.
+func (c *BaseClient) AppsTinybirdMigrationStartWithBody(ctx context.Context, params *AppsTinybirdMigrationStartParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAppsTinybirdMigrationStartRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AppsTinybirdMigrationStart performs a POST /v1/apps/tinybird-migration/sources (the `AppsTinybirdMigrationStart` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *BaseClient) AppsTinybirdMigrationStart(ctx context.Context, params *AppsTinybirdMigrationStartParams, body AppsTinybirdMigrationStartJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAppsTinybirdMigrationStartRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AppsTinybirdMigrationRemove performs a POST /v1/apps/tinybird-migration/sources/{name}/remove (the `AppsTinybirdMigrationRemove` operationId) request.
+func (c *BaseClient) AppsTinybirdMigrationRemove(ctx context.Context, name string, params *AppsTinybirdMigrationRemoveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAppsTinybirdMigrationRemoveRequest(c.Server, name, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AppsTinybirdMigrationRepairWithBody performs a POST /v1/apps/tinybird-migration/sources/{name}/repair (the `AppsTinybirdMigrationRepair` operationId) request,
+// with any type of body and a specified content type.
+func (c *BaseClient) AppsTinybirdMigrationRepairWithBody(ctx context.Context, name string, params *AppsTinybirdMigrationRepairParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAppsTinybirdMigrationRepairRequestWithBody(c.Server, name, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AppsTinybirdMigrationRepair performs a POST /v1/apps/tinybird-migration/sources/{name}/repair (the `AppsTinybirdMigrationRepair` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *BaseClient) AppsTinybirdMigrationRepair(ctx context.Context, name string, params *AppsTinybirdMigrationRepairParams, body AppsTinybirdMigrationRepairJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAppsTinybirdMigrationRepairRequest(c.Server, name, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AppsTinybirdMigrationRetry performs a POST /v1/apps/tinybird-migration/sources/{name}/retry (the `AppsTinybirdMigrationRetry` operationId) request.
+func (c *BaseClient) AppsTinybirdMigrationRetry(ctx context.Context, name string, params *AppsTinybirdMigrationRetryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAppsTinybirdMigrationRetryRequest(c.Server, name, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AppsTinybirdMigrationStop performs a POST /v1/apps/tinybird-migration/sources/{name}/stop (the `AppsTinybirdMigrationStop` operationId) request.
+func (c *BaseClient) AppsTinybirdMigrationStop(ctx context.Context, name string, params *AppsTinybirdMigrationStopParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAppsTinybirdMigrationStopRequest(c.Server, name, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AppsTinybirdMigrationSwitched performs a POST /v1/apps/tinybird-migration/sources/{name}/switched (the `AppsTinybirdMigrationSwitched` operationId) request.
+func (c *BaseClient) AppsTinybirdMigrationSwitched(ctx context.Context, name string, params *AppsTinybirdMigrationSwitchedParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAppsTinybirdMigrationSwitchedRequest(c.Server, name, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AppsTinybirdMigrationVerifyWithBody performs a POST /v1/apps/tinybird-migration/sources/{name}/verify (the `AppsTinybirdMigrationVerify` operationId) request,
+// with any type of body and a specified content type.
+func (c *BaseClient) AppsTinybirdMigrationVerifyWithBody(ctx context.Context, name string, params *AppsTinybirdMigrationVerifyParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAppsTinybirdMigrationVerifyRequestWithBody(c.Server, name, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AppsTinybirdMigrationVerify performs a POST /v1/apps/tinybird-migration/sources/{name}/verify (the `AppsTinybirdMigrationVerify` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *BaseClient) AppsTinybirdMigrationVerify(ctx context.Context, name string, params *AppsTinybirdMigrationVerifyParams, body AppsTinybirdMigrationVerifyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAppsTinybirdMigrationVerifyRequest(c.Server, name, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AppsTinybirdMigrationGet performs a GET /v1/apps/tinybird-migration/state (the `AppsTinybirdMigrationGet` operationId) request.
+func (c *BaseClient) AppsTinybirdMigrationGet(ctx context.Context, params *AppsTinybirdMigrationGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAppsTinybirdMigrationGetRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -8440,6 +9609,21 @@ func (c *BaseClient) OrganizationsFederationIssuersReplaceWithBody(ctx context.C
 // Corresponds with PUT /v1/organizations/{organization_id}/federation-issuers/{id} (the `OrganizationsFederationIssuersReplace` operationId).
 func (c *BaseClient) OrganizationsFederationIssuersReplace(ctx context.Context, organizationId openapi_types.UUID, id openapi_types.UUID, body OrganizationsFederationIssuersReplaceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewOrganizationsFederationIssuersReplaceRequest(c.Server, organizationId, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OrganizationsRolesList List organization roles
+//
+// Corresponds with GET /v1/organizations/{organization_id}/roles (the `OrganizationsRolesList` operationId).
+func (c *BaseClient) OrganizationsRolesList(ctx context.Context, organizationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsRolesListRequest(c.Server, organizationId)
 	if err != nil {
 		return nil, err
 	}
@@ -11651,6 +12835,1335 @@ func NewAppsSplunkSnapshotsUpdateRequestWithBody(server string, snapshotId strin
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XRawTreeClusterId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Cluster-Id", *params.XRawTreeClusterId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Cluster-Id", headerParam0)
+		}
+
+		if params.XRawTreeOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Organization-Id", *params.XRawTreeOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewAppsTinybirdMigrationConnectRequest calls the generic AppsTinybirdMigrationConnect builder with application/json body
+func NewAppsTinybirdMigrationConnectRequest(server string, params *AppsTinybirdMigrationConnectParams, body AppsTinybirdMigrationConnectJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAppsTinybirdMigrationConnectRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewAppsTinybirdMigrationConnectRequestWithBody constructs an http.Request for the AppsTinybirdMigrationConnect method, with any body, and a specified content type
+func NewAppsTinybirdMigrationConnectRequestWithBody(server string, params *AppsTinybirdMigrationConnectParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/apps/tinybird-migration/connection"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Organization != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organization", *params.Organization, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cluster != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cluster", *params.Cluster, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XRawTreeClusterId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Cluster-Id", *params.XRawTreeClusterId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Cluster-Id", headerParam0)
+		}
+
+		if params.XRawTreeOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Organization-Id", *params.XRawTreeOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewAppsTinybirdMigrationFinishRequest constructs an http.Request for the AppsTinybirdMigrationFinish method
+func NewAppsTinybirdMigrationFinishRequest(server string, params *AppsTinybirdMigrationFinishParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/apps/tinybird-migration/finish"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Organization != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organization", *params.Organization, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cluster != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cluster", *params.Cluster, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XRawTreeClusterId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Cluster-Id", *params.XRawTreeClusterId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Cluster-Id", headerParam0)
+		}
+
+		if params.XRawTreeOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Organization-Id", *params.XRawTreeOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewAppsTinybirdMigrationPipesRequest calls the generic AppsTinybirdMigrationPipes builder with application/json body
+func NewAppsTinybirdMigrationPipesRequest(server string, params *AppsTinybirdMigrationPipesParams, body AppsTinybirdMigrationPipesJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAppsTinybirdMigrationPipesRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewAppsTinybirdMigrationPipesRequestWithBody constructs an http.Request for the AppsTinybirdMigrationPipes method, with any body, and a specified content type
+func NewAppsTinybirdMigrationPipesRequestWithBody(server string, params *AppsTinybirdMigrationPipesParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/apps/tinybird-migration/pipes"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Organization != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organization", *params.Organization, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cluster != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cluster", *params.Cluster, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XRawTreeClusterId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Cluster-Id", *params.XRawTreeClusterId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Cluster-Id", headerParam0)
+		}
+
+		if params.XRawTreeOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Organization-Id", *params.XRawTreeOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewAppsTinybirdMigrationPrepareRequest calls the generic AppsTinybirdMigrationPrepare builder with application/json body
+func NewAppsTinybirdMigrationPrepareRequest(server string, params *AppsTinybirdMigrationPrepareParams, body AppsTinybirdMigrationPrepareJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAppsTinybirdMigrationPrepareRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewAppsTinybirdMigrationPrepareRequestWithBody constructs an http.Request for the AppsTinybirdMigrationPrepare method, with any body, and a specified content type
+func NewAppsTinybirdMigrationPrepareRequestWithBody(server string, params *AppsTinybirdMigrationPrepareParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/apps/tinybird-migration/prepare"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Organization != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organization", *params.Organization, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cluster != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cluster", *params.Cluster, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XRawTreeClusterId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Cluster-Id", *params.XRawTreeClusterId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Cluster-Id", headerParam0)
+		}
+
+		if params.XRawTreeOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Organization-Id", *params.XRawTreeOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewAppsTinybirdMigrationScanRequest calls the generic AppsTinybirdMigrationScan builder with application/json body
+func NewAppsTinybirdMigrationScanRequest(server string, params *AppsTinybirdMigrationScanParams, body AppsTinybirdMigrationScanJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAppsTinybirdMigrationScanRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewAppsTinybirdMigrationScanRequestWithBody constructs an http.Request for the AppsTinybirdMigrationScan method, with any body, and a specified content type
+func NewAppsTinybirdMigrationScanRequestWithBody(server string, params *AppsTinybirdMigrationScanParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/apps/tinybird-migration/scan"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Organization != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organization", *params.Organization, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cluster != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cluster", *params.Cluster, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XRawTreeClusterId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Cluster-Id", *params.XRawTreeClusterId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Cluster-Id", headerParam0)
+		}
+
+		if params.XRawTreeOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Organization-Id", *params.XRawTreeOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewAppsTinybirdMigrationStartRequest calls the generic AppsTinybirdMigrationStart builder with application/json body
+func NewAppsTinybirdMigrationStartRequest(server string, params *AppsTinybirdMigrationStartParams, body AppsTinybirdMigrationStartJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAppsTinybirdMigrationStartRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewAppsTinybirdMigrationStartRequestWithBody constructs an http.Request for the AppsTinybirdMigrationStart method, with any body, and a specified content type
+func NewAppsTinybirdMigrationStartRequestWithBody(server string, params *AppsTinybirdMigrationStartParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/apps/tinybird-migration/sources"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Organization != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organization", *params.Organization, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cluster != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cluster", *params.Cluster, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XRawTreeClusterId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Cluster-Id", *params.XRawTreeClusterId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Cluster-Id", headerParam0)
+		}
+
+		if params.XRawTreeOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Organization-Id", *params.XRawTreeOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewAppsTinybirdMigrationRemoveRequest constructs an http.Request for the AppsTinybirdMigrationRemove method
+func NewAppsTinybirdMigrationRemoveRequest(server string, name string, params *AppsTinybirdMigrationRemoveParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "name", name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/apps/tinybird-migration/sources/" + pathParam0 + "/remove"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Organization != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organization", *params.Organization, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cluster != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cluster", *params.Cluster, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XRawTreeClusterId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Cluster-Id", *params.XRawTreeClusterId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Cluster-Id", headerParam0)
+		}
+
+		if params.XRawTreeOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Organization-Id", *params.XRawTreeOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewAppsTinybirdMigrationRepairRequest calls the generic AppsTinybirdMigrationRepair builder with application/json body
+func NewAppsTinybirdMigrationRepairRequest(server string, name string, params *AppsTinybirdMigrationRepairParams, body AppsTinybirdMigrationRepairJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAppsTinybirdMigrationRepairRequestWithBody(server, name, params, "application/json", bodyReader)
+}
+
+// NewAppsTinybirdMigrationRepairRequestWithBody constructs an http.Request for the AppsTinybirdMigrationRepair method, with any body, and a specified content type
+func NewAppsTinybirdMigrationRepairRequestWithBody(server string, name string, params *AppsTinybirdMigrationRepairParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "name", name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/apps/tinybird-migration/sources/" + pathParam0 + "/repair"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Organization != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organization", *params.Organization, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cluster != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cluster", *params.Cluster, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XRawTreeClusterId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Cluster-Id", *params.XRawTreeClusterId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Cluster-Id", headerParam0)
+		}
+
+		if params.XRawTreeOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Organization-Id", *params.XRawTreeOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewAppsTinybirdMigrationRetryRequest constructs an http.Request for the AppsTinybirdMigrationRetry method
+func NewAppsTinybirdMigrationRetryRequest(server string, name string, params *AppsTinybirdMigrationRetryParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "name", name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/apps/tinybird-migration/sources/" + pathParam0 + "/retry"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Organization != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organization", *params.Organization, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cluster != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cluster", *params.Cluster, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XRawTreeClusterId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Cluster-Id", *params.XRawTreeClusterId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Cluster-Id", headerParam0)
+		}
+
+		if params.XRawTreeOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Organization-Id", *params.XRawTreeOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewAppsTinybirdMigrationStopRequest constructs an http.Request for the AppsTinybirdMigrationStop method
+func NewAppsTinybirdMigrationStopRequest(server string, name string, params *AppsTinybirdMigrationStopParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "name", name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/apps/tinybird-migration/sources/" + pathParam0 + "/stop"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Organization != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organization", *params.Organization, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cluster != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cluster", *params.Cluster, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XRawTreeClusterId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Cluster-Id", *params.XRawTreeClusterId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Cluster-Id", headerParam0)
+		}
+
+		if params.XRawTreeOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Organization-Id", *params.XRawTreeOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewAppsTinybirdMigrationSwitchedRequest constructs an http.Request for the AppsTinybirdMigrationSwitched method
+func NewAppsTinybirdMigrationSwitchedRequest(server string, name string, params *AppsTinybirdMigrationSwitchedParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "name", name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/apps/tinybird-migration/sources/" + pathParam0 + "/switched"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Organization != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organization", *params.Organization, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cluster != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cluster", *params.Cluster, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XRawTreeClusterId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Cluster-Id", *params.XRawTreeClusterId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Cluster-Id", headerParam0)
+		}
+
+		if params.XRawTreeOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Organization-Id", *params.XRawTreeOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewAppsTinybirdMigrationVerifyRequest calls the generic AppsTinybirdMigrationVerify builder with application/json body
+func NewAppsTinybirdMigrationVerifyRequest(server string, name string, params *AppsTinybirdMigrationVerifyParams, body AppsTinybirdMigrationVerifyJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAppsTinybirdMigrationVerifyRequestWithBody(server, name, params, "application/json", bodyReader)
+}
+
+// NewAppsTinybirdMigrationVerifyRequestWithBody constructs an http.Request for the AppsTinybirdMigrationVerify method, with any body, and a specified content type
+func NewAppsTinybirdMigrationVerifyRequestWithBody(server string, name string, params *AppsTinybirdMigrationVerifyParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "name", name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/apps/tinybird-migration/sources/" + pathParam0 + "/verify"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Organization != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organization", *params.Organization, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cluster != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cluster", *params.Cluster, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XRawTreeClusterId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Cluster-Id", *params.XRawTreeClusterId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Cluster-Id", headerParam0)
+		}
+
+		if params.XRawTreeOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Organization-Id", *params.XRawTreeOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewAppsTinybirdMigrationGetRequest constructs an http.Request for the AppsTinybirdMigrationGet method
+func NewAppsTinybirdMigrationGetRequest(server string, params *AppsTinybirdMigrationGetParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/apps/tinybird-migration/state"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Organization != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organization", *params.Organization, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cluster != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cluster", *params.Cluster, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	if params != nil {
 
@@ -15509,6 +18022,40 @@ func NewOrganizationsFederationIssuersReplaceRequestWithBody(server string, orga
 	return req, nil
 }
 
+// NewOrganizationsRolesListRequest constructs an http.Request for the OrganizationsRolesList method
+func NewOrganizationsRolesListRequest(server string, organizationId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "organization_id", organizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/organizations/" + pathParam0 + "/roles"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewOrganizationsServiceAccountsListRequest constructs an http.Request for the OrganizationsServiceAccountsList method
 func NewOrganizationsServiceAccountsListRequest(server string, organizationId openapi_types.UUID) (*http.Request, error) {
 	var err error
@@ -16399,18 +18946,6 @@ func NewTablesCreateRequestWithBody(server string, params *TablesCreateParams, c
 		if params.Cluster != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cluster", *params.Cluster, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Database != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "database", *params.Database, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -18868,6 +21403,106 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PATCH /v1/apps/splunk/snapshots/{snapshot_id} (the `AppsSplunkSnapshotsUpdate` operationId).
 	AppsSplunkSnapshotsUpdateWithResponse(ctx context.Context, snapshotId string, params *AppsSplunkSnapshotsUpdateParams, body AppsSplunkSnapshotsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*AppsSplunkSnapshotsUpdateResp, error)
 
+	// AppsTinybirdMigrationConnectWithBodyWithResponse performs a POST /v1/apps/tinybird-migration/connection (the `AppsTinybirdMigrationConnect` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	AppsTinybirdMigrationConnectWithBodyWithResponse(ctx context.Context, params *AppsTinybirdMigrationConnectParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationConnectResp, error)
+
+	// AppsTinybirdMigrationConnectWithResponse performs a POST /v1/apps/tinybird-migration/connection (the `AppsTinybirdMigrationConnect` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	AppsTinybirdMigrationConnectWithResponse(ctx context.Context, params *AppsTinybirdMigrationConnectParams, body AppsTinybirdMigrationConnectJSONRequestBody, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationConnectResp, error)
+
+	// AppsTinybirdMigrationFinishWithResponse performs a POST /v1/apps/tinybird-migration/finish (the `AppsTinybirdMigrationFinish` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	AppsTinybirdMigrationFinishWithResponse(ctx context.Context, params *AppsTinybirdMigrationFinishParams, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationFinishResp, error)
+
+	// AppsTinybirdMigrationPipesWithBodyWithResponse performs a POST /v1/apps/tinybird-migration/pipes (the `AppsTinybirdMigrationPipes` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	AppsTinybirdMigrationPipesWithBodyWithResponse(ctx context.Context, params *AppsTinybirdMigrationPipesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationPipesResp, error)
+
+	// AppsTinybirdMigrationPipesWithResponse performs a POST /v1/apps/tinybird-migration/pipes (the `AppsTinybirdMigrationPipes` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	AppsTinybirdMigrationPipesWithResponse(ctx context.Context, params *AppsTinybirdMigrationPipesParams, body AppsTinybirdMigrationPipesJSONRequestBody, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationPipesResp, error)
+
+	// AppsTinybirdMigrationPrepareWithBodyWithResponse performs a POST /v1/apps/tinybird-migration/prepare (the `AppsTinybirdMigrationPrepare` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	AppsTinybirdMigrationPrepareWithBodyWithResponse(ctx context.Context, params *AppsTinybirdMigrationPrepareParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationPrepareResp, error)
+
+	// AppsTinybirdMigrationPrepareWithResponse performs a POST /v1/apps/tinybird-migration/prepare (the `AppsTinybirdMigrationPrepare` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	AppsTinybirdMigrationPrepareWithResponse(ctx context.Context, params *AppsTinybirdMigrationPrepareParams, body AppsTinybirdMigrationPrepareJSONRequestBody, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationPrepareResp, error)
+
+	// AppsTinybirdMigrationScanWithBodyWithResponse performs a POST /v1/apps/tinybird-migration/scan (the `AppsTinybirdMigrationScan` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	AppsTinybirdMigrationScanWithBodyWithResponse(ctx context.Context, params *AppsTinybirdMigrationScanParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationScanResp, error)
+
+	// AppsTinybirdMigrationScanWithResponse performs a POST /v1/apps/tinybird-migration/scan (the `AppsTinybirdMigrationScan` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	AppsTinybirdMigrationScanWithResponse(ctx context.Context, params *AppsTinybirdMigrationScanParams, body AppsTinybirdMigrationScanJSONRequestBody, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationScanResp, error)
+
+	// AppsTinybirdMigrationStartWithBodyWithResponse performs a POST /v1/apps/tinybird-migration/sources (the `AppsTinybirdMigrationStart` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	AppsTinybirdMigrationStartWithBodyWithResponse(ctx context.Context, params *AppsTinybirdMigrationStartParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationStartResp, error)
+
+	// AppsTinybirdMigrationStartWithResponse performs a POST /v1/apps/tinybird-migration/sources (the `AppsTinybirdMigrationStart` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	AppsTinybirdMigrationStartWithResponse(ctx context.Context, params *AppsTinybirdMigrationStartParams, body AppsTinybirdMigrationStartJSONRequestBody, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationStartResp, error)
+
+	// AppsTinybirdMigrationRemoveWithResponse performs a POST /v1/apps/tinybird-migration/sources/{name}/remove (the `AppsTinybirdMigrationRemove` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	AppsTinybirdMigrationRemoveWithResponse(ctx context.Context, name string, params *AppsTinybirdMigrationRemoveParams, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationRemoveResp, error)
+
+	// AppsTinybirdMigrationRepairWithBodyWithResponse performs a POST /v1/apps/tinybird-migration/sources/{name}/repair (the `AppsTinybirdMigrationRepair` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	AppsTinybirdMigrationRepairWithBodyWithResponse(ctx context.Context, name string, params *AppsTinybirdMigrationRepairParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationRepairResp, error)
+
+	// AppsTinybirdMigrationRepairWithResponse performs a POST /v1/apps/tinybird-migration/sources/{name}/repair (the `AppsTinybirdMigrationRepair` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	AppsTinybirdMigrationRepairWithResponse(ctx context.Context, name string, params *AppsTinybirdMigrationRepairParams, body AppsTinybirdMigrationRepairJSONRequestBody, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationRepairResp, error)
+
+	// AppsTinybirdMigrationRetryWithResponse performs a POST /v1/apps/tinybird-migration/sources/{name}/retry (the `AppsTinybirdMigrationRetry` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	AppsTinybirdMigrationRetryWithResponse(ctx context.Context, name string, params *AppsTinybirdMigrationRetryParams, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationRetryResp, error)
+
+	// AppsTinybirdMigrationStopWithResponse performs a POST /v1/apps/tinybird-migration/sources/{name}/stop (the `AppsTinybirdMigrationStop` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	AppsTinybirdMigrationStopWithResponse(ctx context.Context, name string, params *AppsTinybirdMigrationStopParams, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationStopResp, error)
+
+	// AppsTinybirdMigrationSwitchedWithResponse performs a POST /v1/apps/tinybird-migration/sources/{name}/switched (the `AppsTinybirdMigrationSwitched` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	AppsTinybirdMigrationSwitchedWithResponse(ctx context.Context, name string, params *AppsTinybirdMigrationSwitchedParams, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationSwitchedResp, error)
+
+	// AppsTinybirdMigrationVerifyWithBodyWithResponse performs a POST /v1/apps/tinybird-migration/sources/{name}/verify (the `AppsTinybirdMigrationVerify` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	AppsTinybirdMigrationVerifyWithBodyWithResponse(ctx context.Context, name string, params *AppsTinybirdMigrationVerifyParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationVerifyResp, error)
+
+	// AppsTinybirdMigrationVerifyWithResponse performs a POST /v1/apps/tinybird-migration/sources/{name}/verify (the `AppsTinybirdMigrationVerify` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	AppsTinybirdMigrationVerifyWithResponse(ctx context.Context, name string, params *AppsTinybirdMigrationVerifyParams, body AppsTinybirdMigrationVerifyJSONRequestBody, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationVerifyResp, error)
+
+	// AppsTinybirdMigrationGetWithResponse performs a GET /v1/apps/tinybird-migration/state (the `AppsTinybirdMigrationGet` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	AppsTinybirdMigrationGetWithResponse(ctx context.Context, params *AppsTinybirdMigrationGetParams, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationGetResp, error)
+
 	// AppsUninstallWithResponse Uninstall an app from a cluster
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -19269,6 +21904,13 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /v1/organizations/{organization_id}/federation-issuers/{id} (the `OrganizationsFederationIssuersReplace` operationId).
 	OrganizationsFederationIssuersReplaceWithResponse(ctx context.Context, organizationId openapi_types.UUID, id openapi_types.UUID, body OrganizationsFederationIssuersReplaceJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsFederationIssuersReplaceResp, error)
+
+	// OrganizationsRolesListWithResponse List organization roles
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/organizations/{organization_id}/roles (the `OrganizationsRolesList` operationId).
+	OrganizationsRolesListWithResponse(ctx context.Context, organizationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*OrganizationsRolesListResp, error)
 
 	// OrganizationsServiceAccountsListWithResponse List service accounts. Requires an organization administrator.
 	//
@@ -20914,6 +23556,539 @@ func (r AppsSplunkSnapshotsUpdateResp) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r AppsSplunkSnapshotsUpdateResp) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AppsTinybirdMigrationConnectResp struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MigrationView
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AppsTinybirdMigrationConnectResp) GetJSON200() *MigrationView {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r AppsTinybirdMigrationConnectResp) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AppsTinybirdMigrationConnectResp) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AppsTinybirdMigrationConnectResp) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AppsTinybirdMigrationConnectResp) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AppsTinybirdMigrationFinishResp struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MigrationView
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AppsTinybirdMigrationFinishResp) GetJSON200() *MigrationView {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r AppsTinybirdMigrationFinishResp) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AppsTinybirdMigrationFinishResp) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AppsTinybirdMigrationFinishResp) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AppsTinybirdMigrationFinishResp) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AppsTinybirdMigrationPipesResp struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MigrationView
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AppsTinybirdMigrationPipesResp) GetJSON200() *MigrationView {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r AppsTinybirdMigrationPipesResp) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AppsTinybirdMigrationPipesResp) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AppsTinybirdMigrationPipesResp) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AppsTinybirdMigrationPipesResp) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AppsTinybirdMigrationPrepareResp struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MigrationView
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AppsTinybirdMigrationPrepareResp) GetJSON200() *MigrationView {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r AppsTinybirdMigrationPrepareResp) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AppsTinybirdMigrationPrepareResp) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AppsTinybirdMigrationPrepareResp) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AppsTinybirdMigrationPrepareResp) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AppsTinybirdMigrationScanResp struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MigrationView
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AppsTinybirdMigrationScanResp) GetJSON200() *MigrationView {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r AppsTinybirdMigrationScanResp) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AppsTinybirdMigrationScanResp) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AppsTinybirdMigrationScanResp) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AppsTinybirdMigrationScanResp) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AppsTinybirdMigrationStartResp struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MigrationView
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AppsTinybirdMigrationStartResp) GetJSON200() *MigrationView {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r AppsTinybirdMigrationStartResp) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AppsTinybirdMigrationStartResp) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AppsTinybirdMigrationStartResp) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AppsTinybirdMigrationStartResp) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AppsTinybirdMigrationRemoveResp struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MigrationView
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AppsTinybirdMigrationRemoveResp) GetJSON200() *MigrationView {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r AppsTinybirdMigrationRemoveResp) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AppsTinybirdMigrationRemoveResp) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AppsTinybirdMigrationRemoveResp) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AppsTinybirdMigrationRemoveResp) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AppsTinybirdMigrationRepairResp struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MigrationView
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AppsTinybirdMigrationRepairResp) GetJSON200() *MigrationView {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r AppsTinybirdMigrationRepairResp) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AppsTinybirdMigrationRepairResp) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AppsTinybirdMigrationRepairResp) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AppsTinybirdMigrationRepairResp) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AppsTinybirdMigrationRetryResp struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MigrationView
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AppsTinybirdMigrationRetryResp) GetJSON200() *MigrationView {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r AppsTinybirdMigrationRetryResp) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AppsTinybirdMigrationRetryResp) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AppsTinybirdMigrationRetryResp) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AppsTinybirdMigrationRetryResp) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AppsTinybirdMigrationStopResp struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MigrationView
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AppsTinybirdMigrationStopResp) GetJSON200() *MigrationView {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r AppsTinybirdMigrationStopResp) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AppsTinybirdMigrationStopResp) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AppsTinybirdMigrationStopResp) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AppsTinybirdMigrationStopResp) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AppsTinybirdMigrationSwitchedResp struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MigrationView
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AppsTinybirdMigrationSwitchedResp) GetJSON200() *MigrationView {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r AppsTinybirdMigrationSwitchedResp) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AppsTinybirdMigrationSwitchedResp) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AppsTinybirdMigrationSwitchedResp) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AppsTinybirdMigrationSwitchedResp) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AppsTinybirdMigrationVerifyResp struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MigrationView
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AppsTinybirdMigrationVerifyResp) GetJSON200() *MigrationView {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r AppsTinybirdMigrationVerifyResp) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AppsTinybirdMigrationVerifyResp) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AppsTinybirdMigrationVerifyResp) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AppsTinybirdMigrationVerifyResp) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AppsTinybirdMigrationGetResp struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MigrationView
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AppsTinybirdMigrationGetResp) GetJSON200() *MigrationView {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r AppsTinybirdMigrationGetResp) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AppsTinybirdMigrationGetResp) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AppsTinybirdMigrationGetResp) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AppsTinybirdMigrationGetResp) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -23692,6 +26867,68 @@ func (r OrganizationsFederationIssuersReplaceResp) ContentType() string {
 	return ""
 }
 
+type OrganizationsRolesListResp struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ListOrganizationRolesResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r OrganizationsRolesListResp) GetJSON200() *ListOrganizationRolesResponse {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r OrganizationsRolesListResp) GetJSON401() *ErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r OrganizationsRolesListResp) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r OrganizationsRolesListResp) GetJSON404() *ErrorResponse {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r OrganizationsRolesListResp) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OrganizationsRolesListResp) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OrganizationsRolesListResp) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OrganizationsRolesListResp) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type OrganizationsServiceAccountsListResp struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -26116,6 +29353,226 @@ func (c *ClientWithResponses) AppsSplunkSnapshotsUpdateWithResponse(ctx context.
 	return ParseAppsSplunkSnapshotsUpdateResp(rsp)
 }
 
+// AppsTinybirdMigrationConnectWithBodyWithResponse performs a POST /v1/apps/tinybird-migration/connection (the `AppsTinybirdMigrationConnect` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) AppsTinybirdMigrationConnectWithBodyWithResponse(ctx context.Context, params *AppsTinybirdMigrationConnectParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationConnectResp, error) {
+	rsp, err := c.AppsTinybirdMigrationConnectWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAppsTinybirdMigrationConnectResp(rsp)
+}
+
+// AppsTinybirdMigrationConnectWithResponse performs a POST /v1/apps/tinybird-migration/connection (the `AppsTinybirdMigrationConnect` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) AppsTinybirdMigrationConnectWithResponse(ctx context.Context, params *AppsTinybirdMigrationConnectParams, body AppsTinybirdMigrationConnectJSONRequestBody, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationConnectResp, error) {
+	rsp, err := c.AppsTinybirdMigrationConnect(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAppsTinybirdMigrationConnectResp(rsp)
+}
+
+// AppsTinybirdMigrationFinishWithResponse performs a POST /v1/apps/tinybird-migration/finish (the `AppsTinybirdMigrationFinish` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) AppsTinybirdMigrationFinishWithResponse(ctx context.Context, params *AppsTinybirdMigrationFinishParams, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationFinishResp, error) {
+	rsp, err := c.AppsTinybirdMigrationFinish(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAppsTinybirdMigrationFinishResp(rsp)
+}
+
+// AppsTinybirdMigrationPipesWithBodyWithResponse performs a POST /v1/apps/tinybird-migration/pipes (the `AppsTinybirdMigrationPipes` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) AppsTinybirdMigrationPipesWithBodyWithResponse(ctx context.Context, params *AppsTinybirdMigrationPipesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationPipesResp, error) {
+	rsp, err := c.AppsTinybirdMigrationPipesWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAppsTinybirdMigrationPipesResp(rsp)
+}
+
+// AppsTinybirdMigrationPipesWithResponse performs a POST /v1/apps/tinybird-migration/pipes (the `AppsTinybirdMigrationPipes` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) AppsTinybirdMigrationPipesWithResponse(ctx context.Context, params *AppsTinybirdMigrationPipesParams, body AppsTinybirdMigrationPipesJSONRequestBody, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationPipesResp, error) {
+	rsp, err := c.AppsTinybirdMigrationPipes(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAppsTinybirdMigrationPipesResp(rsp)
+}
+
+// AppsTinybirdMigrationPrepareWithBodyWithResponse performs a POST /v1/apps/tinybird-migration/prepare (the `AppsTinybirdMigrationPrepare` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) AppsTinybirdMigrationPrepareWithBodyWithResponse(ctx context.Context, params *AppsTinybirdMigrationPrepareParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationPrepareResp, error) {
+	rsp, err := c.AppsTinybirdMigrationPrepareWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAppsTinybirdMigrationPrepareResp(rsp)
+}
+
+// AppsTinybirdMigrationPrepareWithResponse performs a POST /v1/apps/tinybird-migration/prepare (the `AppsTinybirdMigrationPrepare` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) AppsTinybirdMigrationPrepareWithResponse(ctx context.Context, params *AppsTinybirdMigrationPrepareParams, body AppsTinybirdMigrationPrepareJSONRequestBody, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationPrepareResp, error) {
+	rsp, err := c.AppsTinybirdMigrationPrepare(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAppsTinybirdMigrationPrepareResp(rsp)
+}
+
+// AppsTinybirdMigrationScanWithBodyWithResponse performs a POST /v1/apps/tinybird-migration/scan (the `AppsTinybirdMigrationScan` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) AppsTinybirdMigrationScanWithBodyWithResponse(ctx context.Context, params *AppsTinybirdMigrationScanParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationScanResp, error) {
+	rsp, err := c.AppsTinybirdMigrationScanWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAppsTinybirdMigrationScanResp(rsp)
+}
+
+// AppsTinybirdMigrationScanWithResponse performs a POST /v1/apps/tinybird-migration/scan (the `AppsTinybirdMigrationScan` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) AppsTinybirdMigrationScanWithResponse(ctx context.Context, params *AppsTinybirdMigrationScanParams, body AppsTinybirdMigrationScanJSONRequestBody, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationScanResp, error) {
+	rsp, err := c.AppsTinybirdMigrationScan(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAppsTinybirdMigrationScanResp(rsp)
+}
+
+// AppsTinybirdMigrationStartWithBodyWithResponse performs a POST /v1/apps/tinybird-migration/sources (the `AppsTinybirdMigrationStart` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) AppsTinybirdMigrationStartWithBodyWithResponse(ctx context.Context, params *AppsTinybirdMigrationStartParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationStartResp, error) {
+	rsp, err := c.AppsTinybirdMigrationStartWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAppsTinybirdMigrationStartResp(rsp)
+}
+
+// AppsTinybirdMigrationStartWithResponse performs a POST /v1/apps/tinybird-migration/sources (the `AppsTinybirdMigrationStart` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) AppsTinybirdMigrationStartWithResponse(ctx context.Context, params *AppsTinybirdMigrationStartParams, body AppsTinybirdMigrationStartJSONRequestBody, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationStartResp, error) {
+	rsp, err := c.AppsTinybirdMigrationStart(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAppsTinybirdMigrationStartResp(rsp)
+}
+
+// AppsTinybirdMigrationRemoveWithResponse performs a POST /v1/apps/tinybird-migration/sources/{name}/remove (the `AppsTinybirdMigrationRemove` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) AppsTinybirdMigrationRemoveWithResponse(ctx context.Context, name string, params *AppsTinybirdMigrationRemoveParams, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationRemoveResp, error) {
+	rsp, err := c.AppsTinybirdMigrationRemove(ctx, name, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAppsTinybirdMigrationRemoveResp(rsp)
+}
+
+// AppsTinybirdMigrationRepairWithBodyWithResponse performs a POST /v1/apps/tinybird-migration/sources/{name}/repair (the `AppsTinybirdMigrationRepair` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) AppsTinybirdMigrationRepairWithBodyWithResponse(ctx context.Context, name string, params *AppsTinybirdMigrationRepairParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationRepairResp, error) {
+	rsp, err := c.AppsTinybirdMigrationRepairWithBody(ctx, name, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAppsTinybirdMigrationRepairResp(rsp)
+}
+
+// AppsTinybirdMigrationRepairWithResponse performs a POST /v1/apps/tinybird-migration/sources/{name}/repair (the `AppsTinybirdMigrationRepair` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) AppsTinybirdMigrationRepairWithResponse(ctx context.Context, name string, params *AppsTinybirdMigrationRepairParams, body AppsTinybirdMigrationRepairJSONRequestBody, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationRepairResp, error) {
+	rsp, err := c.AppsTinybirdMigrationRepair(ctx, name, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAppsTinybirdMigrationRepairResp(rsp)
+}
+
+// AppsTinybirdMigrationRetryWithResponse performs a POST /v1/apps/tinybird-migration/sources/{name}/retry (the `AppsTinybirdMigrationRetry` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) AppsTinybirdMigrationRetryWithResponse(ctx context.Context, name string, params *AppsTinybirdMigrationRetryParams, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationRetryResp, error) {
+	rsp, err := c.AppsTinybirdMigrationRetry(ctx, name, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAppsTinybirdMigrationRetryResp(rsp)
+}
+
+// AppsTinybirdMigrationStopWithResponse performs a POST /v1/apps/tinybird-migration/sources/{name}/stop (the `AppsTinybirdMigrationStop` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) AppsTinybirdMigrationStopWithResponse(ctx context.Context, name string, params *AppsTinybirdMigrationStopParams, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationStopResp, error) {
+	rsp, err := c.AppsTinybirdMigrationStop(ctx, name, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAppsTinybirdMigrationStopResp(rsp)
+}
+
+// AppsTinybirdMigrationSwitchedWithResponse performs a POST /v1/apps/tinybird-migration/sources/{name}/switched (the `AppsTinybirdMigrationSwitched` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) AppsTinybirdMigrationSwitchedWithResponse(ctx context.Context, name string, params *AppsTinybirdMigrationSwitchedParams, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationSwitchedResp, error) {
+	rsp, err := c.AppsTinybirdMigrationSwitched(ctx, name, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAppsTinybirdMigrationSwitchedResp(rsp)
+}
+
+// AppsTinybirdMigrationVerifyWithBodyWithResponse performs a POST /v1/apps/tinybird-migration/sources/{name}/verify (the `AppsTinybirdMigrationVerify` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) AppsTinybirdMigrationVerifyWithBodyWithResponse(ctx context.Context, name string, params *AppsTinybirdMigrationVerifyParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationVerifyResp, error) {
+	rsp, err := c.AppsTinybirdMigrationVerifyWithBody(ctx, name, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAppsTinybirdMigrationVerifyResp(rsp)
+}
+
+// AppsTinybirdMigrationVerifyWithResponse performs a POST /v1/apps/tinybird-migration/sources/{name}/verify (the `AppsTinybirdMigrationVerify` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) AppsTinybirdMigrationVerifyWithResponse(ctx context.Context, name string, params *AppsTinybirdMigrationVerifyParams, body AppsTinybirdMigrationVerifyJSONRequestBody, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationVerifyResp, error) {
+	rsp, err := c.AppsTinybirdMigrationVerify(ctx, name, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAppsTinybirdMigrationVerifyResp(rsp)
+}
+
+// AppsTinybirdMigrationGetWithResponse performs a GET /v1/apps/tinybird-migration/state (the `AppsTinybirdMigrationGet` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) AppsTinybirdMigrationGetWithResponse(ctx context.Context, params *AppsTinybirdMigrationGetParams, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationGetResp, error) {
+	rsp, err := c.AppsTinybirdMigrationGet(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAppsTinybirdMigrationGetResp(rsp)
+}
+
 // AppsUninstallWithResponse Uninstall an app from a cluster
 //
 // Returns a wrapper object for the known response body format(s).
@@ -26864,6 +30321,19 @@ func (c *ClientWithResponses) OrganizationsFederationIssuersReplaceWithResponse(
 		return nil, err
 	}
 	return ParseOrganizationsFederationIssuersReplaceResp(rsp)
+}
+
+// OrganizationsRolesListWithResponse List organization roles
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/organizations/{organization_id}/roles (the `OrganizationsRolesList` operationId).
+func (c *ClientWithResponses) OrganizationsRolesListWithResponse(ctx context.Context, organizationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*OrganizationsRolesListResp, error) {
+	rsp, err := c.OrganizationsRolesList(ctx, organizationId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsRolesListResp(rsp)
 }
 
 // OrganizationsServiceAccountsListWithResponse List service accounts. Requires an organization administrator.
@@ -28404,6 +31874,344 @@ func ParseAppsSplunkSnapshotsUpdateResp(rsp *http.Response) (*AppsSplunkSnapshot
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAppsTinybirdMigrationConnectResp parses an HTTP response from a AppsTinybirdMigrationConnectWithResponse call
+func ParseAppsTinybirdMigrationConnectResp(rsp *http.Response) (*AppsTinybirdMigrationConnectResp, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AppsTinybirdMigrationConnectResp{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MigrationView
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAppsTinybirdMigrationFinishResp parses an HTTP response from a AppsTinybirdMigrationFinishWithResponse call
+func ParseAppsTinybirdMigrationFinishResp(rsp *http.Response) (*AppsTinybirdMigrationFinishResp, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AppsTinybirdMigrationFinishResp{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MigrationView
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAppsTinybirdMigrationPipesResp parses an HTTP response from a AppsTinybirdMigrationPipesWithResponse call
+func ParseAppsTinybirdMigrationPipesResp(rsp *http.Response) (*AppsTinybirdMigrationPipesResp, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AppsTinybirdMigrationPipesResp{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MigrationView
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAppsTinybirdMigrationPrepareResp parses an HTTP response from a AppsTinybirdMigrationPrepareWithResponse call
+func ParseAppsTinybirdMigrationPrepareResp(rsp *http.Response) (*AppsTinybirdMigrationPrepareResp, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AppsTinybirdMigrationPrepareResp{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MigrationView
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAppsTinybirdMigrationScanResp parses an HTTP response from a AppsTinybirdMigrationScanWithResponse call
+func ParseAppsTinybirdMigrationScanResp(rsp *http.Response) (*AppsTinybirdMigrationScanResp, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AppsTinybirdMigrationScanResp{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MigrationView
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAppsTinybirdMigrationStartResp parses an HTTP response from a AppsTinybirdMigrationStartWithResponse call
+func ParseAppsTinybirdMigrationStartResp(rsp *http.Response) (*AppsTinybirdMigrationStartResp, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AppsTinybirdMigrationStartResp{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MigrationView
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAppsTinybirdMigrationRemoveResp parses an HTTP response from a AppsTinybirdMigrationRemoveWithResponse call
+func ParseAppsTinybirdMigrationRemoveResp(rsp *http.Response) (*AppsTinybirdMigrationRemoveResp, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AppsTinybirdMigrationRemoveResp{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MigrationView
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAppsTinybirdMigrationRepairResp parses an HTTP response from a AppsTinybirdMigrationRepairWithResponse call
+func ParseAppsTinybirdMigrationRepairResp(rsp *http.Response) (*AppsTinybirdMigrationRepairResp, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AppsTinybirdMigrationRepairResp{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MigrationView
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAppsTinybirdMigrationRetryResp parses an HTTP response from a AppsTinybirdMigrationRetryWithResponse call
+func ParseAppsTinybirdMigrationRetryResp(rsp *http.Response) (*AppsTinybirdMigrationRetryResp, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AppsTinybirdMigrationRetryResp{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MigrationView
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAppsTinybirdMigrationStopResp parses an HTTP response from a AppsTinybirdMigrationStopWithResponse call
+func ParseAppsTinybirdMigrationStopResp(rsp *http.Response) (*AppsTinybirdMigrationStopResp, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AppsTinybirdMigrationStopResp{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MigrationView
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAppsTinybirdMigrationSwitchedResp parses an HTTP response from a AppsTinybirdMigrationSwitchedWithResponse call
+func ParseAppsTinybirdMigrationSwitchedResp(rsp *http.Response) (*AppsTinybirdMigrationSwitchedResp, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AppsTinybirdMigrationSwitchedResp{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MigrationView
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAppsTinybirdMigrationVerifyResp parses an HTTP response from a AppsTinybirdMigrationVerifyWithResponse call
+func ParseAppsTinybirdMigrationVerifyResp(rsp *http.Response) (*AppsTinybirdMigrationVerifyResp, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AppsTinybirdMigrationVerifyResp{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MigrationView
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAppsTinybirdMigrationGetResp parses an HTTP response from a AppsTinybirdMigrationGetWithResponse call
+func ParseAppsTinybirdMigrationGetResp(rsp *http.Response) (*AppsTinybirdMigrationGetResp, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AppsTinybirdMigrationGetResp{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MigrationView
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	}
 
@@ -30573,6 +34381,53 @@ func ParseOrganizationsFederationIssuersReplaceResp(rsp *http.Response) (*Organi
 
 	case rsp.StatusCode == 400:
 		// Content-type (text/plain) unsupported
+
+	}
+
+	return response, nil
+}
+
+// ParseOrganizationsRolesListResp parses an HTTP response from a OrganizationsRolesListWithResponse call
+func ParseOrganizationsRolesListResp(rsp *http.Response) (*OrganizationsRolesListResp, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OrganizationsRolesListResp{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ListOrganizationRolesResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	}
 
