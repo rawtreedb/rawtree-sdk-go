@@ -560,6 +560,156 @@ func (e Readiness) Valid() bool {
 	}
 }
 
+// Defines values for RoleScope0Level.
+const (
+	RoleScope0LevelOrganization RoleScope0Level = "organization"
+)
+
+// Valid indicates whether the value is a known member of the RoleScope0Level enum.
+func (e RoleScope0Level) Valid() bool {
+	switch e {
+	case RoleScope0LevelOrganization:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RoleScope0Value.
+const (
+	RoleScope0ValueBillingRead            RoleScope0Value = "billing.read"
+	RoleScope0ValueBillingWrite           RoleScope0Value = "billing.write"
+	RoleScope0ValueClustersRead           RoleScope0Value = "clusters.read"
+	RoleScope0ValueClustersWrite          RoleScope0Value = "clusters.write"
+	RoleScope0ValueFederationIssuersRead  RoleScope0Value = "federation_issuers.read"
+	RoleScope0ValueFederationIssuersWrite RoleScope0Value = "federation_issuers.write"
+	RoleScope0ValueMembersRead            RoleScope0Value = "members.read"
+	RoleScope0ValueMembersWrite           RoleScope0Value = "members.write"
+	RoleScope0ValueOrganizationsRead      RoleScope0Value = "organizations.read"
+	RoleScope0ValueOrganizationsWrite     RoleScope0Value = "organizations.write"
+	RoleScope0ValueRolesRead              RoleScope0Value = "roles.read"
+	RoleScope0ValueRolesWrite             RoleScope0Value = "roles.write"
+	RoleScope0ValueServiceAccountsRead    RoleScope0Value = "service_accounts.read"
+	RoleScope0ValueServiceAccountsWrite   RoleScope0Value = "service_accounts.write"
+)
+
+// Valid indicates whether the value is a known member of the RoleScope0Value enum.
+func (e RoleScope0Value) Valid() bool {
+	switch e {
+	case RoleScope0ValueBillingRead:
+		return true
+	case RoleScope0ValueBillingWrite:
+		return true
+	case RoleScope0ValueClustersRead:
+		return true
+	case RoleScope0ValueClustersWrite:
+		return true
+	case RoleScope0ValueFederationIssuersRead:
+		return true
+	case RoleScope0ValueFederationIssuersWrite:
+		return true
+	case RoleScope0ValueMembersRead:
+		return true
+	case RoleScope0ValueMembersWrite:
+		return true
+	case RoleScope0ValueOrganizationsRead:
+		return true
+	case RoleScope0ValueOrganizationsWrite:
+		return true
+	case RoleScope0ValueRolesRead:
+		return true
+	case RoleScope0ValueRolesWrite:
+		return true
+	case RoleScope0ValueServiceAccountsRead:
+		return true
+	case RoleScope0ValueServiceAccountsWrite:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RoleScope1Level.
+const (
+	RoleScope1LevelCluster RoleScope1Level = "cluster"
+)
+
+// Valid indicates whether the value is a known member of the RoleScope1Level enum.
+func (e RoleScope1Level) Valid() bool {
+	switch e {
+	case RoleScope1LevelCluster:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RoleScope1Targets0Item.
+const (
+	Asterisk RoleScope1Targets0Item = "*"
+)
+
+// Valid indicates whether the value is a known member of the RoleScope1Targets0Item enum.
+func (e RoleScope1Targets0Item) Valid() bool {
+	switch e {
+	case Asterisk:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RoleScope1Value.
+const (
+	RoleScope1ValueApiKeysRead          RoleScope1Value = "api_keys.read"
+	RoleScope1ValueApiKeysWrite         RoleScope1Value = "api_keys.write"
+	RoleScope1ValueAppsRead             RoleScope1Value = "apps.read"
+	RoleScope1ValueAppsWrite            RoleScope1Value = "apps.write"
+	RoleScope1ValueConnectorsRead       RoleScope1Value = "connectors.read"
+	RoleScope1ValueConnectorsWrite      RoleScope1Value = "connectors.write"
+	RoleScope1ValueFederationRulesRead  RoleScope1Value = "federation_rules.read"
+	RoleScope1ValueFederationRulesWrite RoleScope1Value = "federation_rules.write"
+	RoleScope1ValueLogsRead             RoleScope1Value = "logs.read"
+	RoleScope1ValueMetricsRead          RoleScope1Value = "metrics.read"
+	RoleScope1ValueTracesRead           RoleScope1Value = "traces.read"
+	RoleScope1ValueWorkflowsRead        RoleScope1Value = "workflows.read"
+	RoleScope1ValueWorkflowsWrite       RoleScope1Value = "workflows.write"
+)
+
+// Valid indicates whether the value is a known member of the RoleScope1Value enum.
+func (e RoleScope1Value) Valid() bool {
+	switch e {
+	case RoleScope1ValueApiKeysRead:
+		return true
+	case RoleScope1ValueApiKeysWrite:
+		return true
+	case RoleScope1ValueAppsRead:
+		return true
+	case RoleScope1ValueAppsWrite:
+		return true
+	case RoleScope1ValueConnectorsRead:
+		return true
+	case RoleScope1ValueConnectorsWrite:
+		return true
+	case RoleScope1ValueFederationRulesRead:
+		return true
+	case RoleScope1ValueFederationRulesWrite:
+		return true
+	case RoleScope1ValueLogsRead:
+		return true
+	case RoleScope1ValueMetricsRead:
+		return true
+	case RoleScope1ValueTracesRead:
+		return true
+	case RoleScope1ValueWorkflowsRead:
+		return true
+	case RoleScope1ValueWorkflowsWrite:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SavedSearchVisibility.
 const (
 	SavedSearchVisibilityPrivate SavedSearchVisibility = "private"
@@ -602,6 +752,117 @@ func (e SavedSearchVisualization) Valid() bool {
 	case SavedSearchVisualizationTable:
 		return true
 	case SavedSearchVisualizationTimeSeries:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for Scope.
+const (
+	ScopeApiKeysRead            Scope = "api_keys.read"
+	ScopeApiKeysWrite           Scope = "api_keys.write"
+	ScopeAppsRead               Scope = "apps.read"
+	ScopeAppsWrite              Scope = "apps.write"
+	ScopeBillingRead            Scope = "billing.read"
+	ScopeBillingWrite           Scope = "billing.write"
+	ScopeClustersRead           Scope = "clusters.read"
+	ScopeClustersWrite          Scope = "clusters.write"
+	ScopeConnectorsRead         Scope = "connectors.read"
+	ScopeConnectorsWrite        Scope = "connectors.write"
+	ScopeFederationIssuersRead  Scope = "federation_issuers.read"
+	ScopeFederationIssuersWrite Scope = "federation_issuers.write"
+	ScopeFederationRulesRead    Scope = "federation_rules.read"
+	ScopeFederationRulesWrite   Scope = "federation_rules.write"
+	ScopeLogsRead               Scope = "logs.read"
+	ScopeMembersRead            Scope = "members.read"
+	ScopeMembersWrite           Scope = "members.write"
+	ScopeMetricsRead            Scope = "metrics.read"
+	ScopeOrganizationsRead      Scope = "organizations.read"
+	ScopeOrganizationsWrite     Scope = "organizations.write"
+	ScopeRolesRead              Scope = "roles.read"
+	ScopeRolesWrite             Scope = "roles.write"
+	ScopeServiceAccountsRead    Scope = "service_accounts.read"
+	ScopeServiceAccountsWrite   Scope = "service_accounts.write"
+	ScopeTracesRead             Scope = "traces.read"
+	ScopeWorkflowsRead          Scope = "workflows.read"
+	ScopeWorkflowsWrite         Scope = "workflows.write"
+)
+
+// Valid indicates whether the value is a known member of the Scope enum.
+func (e Scope) Valid() bool {
+	switch e {
+	case ScopeApiKeysRead:
+		return true
+	case ScopeApiKeysWrite:
+		return true
+	case ScopeAppsRead:
+		return true
+	case ScopeAppsWrite:
+		return true
+	case ScopeBillingRead:
+		return true
+	case ScopeBillingWrite:
+		return true
+	case ScopeClustersRead:
+		return true
+	case ScopeClustersWrite:
+		return true
+	case ScopeConnectorsRead:
+		return true
+	case ScopeConnectorsWrite:
+		return true
+	case ScopeFederationIssuersRead:
+		return true
+	case ScopeFederationIssuersWrite:
+		return true
+	case ScopeFederationRulesRead:
+		return true
+	case ScopeFederationRulesWrite:
+		return true
+	case ScopeLogsRead:
+		return true
+	case ScopeMembersRead:
+		return true
+	case ScopeMembersWrite:
+		return true
+	case ScopeMetricsRead:
+		return true
+	case ScopeOrganizationsRead:
+		return true
+	case ScopeOrganizationsWrite:
+		return true
+	case ScopeRolesRead:
+		return true
+	case ScopeRolesWrite:
+		return true
+	case ScopeServiceAccountsRead:
+		return true
+	case ScopeServiceAccountsWrite:
+		return true
+	case ScopeTracesRead:
+		return true
+	case ScopeWorkflowsRead:
+		return true
+	case ScopeWorkflowsWrite:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ScopeLevel.
+const (
+	ScopeLevelCluster      ScopeLevel = "cluster"
+	ScopeLevelOrganization ScopeLevel = "organization"
+)
+
+// Valid indicates whether the value is a known member of the ScopeLevel enum.
+func (e ScopeLevel) Valid() bool {
+	switch e {
+	case ScopeLevelCluster:
+		return true
+	case ScopeLevelOrganization:
 		return true
 	default:
 		return false
@@ -1364,13 +1625,16 @@ type ConnectorDestinationRequest3 = map[string]any
 
 // ConnectorItem defines model for ConnectorItem.
 type ConnectorItem struct {
-	CreatedAt             string                 `json:"created_at"`
-	CredentialsConfigured bool                   `json:"credentials_configured"`
-	Destinations          []ConnectorDestination `json:"destinations"`
-	Id                    string                 `json:"id"`
-	Name                  string                 `json:"name"`
-	Revision              int64                  `json:"revision"`
-	Settings              map[string]any         `json:"settings"`
+	CreatedAt             string `json:"created_at"`
+	CredentialsConfigured bool   `json:"credentials_configured"`
+
+	// Deleting A deletion request is pending. The configured status stays active or paused until removal.
+	Deleting     bool                   `json:"deleting"`
+	Destinations []ConnectorDestination `json:"destinations"`
+	Id           string                 `json:"id"`
+	Name         string                 `json:"name"`
+	Revision     int64                  `json:"revision"`
+	Settings     map[string]any         `json:"settings"`
 
 	// SlotOwned Postgres connectors only: whether the platform created the replication slot and will
 	// drop it when the connector is deleted.
@@ -1484,6 +1748,13 @@ type CreateDatabaseResponse struct {
 	Database DatabaseItem `json:"database"`
 }
 
+// CreateRoleRequest defines model for CreateRoleRequest.
+type CreateRoleRequest struct {
+	Description nullable.Nullable[string] `json:"description,omitempty"`
+	Name        string                    `json:"name"`
+	Scopes      *[]RoleScope              `json:"scopes,omitempty"`
+}
+
 // CreateSavedSearchRequest defines model for CreateSavedSearchRequest.
 type CreateSavedSearchRequest struct {
 	Database                 string                          `json:"database"`
@@ -1587,6 +1858,7 @@ type DeleteClusterResponse struct {
 
 // DeleteConnectorResponse defines model for DeleteConnectorResponse.
 type DeleteConnectorResponse struct {
+	// Deleted True after removal (200). False while deletion continues in the background (202).
 	Deleted bool `json:"deleted"`
 }
 
@@ -1609,7 +1881,10 @@ type DeleteTableResponse struct {
 type DescribeTableEntity struct {
 	Columns   []ColumnInfo `json:"columns"`
 	CreatedAt string       `json:"created_at"`
-	Name      string       `json:"name"`
+
+	// Database Name of the database selected for this request, including the API key's default when used.
+	Database string `json:"database"`
+	Name     string `json:"name"`
 
 	// Settings Explicit table settings, with SQL values and secrets masked by the engine.
 	Settings []TableSetting `json:"settings"`
@@ -2112,6 +2387,9 @@ type OrganizationRole struct {
 	Id          openapi_types.UUID        `json:"id"`
 	Name        string                    `json:"name"`
 	Predefined  bool                      `json:"predefined"`
+
+	// ScopesCount Number of distinct scope values, independent of how many clusters they target.
+	ScopesCount int64 `json:"scopes_count"`
 }
 
 // PermissionLevel defines model for PermissionLevel.
@@ -2259,6 +2537,55 @@ type RepairRequest struct {
 	// Months `YYYY-MM` months to copy again.
 	Months []string `json:"months"`
 	Token  string   `json:"token"`
+}
+
+// RoleScope defines model for RoleScope.
+type RoleScope struct {
+	union json.RawMessage
+}
+
+// RoleScope0 defines model for RoleScope.0.
+type RoleScope0 struct {
+	Level RoleScope0Level `json:"level"`
+	Value RoleScope0Value `json:"value"`
+}
+
+// RoleScope0Level defines model for RoleScope.0.Level.
+type RoleScope0Level string
+
+// RoleScope0Value defines model for RoleScope.0.Value.
+type RoleScope0Value string
+
+// RoleScope1 defines model for RoleScope.1.
+type RoleScope1 struct {
+	Level   RoleScope1Level     `json:"level"`
+	Targets RoleScope_1_Targets `json:"targets"`
+	Value   RoleScope1Value     `json:"value"`
+}
+
+// RoleScope1Level defines model for RoleScope.1.Level.
+type RoleScope1Level string
+
+// RoleScope1Targets0 defines model for RoleScope.1.Targets.0.
+type RoleScope1Targets0 = []RoleScope1Targets0Item
+
+// RoleScope1Targets0Item defines model for RoleScope.1.Targets.0.
+type RoleScope1Targets0Item string
+
+// RoleScope1Targets1 defines model for RoleScope.1.Targets.1.
+type RoleScope1Targets1 = []openapi_types.UUID
+
+// RoleScope_1_Targets defines model for RoleScope.1.Targets.
+type RoleScope_1_Targets struct {
+	union json.RawMessage
+}
+
+// RoleScope1Value defines model for RoleScope.1.Value.
+type RoleScope1Value string
+
+// RoleScopes defines model for RoleScopes.
+type RoleScopes struct {
+	Scopes []RoleScope `json:"scopes"`
 }
 
 // RuleConfiguration defines model for RuleConfiguration.
@@ -2453,6 +2780,25 @@ type ScheduleItem struct {
 	// NextRunAt Next scheduled evaluation from Temporal; null while paused.
 	NextRunAt nullable.Nullable[time.Time] `json:"next_run_at,omitempty"`
 }
+
+// Scope defines model for Scope.
+type Scope string
+
+// ScopeCatalog defines model for ScopeCatalog.
+type ScopeCatalog struct {
+	Scopes []ScopeInfo `json:"scopes"`
+}
+
+// ScopeInfo defines model for ScopeInfo.
+type ScopeInfo struct {
+	Description string     `json:"description"`
+	Level       ScopeLevel `json:"level"`
+	Resource    string     `json:"resource"`
+	Value       Scope      `json:"value"`
+}
+
+// ScopeLevel defines model for ScopeLevel.
+type ScopeLevel string
 
 // ServiceAccount defines model for ServiceAccount.
 type ServiceAccount struct {
@@ -3039,6 +3385,13 @@ type UpdateConnectorRequest struct {
 	// Settings Not supported for S3 connectors.
 	Settings nullable.Nullable[map[string]any]  `json:"settings,omitempty"`
 	Status   nullable.Nullable[ConnectorStatus] `json:"status,omitempty"`
+}
+
+// UpdateRoleRequest defines model for UpdateRoleRequest.
+type UpdateRoleRequest struct {
+	// Description Omit to keep the current description or send null to clear it.
+	Description nullable.Nullable[string] `json:"description,omitempty"`
+	Name        *string                   `json:"name,omitempty"`
 }
 
 // UpdateSavedSearchRequest defines model for UpdateSavedSearchRequest.
@@ -3963,6 +4316,23 @@ type AppsTinybirdMigrationVerifyParams struct {
 
 // AppsTinybirdMigrationGetParams defines parameters for AppsTinybirdMigrationGet.
 type AppsTinybirdMigrationGetParams struct {
+	// Organization Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Organization *string `form:"organization,omitempty" json:"organization,omitempty"`
+
+	// Cluster Deprecated. Send X-RawTree-Cluster-Id instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Cluster *string `form:"cluster,omitempty" json:"cluster,omitempty"`
+
+	// XRawTreeClusterId Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.
+	XRawTreeClusterId *openapi_types.UUID `json:"X-RawTree-Cluster-Id,omitempty"`
+
+	// XRawTreeOrganizationId If supplied, must match the organization that owns the selected cluster.
+	XRawTreeOrganizationId *openapi_types.UUID `json:"X-RawTree-Organization-Id,omitempty"`
+}
+
+// AppsTinybirdMigrationWipeParams defines parameters for AppsTinybirdMigrationWipe.
+type AppsTinybirdMigrationWipeParams struct {
 	// Organization Deprecated. Send X-RawTree-Cluster-Id instead.
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	Organization *string `form:"organization,omitempty" json:"organization,omitempty"`
@@ -5157,6 +5527,21 @@ type OrganizationsFederationIssuersCreateJSONRequestBody = IssuerConfiguration
 // OrganizationsFederationIssuersReplaceJSONRequestBody defines body for OrganizationsFederationIssuersReplace for application/json ContentType.
 type OrganizationsFederationIssuersReplaceJSONRequestBody = IssuerConfiguration
 
+// OrganizationsRolesCreateJSONRequestBody defines body for OrganizationsRolesCreate for application/json ContentType.
+type OrganizationsRolesCreateJSONRequestBody = CreateRoleRequest
+
+// OrganizationsRolesUpdateJSONRequestBody defines body for OrganizationsRolesUpdate for application/json ContentType.
+type OrganizationsRolesUpdateJSONRequestBody = UpdateRoleRequest
+
+// OrganizationsRolesScopesRemoveJSONRequestBody defines body for OrganizationsRolesScopesRemove for application/json ContentType.
+type OrganizationsRolesScopesRemoveJSONRequestBody = RoleScopes
+
+// OrganizationsRolesScopesAddJSONRequestBody defines body for OrganizationsRolesScopesAdd for application/json ContentType.
+type OrganizationsRolesScopesAddJSONRequestBody = RoleScopes
+
+// OrganizationsRolesScopesReplaceJSONRequestBody defines body for OrganizationsRolesScopesReplace for application/json ContentType.
+type OrganizationsRolesScopesReplaceJSONRequestBody = RoleScopes
+
 // OrganizationsServiceAccountsCreateJSONRequestBody defines body for OrganizationsServiceAccountsCreate for application/json ContentType.
 type OrganizationsServiceAccountsCreateJSONRequestBody = CreateServiceAccount
 
@@ -6213,6 +6598,130 @@ func (t *QueryParameterValue) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsRoleScope0 returns the union data inside the RoleScope as a RoleScope0
+func (t RoleScope) AsRoleScope0() (RoleScope0, error) {
+	var body RoleScope0
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRoleScope0 overwrites any union data inside the RoleScope as the provided RoleScope0
+func (t *RoleScope) FromRoleScope0(v RoleScope0) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRoleScope0 performs a merge with any union data inside the RoleScope, using the provided RoleScope0
+func (t *RoleScope) MergeRoleScope0(v RoleScope0) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRoleScope1 returns the union data inside the RoleScope as a RoleScope1
+func (t RoleScope) AsRoleScope1() (RoleScope1, error) {
+	var body RoleScope1
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRoleScope1 overwrites any union data inside the RoleScope as the provided RoleScope1
+func (t *RoleScope) FromRoleScope1(v RoleScope1) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRoleScope1 performs a merge with any union data inside the RoleScope, using the provided RoleScope1
+func (t *RoleScope) MergeRoleScope1(v RoleScope1) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t RoleScope) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *RoleScope) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsRoleScope1Targets0 returns the union data inside the RoleScope_1_Targets as a RoleScope1Targets0
+func (t RoleScope_1_Targets) AsRoleScope1Targets0() (RoleScope1Targets0, error) {
+	var body RoleScope1Targets0
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRoleScope1Targets0 overwrites any union data inside the RoleScope_1_Targets as the provided RoleScope1Targets0
+func (t *RoleScope_1_Targets) FromRoleScope1Targets0(v RoleScope1Targets0) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRoleScope1Targets0 performs a merge with any union data inside the RoleScope_1_Targets, using the provided RoleScope1Targets0
+func (t *RoleScope_1_Targets) MergeRoleScope1Targets0(v RoleScope1Targets0) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRoleScope1Targets1 returns the union data inside the RoleScope_1_Targets as a RoleScope1Targets1
+func (t RoleScope_1_Targets) AsRoleScope1Targets1() (RoleScope1Targets1, error) {
+	var body RoleScope1Targets1
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRoleScope1Targets1 overwrites any union data inside the RoleScope_1_Targets as the provided RoleScope1Targets1
+func (t *RoleScope_1_Targets) FromRoleScope1Targets1(v RoleScope1Targets1) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRoleScope1Targets1 performs a merge with any union data inside the RoleScope_1_Targets, using the provided RoleScope1Targets1
+func (t *RoleScope_1_Targets) MergeRoleScope1Targets1(v RoleScope1Targets1) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t RoleScope_1_Targets) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *RoleScope_1_Targets) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsSinkInput0 returns the union data inside the SinkInput as a SinkInput0
 func (t SinkInput) AsSinkInput0() (SinkInput0, error) {
 	var body SinkInput0
@@ -7260,6 +7769,9 @@ type ClientInterface interface {
 	// AppsTinybirdMigrationGet performs a GET /v1/apps/tinybird-migration/state (the `AppsTinybirdMigrationGet` operationId) request.
 	AppsTinybirdMigrationGet(ctx context.Context, params *AppsTinybirdMigrationGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// AppsTinybirdMigrationWipe performs a POST /v1/apps/tinybird-migration/wipe (the `AppsTinybirdMigrationWipe` operationId) request.
+	AppsTinybirdMigrationWipe(ctx context.Context, params *AppsTinybirdMigrationWipeParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// AppsUninstall Uninstall an app from a cluster
 	//
 	// Corresponds with DELETE /v1/apps/{app_id} (the `AppsUninstall` operationId).
@@ -7406,7 +7918,9 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/connectors/s3/aws-iam-policies (the `ConnectorsAwsIamPoliciesRender` operationId).
 	ConnectorsAwsIamPoliciesRender(ctx context.Context, params *ConnectorsAwsIamPoliciesRenderParams, body ConnectorsAwsIamPoliciesRenderJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ConnectorsDelete performs a DELETE /v1/connectors/{connector_id} (the `ConnectorsDelete` operationId) request.
+	// ConnectorsDelete Delete a connector. In-flight writes or imports may be canceled. Previously ingested data is retained.
+	//
+	// Corresponds with DELETE /v1/connectors/{connector_id} (the `ConnectorsDelete` operationId).
 	ConnectorsDelete(ctx context.Context, connectorId string, params *ConnectorsDeleteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ConnectorsGet performs a GET /v1/connectors/{connector_id} (the `ConnectorsGet` operationId) request.
@@ -7611,6 +8125,81 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/organizations/{organization_id}/roles (the `OrganizationsRolesList` operationId).
 	OrganizationsRolesList(ctx context.Context, organizationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// OrganizationsRolesCreateWithBody Create a custom organization role with optional initial scopes
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/organizations/{organization_id}/roles (the `OrganizationsRolesCreate` operationId).
+	OrganizationsRolesCreateWithBody(ctx context.Context, organizationId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OrganizationsRolesCreate Create a custom organization role with optional initial scopes
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/organizations/{organization_id}/roles (the `OrganizationsRolesCreate` operationId).
+	OrganizationsRolesCreate(ctx context.Context, organizationId openapi_types.UUID, body OrganizationsRolesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OrganizationsRolesUpdateWithBody Update the name or description of a custom role
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /v1/organizations/{organization_id}/roles/{role_id} (the `OrganizationsRolesUpdate` operationId).
+	OrganizationsRolesUpdateWithBody(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OrganizationsRolesUpdate Update the name or description of a custom role
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /v1/organizations/{organization_id}/roles/{role_id} (the `OrganizationsRolesUpdate` operationId).
+	OrganizationsRolesUpdate(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, body OrganizationsRolesUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OrganizationsRolesScopesRemoveWithBody Remove the specified scopes and targets
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with DELETE /v1/organizations/{organization_id}/roles/{role_id}/scopes (the `OrganizationsRolesScopesRemove` operationId).
+	OrganizationsRolesScopesRemoveWithBody(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OrganizationsRolesScopesRemove Remove the specified scopes and targets
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with DELETE /v1/organizations/{organization_id}/roles/{role_id}/scopes (the `OrganizationsRolesScopesRemove` operationId).
+	OrganizationsRolesScopesRemove(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, body OrganizationsRolesScopesRemoveJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OrganizationsRolesScopesList List the scopes assigned to a role
+	//
+	// Corresponds with GET /v1/organizations/{organization_id}/roles/{role_id}/scopes (the `OrganizationsRolesScopesList` operationId).
+	OrganizationsRolesScopesList(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OrganizationsRolesScopesAddWithBody Add scopes and merge their targets
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/organizations/{organization_id}/roles/{role_id}/scopes (the `OrganizationsRolesScopesAdd` operationId).
+	OrganizationsRolesScopesAddWithBody(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OrganizationsRolesScopesAdd Add scopes and merge their targets
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/organizations/{organization_id}/roles/{role_id}/scopes (the `OrganizationsRolesScopesAdd` operationId).
+	OrganizationsRolesScopesAdd(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, body OrganizationsRolesScopesAddJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OrganizationsRolesScopesReplaceWithBody Replace all scopes assigned to a role
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v1/organizations/{organization_id}/roles/{role_id}/scopes (the `OrganizationsRolesScopesReplace` operationId).
+	OrganizationsRolesScopesReplaceWithBody(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OrganizationsRolesScopesReplace Replace all scopes assigned to a role
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v1/organizations/{organization_id}/roles/{role_id}/scopes (the `OrganizationsRolesScopesReplace` operationId).
+	OrganizationsRolesScopesReplace(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, body OrganizationsRolesScopesReplaceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// OrganizationsServiceAccountsList List service accounts. Requires an organization administrator.
 	//
 	// Corresponds with GET /v1/organizations/{organization_id}/service-accounts (the `OrganizationsServiceAccountsList` operationId).
@@ -7688,6 +8277,11 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /v1/regions (the `RegionsList` operationId).
 	RegionsList(ctx context.Context, params *RegionsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ScopesList List platform scopes
+	//
+	// Corresponds with GET /v1/scopes (the `ScopesList` operationId).
+	ScopesList(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SplCapabilities Describe the SPL language subset supported by this RawTree backend
 	//
@@ -8693,6 +9287,19 @@ func (c *BaseClient) AppsTinybirdMigrationGet(ctx context.Context, params *AppsT
 	return c.Client.Do(req)
 }
 
+// AppsTinybirdMigrationWipe performs a POST /v1/apps/tinybird-migration/wipe (the `AppsTinybirdMigrationWipe` operationId) request.
+func (c *BaseClient) AppsTinybirdMigrationWipe(ctx context.Context, params *AppsTinybirdMigrationWipeParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAppsTinybirdMigrationWipeRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // AppsUninstall Uninstall an app from a cluster
 //
 // Corresponds with DELETE /v1/apps/{app_id} (the `AppsUninstall` operationId).
@@ -9079,7 +9686,9 @@ func (c *BaseClient) ConnectorsAwsIamPoliciesRender(ctx context.Context, params 
 	return c.Client.Do(req)
 }
 
-// ConnectorsDelete performs a DELETE /v1/connectors/{connector_id} (the `ConnectorsDelete` operationId) request.
+// ConnectorsDelete Delete a connector. In-flight writes or imports may be canceled. Previously ingested data is retained.
+//
+// Corresponds with DELETE /v1/connectors/{connector_id} (the `ConnectorsDelete` operationId).
 func (c *BaseClient) ConnectorsDelete(ctx context.Context, connectorId string, params *ConnectorsDeleteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewConnectorsDeleteRequest(c.Server, connectorId, params)
 	if err != nil {
@@ -9634,6 +10243,191 @@ func (c *BaseClient) OrganizationsRolesList(ctx context.Context, organizationId 
 	return c.Client.Do(req)
 }
 
+// OrganizationsRolesCreateWithBody Create a custom organization role with optional initial scopes
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/organizations/{organization_id}/roles (the `OrganizationsRolesCreate` operationId).
+func (c *BaseClient) OrganizationsRolesCreateWithBody(ctx context.Context, organizationId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsRolesCreateRequestWithBody(c.Server, organizationId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OrganizationsRolesCreate Create a custom organization role with optional initial scopes
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/organizations/{organization_id}/roles (the `OrganizationsRolesCreate` operationId).
+func (c *BaseClient) OrganizationsRolesCreate(ctx context.Context, organizationId openapi_types.UUID, body OrganizationsRolesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsRolesCreateRequest(c.Server, organizationId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OrganizationsRolesUpdateWithBody Update the name or description of a custom role
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /v1/organizations/{organization_id}/roles/{role_id} (the `OrganizationsRolesUpdate` operationId).
+func (c *BaseClient) OrganizationsRolesUpdateWithBody(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsRolesUpdateRequestWithBody(c.Server, organizationId, roleId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OrganizationsRolesUpdate Update the name or description of a custom role
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /v1/organizations/{organization_id}/roles/{role_id} (the `OrganizationsRolesUpdate` operationId).
+func (c *BaseClient) OrganizationsRolesUpdate(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, body OrganizationsRolesUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsRolesUpdateRequest(c.Server, organizationId, roleId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OrganizationsRolesScopesRemoveWithBody Remove the specified scopes and targets
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with DELETE /v1/organizations/{organization_id}/roles/{role_id}/scopes (the `OrganizationsRolesScopesRemove` operationId).
+func (c *BaseClient) OrganizationsRolesScopesRemoveWithBody(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsRolesScopesRemoveRequestWithBody(c.Server, organizationId, roleId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OrganizationsRolesScopesRemove Remove the specified scopes and targets
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with DELETE /v1/organizations/{organization_id}/roles/{role_id}/scopes (the `OrganizationsRolesScopesRemove` operationId).
+func (c *BaseClient) OrganizationsRolesScopesRemove(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, body OrganizationsRolesScopesRemoveJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsRolesScopesRemoveRequest(c.Server, organizationId, roleId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OrganizationsRolesScopesList List the scopes assigned to a role
+//
+// Corresponds with GET /v1/organizations/{organization_id}/roles/{role_id}/scopes (the `OrganizationsRolesScopesList` operationId).
+func (c *BaseClient) OrganizationsRolesScopesList(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsRolesScopesListRequest(c.Server, organizationId, roleId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OrganizationsRolesScopesAddWithBody Add scopes and merge their targets
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/organizations/{organization_id}/roles/{role_id}/scopes (the `OrganizationsRolesScopesAdd` operationId).
+func (c *BaseClient) OrganizationsRolesScopesAddWithBody(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsRolesScopesAddRequestWithBody(c.Server, organizationId, roleId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OrganizationsRolesScopesAdd Add scopes and merge their targets
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/organizations/{organization_id}/roles/{role_id}/scopes (the `OrganizationsRolesScopesAdd` operationId).
+func (c *BaseClient) OrganizationsRolesScopesAdd(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, body OrganizationsRolesScopesAddJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsRolesScopesAddRequest(c.Server, organizationId, roleId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OrganizationsRolesScopesReplaceWithBody Replace all scopes assigned to a role
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v1/organizations/{organization_id}/roles/{role_id}/scopes (the `OrganizationsRolesScopesReplace` operationId).
+func (c *BaseClient) OrganizationsRolesScopesReplaceWithBody(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsRolesScopesReplaceRequestWithBody(c.Server, organizationId, roleId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OrganizationsRolesScopesReplace Replace all scopes assigned to a role
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v1/organizations/{organization_id}/roles/{role_id}/scopes (the `OrganizationsRolesScopesReplace` operationId).
+func (c *BaseClient) OrganizationsRolesScopesReplace(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, body OrganizationsRolesScopesReplaceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsRolesScopesReplaceRequest(c.Server, organizationId, roleId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // OrganizationsServiceAccountsList List service accounts. Requires an organization administrator.
 //
 // Corresponds with GET /v1/organizations/{organization_id}/service-accounts (the `OrganizationsServiceAccountsList` operationId).
@@ -9822,6 +10616,21 @@ func (c *BaseClient) QueryFormat(ctx context.Context, params *QueryFormatParams,
 // Corresponds with GET /v1/regions (the `RegionsList` operationId).
 func (c *BaseClient) RegionsList(ctx context.Context, params *RegionsListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRegionsListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ScopesList List platform scopes
+//
+// Corresponds with GET /v1/scopes (the `ScopesList` operationId).
+func (c *BaseClient) ScopesList(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewScopesListRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -14194,6 +15003,98 @@ func NewAppsTinybirdMigrationGetRequest(server string, params *AppsTinybirdMigra
 	return req, nil
 }
 
+// NewAppsTinybirdMigrationWipeRequest constructs an http.Request for the AppsTinybirdMigrationWipe method
+func NewAppsTinybirdMigrationWipeRequest(server string, params *AppsTinybirdMigrationWipeParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/apps/tinybird-migration/wipe"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Organization != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organization", *params.Organization, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cluster != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cluster", *params.Cluster, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XRawTreeClusterId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Cluster-Id", *params.XRawTreeClusterId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Cluster-Id", headerParam0)
+		}
+
+		if params.XRawTreeOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-RawTree-Organization-Id", *params.XRawTreeOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-RawTree-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewAppsUninstallRequest constructs an http.Request for the AppsUninstall method
 func NewAppsUninstallRequest(server string, appId AppId, params *AppsUninstallParams) (*http.Request, error) {
 	var err error
@@ -18056,6 +18957,310 @@ func NewOrganizationsRolesListRequest(server string, organizationId openapi_type
 	return req, nil
 }
 
+// NewOrganizationsRolesCreateRequest calls the generic OrganizationsRolesCreate builder with application/json body
+func NewOrganizationsRolesCreateRequest(server string, organizationId openapi_types.UUID, body OrganizationsRolesCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOrganizationsRolesCreateRequestWithBody(server, organizationId, "application/json", bodyReader)
+}
+
+// NewOrganizationsRolesCreateRequestWithBody constructs an http.Request for the OrganizationsRolesCreate method, with any body, and a specified content type
+func NewOrganizationsRolesCreateRequestWithBody(server string, organizationId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "organization_id", organizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/organizations/" + pathParam0 + "/roles"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewOrganizationsRolesUpdateRequest calls the generic OrganizationsRolesUpdate builder with application/json body
+func NewOrganizationsRolesUpdateRequest(server string, organizationId openapi_types.UUID, roleId openapi_types.UUID, body OrganizationsRolesUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOrganizationsRolesUpdateRequestWithBody(server, organizationId, roleId, "application/json", bodyReader)
+}
+
+// NewOrganizationsRolesUpdateRequestWithBody constructs an http.Request for the OrganizationsRolesUpdate method, with any body, and a specified content type
+func NewOrganizationsRolesUpdateRequestWithBody(server string, organizationId openapi_types.UUID, roleId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "organization_id", organizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "role_id", roleId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/organizations/" + pathParam0 + "/roles/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewOrganizationsRolesScopesRemoveRequest calls the generic OrganizationsRolesScopesRemove builder with application/json body
+func NewOrganizationsRolesScopesRemoveRequest(server string, organizationId openapi_types.UUID, roleId openapi_types.UUID, body OrganizationsRolesScopesRemoveJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOrganizationsRolesScopesRemoveRequestWithBody(server, organizationId, roleId, "application/json", bodyReader)
+}
+
+// NewOrganizationsRolesScopesRemoveRequestWithBody constructs an http.Request for the OrganizationsRolesScopesRemove method, with any body, and a specified content type
+func NewOrganizationsRolesScopesRemoveRequestWithBody(server string, organizationId openapi_types.UUID, roleId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "organization_id", organizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "role_id", roleId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/organizations/" + pathParam0 + "/roles/" + pathParam1 + "/scopes"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewOrganizationsRolesScopesListRequest constructs an http.Request for the OrganizationsRolesScopesList method
+func NewOrganizationsRolesScopesListRequest(server string, organizationId openapi_types.UUID, roleId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "organization_id", organizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "role_id", roleId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/organizations/" + pathParam0 + "/roles/" + pathParam1 + "/scopes"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewOrganizationsRolesScopesAddRequest calls the generic OrganizationsRolesScopesAdd builder with application/json body
+func NewOrganizationsRolesScopesAddRequest(server string, organizationId openapi_types.UUID, roleId openapi_types.UUID, body OrganizationsRolesScopesAddJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOrganizationsRolesScopesAddRequestWithBody(server, organizationId, roleId, "application/json", bodyReader)
+}
+
+// NewOrganizationsRolesScopesAddRequestWithBody constructs an http.Request for the OrganizationsRolesScopesAdd method, with any body, and a specified content type
+func NewOrganizationsRolesScopesAddRequestWithBody(server string, organizationId openapi_types.UUID, roleId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "organization_id", organizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "role_id", roleId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/organizations/" + pathParam0 + "/roles/" + pathParam1 + "/scopes"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewOrganizationsRolesScopesReplaceRequest calls the generic OrganizationsRolesScopesReplace builder with application/json body
+func NewOrganizationsRolesScopesReplaceRequest(server string, organizationId openapi_types.UUID, roleId openapi_types.UUID, body OrganizationsRolesScopesReplaceJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOrganizationsRolesScopesReplaceRequestWithBody(server, organizationId, roleId, "application/json", bodyReader)
+}
+
+// NewOrganizationsRolesScopesReplaceRequestWithBody constructs an http.Request for the OrganizationsRolesScopesReplace method, with any body, and a specified content type
+func NewOrganizationsRolesScopesReplaceRequestWithBody(server string, organizationId openapi_types.UUID, roleId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "organization_id", organizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "role_id", roleId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/organizations/" + pathParam0 + "/roles/" + pathParam1 + "/scopes"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewOrganizationsServiceAccountsListRequest constructs an http.Request for the OrganizationsServiceAccountsList method
 func NewOrganizationsServiceAccountsListRequest(server string, organizationId openapi_types.UUID) (*http.Request, error) {
 	var err error
@@ -18646,6 +19851,33 @@ func NewRegionsListRequest(server string, params *RegionsListParams) (*http.Requ
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
 		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewScopesListRequest constructs an http.Request for the ScopesList method
+func NewScopesListRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/scopes"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -21503,6 +22735,11 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	AppsTinybirdMigrationGetWithResponse(ctx context.Context, params *AppsTinybirdMigrationGetParams, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationGetResp, error)
 
+	// AppsTinybirdMigrationWipeWithResponse performs a POST /v1/apps/tinybird-migration/wipe (the `AppsTinybirdMigrationWipe` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	AppsTinybirdMigrationWipeWithResponse(ctx context.Context, params *AppsTinybirdMigrationWipeParams, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationWipeResp, error)
+
 	// AppsUninstallWithResponse Uninstall an app from a cluster
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -21671,9 +22908,11 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/connectors/s3/aws-iam-policies (the `ConnectorsAwsIamPoliciesRender` operationId).
 	ConnectorsAwsIamPoliciesRenderWithResponse(ctx context.Context, params *ConnectorsAwsIamPoliciesRenderParams, body ConnectorsAwsIamPoliciesRenderJSONRequestBody, reqEditors ...RequestEditorFn) (*ConnectorsAwsIamPoliciesRenderResp, error)
 
-	// ConnectorsDeleteWithResponse performs a DELETE /v1/connectors/{connector_id} (the `ConnectorsDelete` operationId) request.
+	// ConnectorsDeleteWithResponse Delete a connector. In-flight writes or imports may be canceled. Previously ingested data is retained.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/connectors/{connector_id} (the `ConnectorsDelete` operationId).
 	ConnectorsDeleteWithResponse(ctx context.Context, connectorId string, params *ConnectorsDeleteParams, reqEditors ...RequestEditorFn) (*ConnectorsDeleteResp, error)
 
 	// ConnectorsGetWithResponse performs a GET /v1/connectors/{connector_id} (the `ConnectorsGet` operationId) request.
@@ -21912,6 +23151,83 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/organizations/{organization_id}/roles (the `OrganizationsRolesList` operationId).
 	OrganizationsRolesListWithResponse(ctx context.Context, organizationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*OrganizationsRolesListResp, error)
 
+	// OrganizationsRolesCreateWithBodyWithResponse Create a custom organization role with optional initial scopes
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/organizations/{organization_id}/roles (the `OrganizationsRolesCreate` operationId).
+	OrganizationsRolesCreateWithBodyWithResponse(ctx context.Context, organizationId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsRolesCreateResp, error)
+
+	// OrganizationsRolesCreateWithResponse Create a custom organization role with optional initial scopes
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/organizations/{organization_id}/roles (the `OrganizationsRolesCreate` operationId).
+	OrganizationsRolesCreateWithResponse(ctx context.Context, organizationId openapi_types.UUID, body OrganizationsRolesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsRolesCreateResp, error)
+
+	// OrganizationsRolesUpdateWithBodyWithResponse Update the name or description of a custom role
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/organizations/{organization_id}/roles/{role_id} (the `OrganizationsRolesUpdate` operationId).
+	OrganizationsRolesUpdateWithBodyWithResponse(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsRolesUpdateResp, error)
+
+	// OrganizationsRolesUpdateWithResponse Update the name or description of a custom role
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/organizations/{organization_id}/roles/{role_id} (the `OrganizationsRolesUpdate` operationId).
+	OrganizationsRolesUpdateWithResponse(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, body OrganizationsRolesUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsRolesUpdateResp, error)
+
+	// OrganizationsRolesScopesRemoveWithBodyWithResponse Remove the specified scopes and targets
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/organizations/{organization_id}/roles/{role_id}/scopes (the `OrganizationsRolesScopesRemove` operationId).
+	OrganizationsRolesScopesRemoveWithBodyWithResponse(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsRolesScopesRemoveResp, error)
+
+	// OrganizationsRolesScopesRemoveWithResponse Remove the specified scopes and targets
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/organizations/{organization_id}/roles/{role_id}/scopes (the `OrganizationsRolesScopesRemove` operationId).
+	OrganizationsRolesScopesRemoveWithResponse(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, body OrganizationsRolesScopesRemoveJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsRolesScopesRemoveResp, error)
+
+	// OrganizationsRolesScopesListWithResponse List the scopes assigned to a role
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/organizations/{organization_id}/roles/{role_id}/scopes (the `OrganizationsRolesScopesList` operationId).
+	OrganizationsRolesScopesListWithResponse(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, reqEditors ...RequestEditorFn) (*OrganizationsRolesScopesListResp, error)
+
+	// OrganizationsRolesScopesAddWithBodyWithResponse Add scopes and merge their targets
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/organizations/{organization_id}/roles/{role_id}/scopes (the `OrganizationsRolesScopesAdd` operationId).
+	OrganizationsRolesScopesAddWithBodyWithResponse(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsRolesScopesAddResp, error)
+
+	// OrganizationsRolesScopesAddWithResponse Add scopes and merge their targets
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/organizations/{organization_id}/roles/{role_id}/scopes (the `OrganizationsRolesScopesAdd` operationId).
+	OrganizationsRolesScopesAddWithResponse(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, body OrganizationsRolesScopesAddJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsRolesScopesAddResp, error)
+
+	// OrganizationsRolesScopesReplaceWithBodyWithResponse Replace all scopes assigned to a role
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/organizations/{organization_id}/roles/{role_id}/scopes (the `OrganizationsRolesScopesReplace` operationId).
+	OrganizationsRolesScopesReplaceWithBodyWithResponse(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsRolesScopesReplaceResp, error)
+
+	// OrganizationsRolesScopesReplaceWithResponse Replace all scopes assigned to a role
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/organizations/{organization_id}/roles/{role_id}/scopes (the `OrganizationsRolesScopesReplace` operationId).
+	OrganizationsRolesScopesReplaceWithResponse(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, body OrganizationsRolesScopesReplaceJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsRolesScopesReplaceResp, error)
+
 	// OrganizationsServiceAccountsListWithResponse List service accounts. Requires an organization administrator.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -21999,6 +23315,13 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /v1/regions (the `RegionsList` operationId).
 	RegionsListWithResponse(ctx context.Context, params *RegionsListParams, reqEditors ...RequestEditorFn) (*RegionsListResp, error)
+
+	// ScopesListWithResponse List platform scopes
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/scopes (the `ScopesList` operationId).
+	ScopesListWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ScopesListResp, error)
 
 	// SplCapabilitiesWithResponse Describe the SPL language subset supported by this RawTree backend
 	//
@@ -24095,6 +25418,47 @@ func (r AppsTinybirdMigrationGetResp) ContentType() string {
 	return ""
 }
 
+type AppsTinybirdMigrationWipeResp struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MigrationView
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AppsTinybirdMigrationWipeResp) GetJSON200() *MigrationView {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r AppsTinybirdMigrationWipeResp) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AppsTinybirdMigrationWipeResp) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AppsTinybirdMigrationWipeResp) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AppsTinybirdMigrationWipeResp) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type AppsUninstallResp struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -25154,6 +26518,8 @@ type ConnectorsDeleteResp struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *DeleteConnectorResponse
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *DeleteConnectorResponse
 	// JSON403 the response for an HTTP 403 `application/json` response
 	JSON403 *ErrorResponse
 	// JSON404 the response for an HTTP 404 `application/json` response
@@ -25165,6 +26531,11 @@ type ConnectorsDeleteResp struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r ConnectorsDeleteResp) GetJSON200() *DeleteConnectorResponse {
 	return r.JSON200
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r ConnectorsDeleteResp) GetJSON202() *DeleteConnectorResponse {
+	return r.JSON202
 }
 
 // GetJSON403 returns the response for an HTTP 403 `application/json` response
@@ -26929,6 +28300,427 @@ func (r OrganizationsRolesListResp) ContentType() string {
 	return ""
 }
 
+type OrganizationsRolesCreateResp struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OrganizationRole
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r OrganizationsRolesCreateResp) GetJSON200() *OrganizationRole {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r OrganizationsRolesCreateResp) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r OrganizationsRolesCreateResp) GetJSON401() *ErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r OrganizationsRolesCreateResp) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r OrganizationsRolesCreateResp) GetJSON404() *ErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r OrganizationsRolesCreateResp) GetJSON409() *ErrorResponse {
+	return r.JSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r OrganizationsRolesCreateResp) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OrganizationsRolesCreateResp) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OrganizationsRolesCreateResp) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OrganizationsRolesCreateResp) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OrganizationsRolesUpdateResp struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OrganizationRole
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r OrganizationsRolesUpdateResp) GetJSON200() *OrganizationRole {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r OrganizationsRolesUpdateResp) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r OrganizationsRolesUpdateResp) GetJSON401() *ErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r OrganizationsRolesUpdateResp) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r OrganizationsRolesUpdateResp) GetJSON404() *ErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r OrganizationsRolesUpdateResp) GetJSON409() *ErrorResponse {
+	return r.JSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r OrganizationsRolesUpdateResp) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OrganizationsRolesUpdateResp) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OrganizationsRolesUpdateResp) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OrganizationsRolesUpdateResp) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OrganizationsRolesScopesRemoveResp struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RoleScopes
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r OrganizationsRolesScopesRemoveResp) GetJSON200() *RoleScopes {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r OrganizationsRolesScopesRemoveResp) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r OrganizationsRolesScopesRemoveResp) GetJSON401() *ErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r OrganizationsRolesScopesRemoveResp) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r OrganizationsRolesScopesRemoveResp) GetJSON404() *ErrorResponse {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r OrganizationsRolesScopesRemoveResp) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OrganizationsRolesScopesRemoveResp) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OrganizationsRolesScopesRemoveResp) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OrganizationsRolesScopesRemoveResp) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OrganizationsRolesScopesListResp struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RoleScopes
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r OrganizationsRolesScopesListResp) GetJSON200() *RoleScopes {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r OrganizationsRolesScopesListResp) GetJSON401() *ErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r OrganizationsRolesScopesListResp) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r OrganizationsRolesScopesListResp) GetJSON404() *ErrorResponse {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r OrganizationsRolesScopesListResp) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OrganizationsRolesScopesListResp) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OrganizationsRolesScopesListResp) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OrganizationsRolesScopesListResp) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OrganizationsRolesScopesAddResp struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RoleScopes
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r OrganizationsRolesScopesAddResp) GetJSON200() *RoleScopes {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r OrganizationsRolesScopesAddResp) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r OrganizationsRolesScopesAddResp) GetJSON401() *ErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r OrganizationsRolesScopesAddResp) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r OrganizationsRolesScopesAddResp) GetJSON404() *ErrorResponse {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r OrganizationsRolesScopesAddResp) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OrganizationsRolesScopesAddResp) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OrganizationsRolesScopesAddResp) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OrganizationsRolesScopesAddResp) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OrganizationsRolesScopesReplaceResp struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RoleScopes
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r OrganizationsRolesScopesReplaceResp) GetJSON200() *RoleScopes {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r OrganizationsRolesScopesReplaceResp) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r OrganizationsRolesScopesReplaceResp) GetJSON401() *ErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r OrganizationsRolesScopesReplaceResp) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r OrganizationsRolesScopesReplaceResp) GetJSON404() *ErrorResponse {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r OrganizationsRolesScopesReplaceResp) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OrganizationsRolesScopesReplaceResp) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OrganizationsRolesScopesReplaceResp) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OrganizationsRolesScopesReplaceResp) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type OrganizationsServiceAccountsListResp struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -27454,6 +29246,61 @@ func (r RegionsListResp) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r RegionsListResp) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ScopesListResp struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ScopeCatalog
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ScopesListResp) GetJSON200() *ScopeCatalog {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ScopesListResp) GetJSON401() *ErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ScopesListResp) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r ScopesListResp) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ScopesListResp) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ScopesListResp) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ScopesListResp) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -29573,6 +31420,17 @@ func (c *ClientWithResponses) AppsTinybirdMigrationGetWithResponse(ctx context.C
 	return ParseAppsTinybirdMigrationGetResp(rsp)
 }
 
+// AppsTinybirdMigrationWipeWithResponse performs a POST /v1/apps/tinybird-migration/wipe (the `AppsTinybirdMigrationWipe` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) AppsTinybirdMigrationWipeWithResponse(ctx context.Context, params *AppsTinybirdMigrationWipeParams, reqEditors ...RequestEditorFn) (*AppsTinybirdMigrationWipeResp, error) {
+	rsp, err := c.AppsTinybirdMigrationWipe(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAppsTinybirdMigrationWipeResp(rsp)
+}
+
 // AppsUninstallWithResponse Uninstall an app from a cluster
 //
 // Returns a wrapper object for the known response body format(s).
@@ -29885,9 +31743,11 @@ func (c *ClientWithResponses) ConnectorsAwsIamPoliciesRenderWithResponse(ctx con
 	return ParseConnectorsAwsIamPoliciesRenderResp(rsp)
 }
 
-// ConnectorsDeleteWithResponse performs a DELETE /v1/connectors/{connector_id} (the `ConnectorsDelete` operationId) request.
+// ConnectorsDeleteWithResponse Delete a connector. In-flight writes or imports may be canceled. Previously ingested data is retained.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/connectors/{connector_id} (the `ConnectorsDelete` operationId).
 func (c *ClientWithResponses) ConnectorsDeleteWithResponse(ctx context.Context, connectorId string, params *ConnectorsDeleteParams, reqEditors ...RequestEditorFn) (*ConnectorsDeleteResp, error) {
 	rsp, err := c.ConnectorsDelete(ctx, connectorId, params, reqEditors...)
 	if err != nil {
@@ -30336,6 +32196,149 @@ func (c *ClientWithResponses) OrganizationsRolesListWithResponse(ctx context.Con
 	return ParseOrganizationsRolesListResp(rsp)
 }
 
+// OrganizationsRolesCreateWithBodyWithResponse Create a custom organization role with optional initial scopes
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/organizations/{organization_id}/roles (the `OrganizationsRolesCreate` operationId).
+func (c *ClientWithResponses) OrganizationsRolesCreateWithBodyWithResponse(ctx context.Context, organizationId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsRolesCreateResp, error) {
+	rsp, err := c.OrganizationsRolesCreateWithBody(ctx, organizationId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsRolesCreateResp(rsp)
+}
+
+// OrganizationsRolesCreateWithResponse Create a custom organization role with optional initial scopes
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/organizations/{organization_id}/roles (the `OrganizationsRolesCreate` operationId).
+func (c *ClientWithResponses) OrganizationsRolesCreateWithResponse(ctx context.Context, organizationId openapi_types.UUID, body OrganizationsRolesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsRolesCreateResp, error) {
+	rsp, err := c.OrganizationsRolesCreate(ctx, organizationId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsRolesCreateResp(rsp)
+}
+
+// OrganizationsRolesUpdateWithBodyWithResponse Update the name or description of a custom role
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/organizations/{organization_id}/roles/{role_id} (the `OrganizationsRolesUpdate` operationId).
+func (c *ClientWithResponses) OrganizationsRolesUpdateWithBodyWithResponse(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsRolesUpdateResp, error) {
+	rsp, err := c.OrganizationsRolesUpdateWithBody(ctx, organizationId, roleId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsRolesUpdateResp(rsp)
+}
+
+// OrganizationsRolesUpdateWithResponse Update the name or description of a custom role
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/organizations/{organization_id}/roles/{role_id} (the `OrganizationsRolesUpdate` operationId).
+func (c *ClientWithResponses) OrganizationsRolesUpdateWithResponse(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, body OrganizationsRolesUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsRolesUpdateResp, error) {
+	rsp, err := c.OrganizationsRolesUpdate(ctx, organizationId, roleId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsRolesUpdateResp(rsp)
+}
+
+// OrganizationsRolesScopesRemoveWithBodyWithResponse Remove the specified scopes and targets
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/organizations/{organization_id}/roles/{role_id}/scopes (the `OrganizationsRolesScopesRemove` operationId).
+func (c *ClientWithResponses) OrganizationsRolesScopesRemoveWithBodyWithResponse(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsRolesScopesRemoveResp, error) {
+	rsp, err := c.OrganizationsRolesScopesRemoveWithBody(ctx, organizationId, roleId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsRolesScopesRemoveResp(rsp)
+}
+
+// OrganizationsRolesScopesRemoveWithResponse Remove the specified scopes and targets
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/organizations/{organization_id}/roles/{role_id}/scopes (the `OrganizationsRolesScopesRemove` operationId).
+func (c *ClientWithResponses) OrganizationsRolesScopesRemoveWithResponse(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, body OrganizationsRolesScopesRemoveJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsRolesScopesRemoveResp, error) {
+	rsp, err := c.OrganizationsRolesScopesRemove(ctx, organizationId, roleId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsRolesScopesRemoveResp(rsp)
+}
+
+// OrganizationsRolesScopesListWithResponse List the scopes assigned to a role
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/organizations/{organization_id}/roles/{role_id}/scopes (the `OrganizationsRolesScopesList` operationId).
+func (c *ClientWithResponses) OrganizationsRolesScopesListWithResponse(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, reqEditors ...RequestEditorFn) (*OrganizationsRolesScopesListResp, error) {
+	rsp, err := c.OrganizationsRolesScopesList(ctx, organizationId, roleId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsRolesScopesListResp(rsp)
+}
+
+// OrganizationsRolesScopesAddWithBodyWithResponse Add scopes and merge their targets
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/organizations/{organization_id}/roles/{role_id}/scopes (the `OrganizationsRolesScopesAdd` operationId).
+func (c *ClientWithResponses) OrganizationsRolesScopesAddWithBodyWithResponse(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsRolesScopesAddResp, error) {
+	rsp, err := c.OrganizationsRolesScopesAddWithBody(ctx, organizationId, roleId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsRolesScopesAddResp(rsp)
+}
+
+// OrganizationsRolesScopesAddWithResponse Add scopes and merge their targets
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/organizations/{organization_id}/roles/{role_id}/scopes (the `OrganizationsRolesScopesAdd` operationId).
+func (c *ClientWithResponses) OrganizationsRolesScopesAddWithResponse(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, body OrganizationsRolesScopesAddJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsRolesScopesAddResp, error) {
+	rsp, err := c.OrganizationsRolesScopesAdd(ctx, organizationId, roleId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsRolesScopesAddResp(rsp)
+}
+
+// OrganizationsRolesScopesReplaceWithBodyWithResponse Replace all scopes assigned to a role
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/organizations/{organization_id}/roles/{role_id}/scopes (the `OrganizationsRolesScopesReplace` operationId).
+func (c *ClientWithResponses) OrganizationsRolesScopesReplaceWithBodyWithResponse(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsRolesScopesReplaceResp, error) {
+	rsp, err := c.OrganizationsRolesScopesReplaceWithBody(ctx, organizationId, roleId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsRolesScopesReplaceResp(rsp)
+}
+
+// OrganizationsRolesScopesReplaceWithResponse Replace all scopes assigned to a role
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/organizations/{organization_id}/roles/{role_id}/scopes (the `OrganizationsRolesScopesReplace` operationId).
+func (c *ClientWithResponses) OrganizationsRolesScopesReplaceWithResponse(ctx context.Context, organizationId openapi_types.UUID, roleId openapi_types.UUID, body OrganizationsRolesScopesReplaceJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsRolesScopesReplaceResp, error) {
+	rsp, err := c.OrganizationsRolesScopesReplace(ctx, organizationId, roleId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsRolesScopesReplaceResp(rsp)
+}
+
 // OrganizationsServiceAccountsListWithResponse List service accounts. Requires an organization administrator.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -30494,6 +32497,19 @@ func (c *ClientWithResponses) RegionsListWithResponse(ctx context.Context, param
 		return nil, err
 	}
 	return ParseRegionsListResp(rsp)
+}
+
+// ScopesListWithResponse List platform scopes
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/scopes (the `ScopesList` operationId).
+func (c *ClientWithResponses) ScopesListWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ScopesListResp, error) {
+	rsp, err := c.ScopesList(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseScopesListResp(rsp)
 }
 
 // SplCapabilitiesWithResponse Describe the SPL language subset supported by this RawTree backend
@@ -32218,6 +34234,32 @@ func ParseAppsTinybirdMigrationGetResp(rsp *http.Response) (*AppsTinybirdMigrati
 	return response, nil
 }
 
+// ParseAppsTinybirdMigrationWipeResp parses an HTTP response from a AppsTinybirdMigrationWipeWithResponse call
+func ParseAppsTinybirdMigrationWipeResp(rsp *http.Response) (*AppsTinybirdMigrationWipeResp, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AppsTinybirdMigrationWipeResp{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MigrationView
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseAppsUninstallResp parses an HTTP response from a AppsUninstallWithResponse call
 func ParseAppsUninstallResp(rsp *http.Response) (*AppsUninstallResp, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -33037,6 +35079,13 @@ func ParseConnectorsDeleteResp(rsp *http.Response) (*ConnectorsDeleteResp, error
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest DeleteConnectorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -34434,6 +36483,367 @@ func ParseOrganizationsRolesListResp(rsp *http.Response) (*OrganizationsRolesLis
 	return response, nil
 }
 
+// ParseOrganizationsRolesCreateResp parses an HTTP response from a OrganizationsRolesCreateWithResponse call
+func ParseOrganizationsRolesCreateResp(rsp *http.Response) (*OrganizationsRolesCreateResp, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OrganizationsRolesCreateResp{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OrganizationRole
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case rsp.StatusCode == 413:
+		break // No content-type
+
+	case rsp.StatusCode == 422:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseOrganizationsRolesUpdateResp parses an HTTP response from a OrganizationsRolesUpdateWithResponse call
+func ParseOrganizationsRolesUpdateResp(rsp *http.Response) (*OrganizationsRolesUpdateResp, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OrganizationsRolesUpdateResp{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OrganizationRole
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case rsp.StatusCode == 413:
+		break // No content-type
+
+	case rsp.StatusCode == 422:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseOrganizationsRolesScopesRemoveResp parses an HTTP response from a OrganizationsRolesScopesRemoveWithResponse call
+func ParseOrganizationsRolesScopesRemoveResp(rsp *http.Response) (*OrganizationsRolesScopesRemoveResp, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OrganizationsRolesScopesRemoveResp{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RoleScopes
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case rsp.StatusCode == 413:
+		break // No content-type
+
+	case rsp.StatusCode == 422:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseOrganizationsRolesScopesListResp parses an HTTP response from a OrganizationsRolesScopesListWithResponse call
+func ParseOrganizationsRolesScopesListResp(rsp *http.Response) (*OrganizationsRolesScopesListResp, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OrganizationsRolesScopesListResp{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RoleScopes
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseOrganizationsRolesScopesAddResp parses an HTTP response from a OrganizationsRolesScopesAddWithResponse call
+func ParseOrganizationsRolesScopesAddResp(rsp *http.Response) (*OrganizationsRolesScopesAddResp, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OrganizationsRolesScopesAddResp{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RoleScopes
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case rsp.StatusCode == 413:
+		break // No content-type
+
+	case rsp.StatusCode == 422:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseOrganizationsRolesScopesReplaceResp parses an HTTP response from a OrganizationsRolesScopesReplaceWithResponse call
+func ParseOrganizationsRolesScopesReplaceResp(rsp *http.Response) (*OrganizationsRolesScopesReplaceResp, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OrganizationsRolesScopesReplaceResp{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RoleScopes
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case rsp.StatusCode == 413:
+		break // No content-type
+
+	case rsp.StatusCode == 422:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
 // ParseOrganizationsServiceAccountsListResp parses an HTTP response from a OrganizationsServiceAccountsListWithResponse call
 func ParseOrganizationsServiceAccountsListResp(rsp *http.Response) (*OrganizationsServiceAccountsListResp, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -34840,6 +37250,46 @@ func ParseRegionsListResp(rsp *http.Response) (*RegionsListResp, error) {
 
 	case rsp.StatusCode == 400:
 		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseScopesListResp parses an HTTP response from a ScopesListWithResponse call
+func ParseScopesListResp(rsp *http.Response) (*ScopesListResp, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ScopesListResp{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ScopeCatalog
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest ErrorResponse
