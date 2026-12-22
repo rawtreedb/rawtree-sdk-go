@@ -3497,6 +3497,78 @@
         ]
       }
     },
+    "/v1/apps/tinybird-migration/wipe": {
+      "post": {
+        "tags": [
+          "Apps"
+        ],
+        "operationId": "apps.tinybirdMigration.wipe",
+        "parameters": [
+          {
+            "name": "X-RawTree-Cluster-Id",
+            "in": "header",
+            "description": "Cluster ID from GET /v1/clusters. User sessions and OAuth tokens must select a cluster with this header or the legacy name parameters. Bound credentials may omit it.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-RawTree-Organization-Id",
+            "in": "header",
+            "description": "If supplied, must match the organization that owns the selected cluster.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "organization",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cluster",
+            "in": "query",
+            "description": "Deprecated. Send X-RawTree-Cluster-Id instead.",
+            "required": false,
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MigrationView"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": [
+              "full_access"
+            ]
+          }
+        ]
+      }
+    },
     "/v1/apps/{app_id}": {
       "put": {
         "tags": [
@@ -5273,6 +5345,7 @@
         "tags": [
           "Connectors"
         ],
+        "summary": "Delete a connector. In-flight writes or imports may be canceled. Previously ingested data is retained.",
         "operationId": "connectors.delete",
         "parameters": [
           {
@@ -5327,11 +5400,27 @@
         ],
         "responses": {
           "200": {
-            "description": "",
+            "description": "Connector deleted.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/DeleteConnectorResponse"
+                },
+                "example": {
+                  "deleted": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Deletion accepted for Kafka, NATS or S3. Poll GET with the same cluster scope until 404. No further DELETE is required.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteConnectorResponse"
+                },
+                "example": {
+                  "deleted": false
                 }
               }
             }
@@ -8399,6 +8488,600 @@
             ]
           }
         ]
+      },
+      "post": {
+        "tags": [
+          "Organizations"
+        ],
+        "summary": "Create a custom organization role with optional initial scopes",
+        "operationId": "organizations.roles.create",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRoleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationRole"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Role definition exceeds 16 KiB"
+          },
+          "422": {
+            "description": "Invalid request body"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/organizations/{organization_id}/roles/{role_id}": {
+      "patch": {
+        "tags": [
+          "Organizations"
+        ],
+        "summary": "Update the name or description of a custom role",
+        "operationId": "organizations.roles.update",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "role_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateRoleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationRole"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Role definition exceeds 16 KiB"
+          },
+          "422": {
+            "description": "Invalid request body"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/organizations/{organization_id}/roles/{role_id}/scopes": {
+      "get": {
+        "tags": [
+          "Organizations"
+        ],
+        "summary": "List the scopes assigned to a role",
+        "operationId": "organizations.roles.scopes.list",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "role_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoleScopes"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": [
+              "full_access"
+            ]
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Organizations"
+        ],
+        "summary": "Replace all scopes assigned to a role",
+        "operationId": "organizations.roles.scopes.replace",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "role_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoleScopes"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoleScopes"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Scope request exceeds 16 KiB"
+          },
+          "422": {
+            "description": "Invalid scope request"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Organizations"
+        ],
+        "summary": "Add scopes and merge their targets",
+        "operationId": "organizations.roles.scopes.add",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "role_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoleScopes"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoleScopes"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Scope request exceeds 16 KiB"
+          },
+          "422": {
+            "description": "Invalid scope request"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Organizations"
+        ],
+        "summary": "Remove the specified scopes and targets",
+        "operationId": "organizations.roles.scopes.remove",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "role_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoleScopes"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoleScopes"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Scope request exceeds 16 KiB"
+          },
+          "422": {
+            "description": "Invalid scope request"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/v1/organizations/{organization_id}/service-accounts": {
@@ -9264,6 +9947,57 @@
           },
           "400": {
             "description": "Invalid organization ID"
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": [
+              "full_access"
+            ]
+          }
+        ]
+      }
+    },
+    "/v1/scopes": {
+      "get": {
+        "tags": [
+          "Organizations"
+        ],
+        "summary": "List platform scopes",
+        "operationId": "scopes.list",
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScopeCatalog"
+                }
+              }
+            }
           },
           "401": {
             "description": "",
@@ -12864,6 +13598,7 @@
           "destinations",
           "settings",
           "status",
+          "deleting",
           "credentials_configured",
           "revision",
           "created_at",
@@ -12890,6 +13625,10 @@
           },
           "status": {
             "$ref": "#/components/schemas/ConnectorStatus"
+          },
+          "deleting": {
+            "type": "boolean",
+            "description": "A deletion request is pending. The configured status stays active or paused until removal."
           },
           "credentials_configured": {
             "type": "boolean"
@@ -13283,6 +14022,30 @@
           }
         }
       },
+      "CreateRoleRequest": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RoleScope"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
       "CreateSavedSearchRequest": {
         "type": "object",
         "required": [
@@ -13552,7 +14315,8 @@
         ],
         "properties": {
           "deleted": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "True after removal (200). False while deletion continues in the background (202)."
           }
         }
       },
@@ -13592,6 +14356,7 @@
       "DescribeTableEntity": {
         "type": "object",
         "required": [
+          "database",
           "name",
           "created_at",
           "total_rows",
@@ -13601,6 +14366,10 @@
           "settings"
         ],
         "properties": {
+          "database": {
+            "type": "string",
+            "description": "Name of the database selected for this request, including the API key's default when used."
+          },
           "name": {
             "type": "string"
           },
@@ -15235,7 +16004,8 @@
         "required": [
           "id",
           "name",
-          "predefined"
+          "predefined",
+          "scopes_count"
         ],
         "properties": {
           "id": {
@@ -15253,6 +16023,11 @@
           },
           "predefined": {
             "type": "boolean"
+          },
+          "scopes_count": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Number of distinct scope values, independent of how many clusters they target."
           }
         }
       },
@@ -15744,6 +16519,120 @@
               "type": "string"
             },
             "description": "`YYYY-MM` months to copy again."
+          }
+        },
+        "additionalProperties": false
+      },
+      "RoleScope": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "level",
+              "value"
+            ],
+            "properties": {
+              "level": {
+                "type": "string",
+                "enum": [
+                  "organization"
+                ]
+              },
+              "value": {
+                "type": "string",
+                "enum": [
+                  "organizations.read",
+                  "organizations.write",
+                  "clusters.read",
+                  "clusters.write",
+                  "billing.read",
+                  "billing.write",
+                  "members.read",
+                  "members.write",
+                  "service_accounts.read",
+                  "service_accounts.write",
+                  "roles.read",
+                  "roles.write",
+                  "federation_issuers.read",
+                  "federation_issuers.write"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "level",
+              "value",
+              "targets"
+            ],
+            "properties": {
+              "level": {
+                "type": "string",
+                "enum": [
+                  "cluster"
+                ]
+              },
+              "value": {
+                "type": "string",
+                "enum": [
+                  "api_keys.read",
+                  "api_keys.write",
+                  "federation_rules.read",
+                  "federation_rules.write",
+                  "workflows.read",
+                  "workflows.write",
+                  "connectors.read",
+                  "connectors.write",
+                  "apps.read",
+                  "apps.write",
+                  "metrics.read",
+                  "traces.read",
+                  "logs.read"
+                ]
+              },
+              "targets": {
+                "oneOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "*"
+                      ]
+                    },
+                    "maxItems": 1,
+                    "minItems": 1
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "RoleScopes": {
+        "type": "object",
+        "required": [
+          "scopes"
+        ],
+        "properties": {
+          "scopes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RoleScope"
+            }
           }
         },
         "additionalProperties": false
@@ -16403,6 +17292,82 @@
             "description": "Next scheduled evaluation from Temporal; null while paused."
           }
         }
+      },
+      "Scope": {
+        "type": "string",
+        "enum": [
+          "organizations.read",
+          "organizations.write",
+          "clusters.read",
+          "clusters.write",
+          "billing.read",
+          "billing.write",
+          "members.read",
+          "members.write",
+          "service_accounts.read",
+          "service_accounts.write",
+          "roles.read",
+          "roles.write",
+          "federation_issuers.read",
+          "federation_issuers.write",
+          "api_keys.read",
+          "api_keys.write",
+          "federation_rules.read",
+          "federation_rules.write",
+          "workflows.read",
+          "workflows.write",
+          "connectors.read",
+          "connectors.write",
+          "apps.read",
+          "apps.write",
+          "metrics.read",
+          "traces.read",
+          "logs.read"
+        ]
+      },
+      "ScopeCatalog": {
+        "type": "object",
+        "required": [
+          "scopes"
+        ],
+        "properties": {
+          "scopes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ScopeInfo"
+            }
+          }
+        }
+      },
+      "ScopeInfo": {
+        "type": "object",
+        "required": [
+          "value",
+          "resource",
+          "description",
+          "level"
+        ],
+        "properties": {
+          "value": {
+            "$ref": "#/components/schemas/Scope"
+          },
+          "resource": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/ScopeLevel"
+          }
+        }
+      },
+      "ScopeLevel": {
+        "type": "string",
+        "enum": [
+          "organization",
+          "cluster"
+        ]
       },
       "ServiceAccount": {
         "type": "object",
@@ -18130,6 +19095,22 @@
                 "$ref": "#/components/schemas/ConnectorStatus"
               }
             ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateRoleRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Omit to keep the current description or send null to clear it."
           }
         },
         "additionalProperties": false
