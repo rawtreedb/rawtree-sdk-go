@@ -8417,6 +8417,69 @@
         ]
       }
     },
+    "/v1/organizations/{organization_id}/role-assignments": {
+      "put": {
+        "tags": [
+          "Organizations"
+        ],
+        "summary": "Assign a role to a member or service account",
+        "operationId": "organizations.roles.assign",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoleAssignment"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Role assigned. Returns JSON null."
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid assignment"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
     "/v1/organizations/{organization_id}/roles": {
       "get": {
         "tags": [
@@ -13081,6 +13144,13 @@
           }
         }
       },
+      "AssignmentTarget": {
+        "type": "string",
+        "enum": [
+          "user",
+          "service_account"
+        ]
+      },
       "Category": {
         "type": "string",
         "enum": [
@@ -14097,6 +14167,13 @@
           "name"
         ],
         "properties": {
+          "role_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
           "name": {
             "type": "string",
             "description": "Lowercase letters and digits separated by single hyphens; 1\u2013128 characters.",
@@ -15303,7 +15380,7 @@
           "roles": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/OrganizationRole"
+              "$ref": "#/components/schemas/ListedOrganizationRole"
             }
           }
         }
@@ -15389,6 +15466,25 @@
             }
           }
         }
+      },
+      "ListedOrganizationRole": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/OrganizationRole"
+          },
+          {
+            "type": "object",
+            "required": [
+              "assignable"
+            ],
+            "properties": {
+              "assignable": {
+                "type": "boolean",
+                "description": "Whether this caller can delegate the role. Writes also check the target."
+              }
+            }
+          }
+        ]
       },
       "ListedWorkflowRunSource": {
         "type": "string",
@@ -16523,6 +16619,28 @@
         },
         "additionalProperties": false
       },
+      "RoleAssignment": {
+        "type": "object",
+        "required": [
+          "target_type",
+          "target_id",
+          "role_id"
+        ],
+        "properties": {
+          "target_type": {
+            "$ref": "#/components/schemas/AssignmentTarget"
+          },
+          "target_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "role_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "additionalProperties": false
+      },
       "RoleScope": {
         "oneOf": [
           {
@@ -17378,6 +17496,13 @@
           "role"
         ],
         "properties": {
+          "role_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
           "id": {
             "type": "string",
             "format": "uuid"
