@@ -86,6 +86,24 @@ func (e AppId) Valid() bool {
 	}
 }
 
+// Defines values for AssignmentTarget.
+const (
+	AssignmentTargetServiceAccount AssignmentTarget = "service_account"
+	AssignmentTargetUser           AssignmentTarget = "user"
+)
+
+// Valid indicates whether the value is a known member of the AssignmentTarget enum.
+func (e AssignmentTarget) Valid() bool {
+	switch e {
+	case AssignmentTargetServiceAccount:
+		return true
+	case AssignmentTargetUser:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for Category.
 const (
 	Bug            Category = "bug"
@@ -1427,6 +1445,9 @@ type AppItem struct {
 	Settings  map[string]any `json:"settings"`
 }
 
+// AssignmentTarget defines model for AssignmentTarget.
+type AssignmentTarget string
+
 // Category defines model for Category.
 type Category string
 
@@ -1776,8 +1797,9 @@ type CreateServiceAccount struct {
 	Description nullable.Nullable[string] `json:"description,omitempty"`
 
 	// Name Lowercase letters and digits separated by single hyphens; 1–128 characters.
-	Name string              `json:"name"`
-	Role *ServiceAccountRole `json:"role,omitempty"`
+	Name   string                                `json:"name"`
+	Role   *ServiceAccountRole                   `json:"role,omitempty"`
+	RoleId nullable.Nullable[openapi_types.UUID] `json:"role_id,omitempty"`
 }
 
 // CreateSnapshotRequest defines model for CreateSnapshotRequest.
@@ -2202,7 +2224,7 @@ type ListDatabasesResponse struct {
 
 // ListOrganizationRolesResponse defines model for ListOrganizationRolesResponse.
 type ListOrganizationRolesResponse struct {
-	Roles []OrganizationRole `json:"roles"`
+	Roles []ListedOrganizationRole `json:"roles"`
 }
 
 // ListOrganizationsResponse defines model for ListOrganizationsResponse.
@@ -2230,6 +2252,19 @@ type ListSnapshotsResponse struct {
 // ListWorkflows defines model for ListWorkflows.
 type ListWorkflows struct {
 	Workflows []WorkflowItem `json:"workflows"`
+}
+
+// ListedOrganizationRole defines model for ListedOrganizationRole.
+type ListedOrganizationRole struct {
+	// Assignable Whether this caller can delegate the role. Writes also check the target.
+	Assignable  bool                      `json:"assignable"`
+	Description nullable.Nullable[string] `json:"description,omitempty"`
+	Id          openapi_types.UUID        `json:"id"`
+	Name        string                    `json:"name"`
+	Predefined  bool                      `json:"predefined"`
+
+	// ScopesCount Number of distinct scope values, independent of how many clusters they target.
+	ScopesCount int64 `json:"scopes_count"`
 }
 
 // ListedWorkflowRunSource defines model for ListedWorkflowRunSource.
@@ -2539,6 +2574,13 @@ type RepairRequest struct {
 	Token  string   `json:"token"`
 }
 
+// RoleAssignment defines model for RoleAssignment.
+type RoleAssignment struct {
+	RoleId     openapi_types.UUID `json:"role_id"`
+	TargetId   openapi_types.UUID `json:"target_id"`
+	TargetType AssignmentTarget   `json:"target_type"`
+}
+
 // RoleScope defines model for RoleScope.
 type RoleScope struct {
 	union json.RawMessage
@@ -2808,9 +2850,10 @@ type ServiceAccount struct {
 	Id          openapi_types.UUID           `json:"id"`
 
 	// Name Immutable name, unique within the organization.
-	Name           string             `json:"name"`
-	OrganizationId openapi_types.UUID `json:"organization_id"`
-	Role           ServiceAccountRole `json:"role"`
+	Name           string                                `json:"name"`
+	OrganizationId openapi_types.UUID                    `json:"organization_id"`
+	Role           ServiceAccountRole                    `json:"role"`
+	RoleId         nullable.Nullable[openapi_types.UUID] `json:"role_id,omitempty"`
 }
 
 // ServiceAccountRole defines model for ServiceAccountRole.
@@ -5527,6 +5570,9 @@ type OrganizationsFederationIssuersCreateJSONRequestBody = IssuerConfiguration
 // OrganizationsFederationIssuersReplaceJSONRequestBody defines body for OrganizationsFederationIssuersReplace for application/json ContentType.
 type OrganizationsFederationIssuersReplaceJSONRequestBody = IssuerConfiguration
 
+// OrganizationsRolesAssignJSONRequestBody defines body for OrganizationsRolesAssign for application/json ContentType.
+type OrganizationsRolesAssignJSONRequestBody = RoleAssignment
+
 // OrganizationsRolesCreateJSONRequestBody defines body for OrganizationsRolesCreate for application/json ContentType.
 type OrganizationsRolesCreateJSONRequestBody = CreateRoleRequest
 
@@ -8120,6 +8166,20 @@ type ClientInterface interface {
 	// Corresponds with PUT /v1/organizations/{organization_id}/federation-issuers/{id} (the `OrganizationsFederationIssuersReplace` operationId).
 	OrganizationsFederationIssuersReplace(ctx context.Context, organizationId openapi_types.UUID, id openapi_types.UUID, body OrganizationsFederationIssuersReplaceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// OrganizationsRolesAssignWithBody Assign a role to a member or service account
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v1/organizations/{organization_id}/role-assignments (the `OrganizationsRolesAssign` operationId).
+	OrganizationsRolesAssignWithBody(ctx context.Context, organizationId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OrganizationsRolesAssign Assign a role to a member or service account
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v1/organizations/{organization_id}/role-assignments (the `OrganizationsRolesAssign` operationId).
+	OrganizationsRolesAssign(ctx context.Context, organizationId openapi_types.UUID, body OrganizationsRolesAssignJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// OrganizationsRolesList List organization roles
 	//
 	// Corresponds with GET /v1/organizations/{organization_id}/roles (the `OrganizationsRolesList` operationId).
@@ -10218,6 +10278,40 @@ func (c *BaseClient) OrganizationsFederationIssuersReplaceWithBody(ctx context.C
 // Corresponds with PUT /v1/organizations/{organization_id}/federation-issuers/{id} (the `OrganizationsFederationIssuersReplace` operationId).
 func (c *BaseClient) OrganizationsFederationIssuersReplace(ctx context.Context, organizationId openapi_types.UUID, id openapi_types.UUID, body OrganizationsFederationIssuersReplaceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewOrganizationsFederationIssuersReplaceRequest(c.Server, organizationId, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OrganizationsRolesAssignWithBody Assign a role to a member or service account
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v1/organizations/{organization_id}/role-assignments (the `OrganizationsRolesAssign` operationId).
+func (c *BaseClient) OrganizationsRolesAssignWithBody(ctx context.Context, organizationId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsRolesAssignRequestWithBody(c.Server, organizationId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OrganizationsRolesAssign Assign a role to a member or service account
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v1/organizations/{organization_id}/role-assignments (the `OrganizationsRolesAssign` operationId).
+func (c *BaseClient) OrganizationsRolesAssign(ctx context.Context, organizationId openapi_types.UUID, body OrganizationsRolesAssignJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsRolesAssignRequest(c.Server, organizationId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -18923,6 +19017,53 @@ func NewOrganizationsFederationIssuersReplaceRequestWithBody(server string, orga
 	return req, nil
 }
 
+// NewOrganizationsRolesAssignRequest calls the generic OrganizationsRolesAssign builder with application/json body
+func NewOrganizationsRolesAssignRequest(server string, organizationId openapi_types.UUID, body OrganizationsRolesAssignJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOrganizationsRolesAssignRequestWithBody(server, organizationId, "application/json", bodyReader)
+}
+
+// NewOrganizationsRolesAssignRequestWithBody constructs an http.Request for the OrganizationsRolesAssign method, with any body, and a specified content type
+func NewOrganizationsRolesAssignRequestWithBody(server string, organizationId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "organization_id", organizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/organizations/" + pathParam0 + "/role-assignments"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewOrganizationsRolesListRequest constructs an http.Request for the OrganizationsRolesList method
 func NewOrganizationsRolesListRequest(server string, organizationId openapi_types.UUID) (*http.Request, error) {
 	var err error
@@ -23143,6 +23284,20 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /v1/organizations/{organization_id}/federation-issuers/{id} (the `OrganizationsFederationIssuersReplace` operationId).
 	OrganizationsFederationIssuersReplaceWithResponse(ctx context.Context, organizationId openapi_types.UUID, id openapi_types.UUID, body OrganizationsFederationIssuersReplaceJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsFederationIssuersReplaceResp, error)
+
+	// OrganizationsRolesAssignWithBodyWithResponse Assign a role to a member or service account
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/organizations/{organization_id}/role-assignments (the `OrganizationsRolesAssign` operationId).
+	OrganizationsRolesAssignWithBodyWithResponse(ctx context.Context, organizationId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsRolesAssignResp, error)
+
+	// OrganizationsRolesAssignWithResponse Assign a role to a member or service account
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/organizations/{organization_id}/role-assignments (the `OrganizationsRolesAssign` operationId).
+	OrganizationsRolesAssignWithResponse(ctx context.Context, organizationId openapi_types.UUID, body OrganizationsRolesAssignJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsRolesAssignResp, error)
 
 	// OrganizationsRolesListWithResponse List organization roles
 	//
@@ -28238,6 +28393,54 @@ func (r OrganizationsFederationIssuersReplaceResp) ContentType() string {
 	return ""
 }
 
+type OrganizationsRolesAssignResp struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r OrganizationsRolesAssignResp) GetJSON401() *ErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r OrganizationsRolesAssignResp) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r OrganizationsRolesAssignResp) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OrganizationsRolesAssignResp) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OrganizationsRolesAssignResp) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OrganizationsRolesAssignResp) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type OrganizationsRolesListResp struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -32181,6 +32384,32 @@ func (c *ClientWithResponses) OrganizationsFederationIssuersReplaceWithResponse(
 		return nil, err
 	}
 	return ParseOrganizationsFederationIssuersReplaceResp(rsp)
+}
+
+// OrganizationsRolesAssignWithBodyWithResponse Assign a role to a member or service account
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/organizations/{organization_id}/role-assignments (the `OrganizationsRolesAssign` operationId).
+func (c *ClientWithResponses) OrganizationsRolesAssignWithBodyWithResponse(ctx context.Context, organizationId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsRolesAssignResp, error) {
+	rsp, err := c.OrganizationsRolesAssignWithBody(ctx, organizationId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsRolesAssignResp(rsp)
+}
+
+// OrganizationsRolesAssignWithResponse Assign a role to a member or service account
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/organizations/{organization_id}/role-assignments (the `OrganizationsRolesAssign` operationId).
+func (c *ClientWithResponses) OrganizationsRolesAssignWithResponse(ctx context.Context, organizationId openapi_types.UUID, body OrganizationsRolesAssignJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsRolesAssignResp, error) {
+	rsp, err := c.OrganizationsRolesAssign(ctx, organizationId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsRolesAssignResp(rsp)
 }
 
 // OrganizationsRolesListWithResponse List organization roles
@@ -36430,6 +36659,45 @@ func ParseOrganizationsFederationIssuersReplaceResp(rsp *http.Response) (*Organi
 
 	case rsp.StatusCode == 400:
 		// Content-type (text/plain) unsupported
+
+	}
+
+	return response, nil
+}
+
+// ParseOrganizationsRolesAssignResp parses an HTTP response from a OrganizationsRolesAssignWithResponse call
+func ParseOrganizationsRolesAssignResp(rsp *http.Response) (*OrganizationsRolesAssignResp, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OrganizationsRolesAssignResp{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case rsp.StatusCode == 422:
+		break // No content-type
 
 	}
 
