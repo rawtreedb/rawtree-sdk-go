@@ -8417,16 +8417,25 @@
         ]
       }
     },
-    "/v1/organizations/{organization_id}/role-assignments": {
-      "put": {
+    "/v1/organizations/{organization_id}/members/{user_id}": {
+      "patch": {
         "tags": [
           "Organizations"
         ],
-        "summary": "Assign a role to a member or service account",
-        "operationId": "organizations.roles.assign",
+        "summary": "Change a member's organization role or access",
+        "operationId": "organizations.members.updateRole",
         "parameters": [
           {
             "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "user_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8439,7 +8448,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/RoleAssignment"
+                "$ref": "#/components/schemas/RolePatch"
               }
             }
           },
@@ -8447,7 +8456,24 @@
         },
         "responses": {
           "200": {
-            "description": "Role assigned. Returns JSON null."
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RolePatch"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "401": {
             "description": "",
@@ -8469,13 +8495,28 @@
               }
             }
           },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "422": {
-            "description": "Invalid assignment"
+            "description": "Send exactly one valid role or role_id."
           }
         },
         "security": [
           {
             "bearerAuth": []
+          },
+          {
+            "oauth2": [
+              "full_access"
+            ]
           }
         ]
       }
@@ -9344,7 +9385,7 @@
         "tags": [
           "Service accounts"
         ],
-        "summary": "Change a service account\u2019s organization role. API key and federation permissions stay unchanged.",
+        "summary": "Send either `role_id` to assign an organization role or `role` to change legacy access.\nAPI key and federation permissions stay unchanged.",
         "operationId": "organizations.serviceAccounts.updateRole",
         "parameters": [
           {
@@ -9370,7 +9411,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/UpdateServiceAccountRole"
+                "$ref": "#/components/schemas/RolePatch"
               }
             }
           },
@@ -13144,13 +13185,6 @@
           }
         }
       },
-      "AssignmentTarget": {
-        "type": "string",
-        "enum": [
-          "user",
-          "service_account"
-        ]
-      },
       "Category": {
         "type": "string",
         "enum": [
@@ -16095,6 +16129,13 @@
           }
         }
       },
+      "OrganizationMemberRole": {
+        "type": "string",
+        "enum": [
+          "admin",
+          "member"
+        ]
+      },
       "OrganizationRole": {
         "type": "object",
         "required": [
@@ -16619,27 +16660,33 @@
         },
         "additionalProperties": false
       },
-      "RoleAssignment": {
-        "type": "object",
-        "required": [
-          "target_type",
-          "target_id",
-          "role_id"
-        ],
-        "properties": {
-          "target_type": {
-            "$ref": "#/components/schemas/AssignmentTarget"
+      "RolePatch": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "role"
+            ],
+            "properties": {
+              "role": {
+                "$ref": "#/components/schemas/OrganizationMemberRole"
+              }
+            }
           },
-          "target_id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "role_id": {
-            "type": "string",
-            "format": "uuid"
+          {
+            "type": "object",
+            "required": [
+              "role_id"
+            ],
+            "properties": {
+              "role_id": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
           }
-        },
-        "additionalProperties": false
+        ],
+        "description": "Change one field at a time. Only a first-party session can assign a role ID."
       },
       "RoleScope": {
         "oneOf": [
@@ -17490,6 +17537,7 @@
       "ServiceAccount": {
         "type": "object",
         "required": [
+          "role_id",
           "id",
           "organization_id",
           "name",
@@ -17497,10 +17545,7 @@
         ],
         "properties": {
           "role_id": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": "string",
             "format": "uuid"
           },
           "id": {
@@ -19321,18 +19366,6 @@
                 "$ref": "#/components/schemas/SavedSearchVisualizationConfig"
               }
             ]
-          }
-        },
-        "additionalProperties": false
-      },
-      "UpdateServiceAccountRole": {
-        "type": "object",
-        "required": [
-          "role"
-        ],
-        "properties": {
-          "role": {
-            "$ref": "#/components/schemas/ServiceAccountRole"
           }
         },
         "additionalProperties": false
